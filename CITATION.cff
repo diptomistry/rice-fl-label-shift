@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Local normalisation helps participants, not newcomers: federated rice leaf disease recognition across heterogeneous public datasets"
+type: software
+authors:
+  - family-names: Mistry
+    given-names: Diptajoy
+    affiliation: "University of Dhaka"
+version: "1.1"
+license: MIT
+repository-code: "https://github.com/diptomistry/rice-fl-label-shift"

@@ -34,3 +34,9 @@ paper/*.fls
 paper/*.fdb_latexmk
 paper/*.spl
 paper/*.synctex.gz
+
+# Kept on disk, not published: review material, citation notes and backups
+paper/review_round1.txt
+paper/response_to_reviewers.md
+paper/TODO_citations.md
+/results/_backups/

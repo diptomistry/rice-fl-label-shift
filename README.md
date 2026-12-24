@@ -24,7 +24,7 @@ All reported results use the **v3 split** (`outputs/splits_v3/`). Older v2 resul
 | `kaggle/` | Notebook builders and the notebooks that ran on Kaggle GPUs; `KAGGLE_README.md` (top level) explains how to run them |
 | `outputs/` | Manifests, duplicate and group reports, split files (`splits_v3/` is the one used), leakage checks, cross-dataset check |
 | `results/` | One folder per Kaggle run, kept as downloaded; summaries and post-hoc analyses; `results/README.md` indexes every folder |
-| `paper/` | LaTeX sources, bibliography, figures, the review and the response |
+| `paper/` | LaTeX sources, bibliography, figures and the compiled PDFs |
 | `STEP2_RUN_LOG.md` | Dated log of the data pipeline decisions |
 
 Not in the repository (see `.gitignore`):
@@ -38,7 +38,7 @@ from the saved predictions in `results/`.
 
 ## 1. Download the data
 
-Download each dataset from Mendeley Data by its DOI. All five records list the CC BY 4.0 licence.
+Download each dataset from Mendeley Data by its DOI. Their licences are described in "Data and licences" below.
 
 | Key | Dataset | DOI (version used) | Put the download in | Archive to extract |
 |---|---|---|---|---|
@@ -148,6 +148,27 @@ Step 7 runs the seed report once per sensitivity configuration, because each rep
 
 Fig. 1 (the pipeline) is drawn in TikZ inside `paper/main.tex`. The source file of every number in the paper is named
 in a `% src:` comment next to it.
+
+## Data and licences
+
+The code in this repository is released under the MIT licence (`LICENSE`). The licence does not cover the datasets.
+
+The five datasets are third-party works. Their Mendeley Data records list the Creative Commons Attribution 4.0
+International licence (CC BY 4.0). They are not included here; download them from the records below.
+
+| Dataset | Authors | DOI |
+|---|---|---|
+| RiceLeafDisease-BD5 (version 2) | Md Nafijul Islam, Md Nayeem Hasan Habib, Sojib Hasan, Mayen Uddin Mojumdar | [10.17632/sjkptpgv79.2](https://doi.org/10.17632/sjkptpgv79.2) |
+| Dhan-Shomadhan (version 1) | M. F. Hossain, S. Abujar, S. R. H. Noori, S. A. Hossain | [10.17632/znsxdctwtt.1](https://doi.org/10.17632/znsxdctwtt.1) |
+| Rice Leaf Bacterial and Fungal Disease Dataset, "Hasan B&F" (version 2) | Mehedi Hasan, Sonia Khatun, Md. Abu Raihan, Abdul Hasib Uddin | [10.17632/hx6f852hw4.2](https://doi.org/10.17632/hx6f852hw4.2) |
+| RiceLeafBD (version 1) | Sadia Afrin Rimi, Md Jalal Uddin Chowdhury | [10.17632/kx9rx8p2mz.1](https://doi.org/10.17632/kx9rx8p2mz.1) |
+| Rice Leaf Disease Image Samples, "Sethy" (version 2) | P. K. Sethy | [10.17632/fwcj7stb8r.2](https://doi.org/10.17632/fwcj7stb8r.2) |
+
+The sample grids and contact sheets in `outputs/` (`outputs/dup_examples.png`, `outputs/samples/` and the `.jpg` and
+`.png` files in `outputs/v3/`) contain resized images from these datasets. They are shared under the same CC BY 4.0
+terms. If you reuse them, credit the dataset authors and DOIs above and note that the images were resized and arranged
+into grids. We state each licence as the records list it. We cannot confirm the rights of every underlying image; see
+`outputs/dataset_caveats.md` for images that appear to come from the web.
 
 ## Notes
 
