@@ -1,0 +1,295 @@
+{
+ "riceleafbd": {
+  "before": {
+   "n_test": 213,
+   "time": {
+    "n_test_with_time": 70,
+    "within_5s": 24,
+    "within_10s": 44,
+    "within_30s": 69
+   },
+   "visual_test_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   },
+   "visual_val_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   },
+   "visual_test_val": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   }
+  },
+  "after": {
+   "n_test": 210,
+   "time": {
+    "n_test_with_time": 66,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 44
+   },
+   "visual_test_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   },
+   "nearest_train_clip_quantiles_50_90_100": [
+    0.942,
+    0.964,
+    0.979
+   ],
+   "visual_val_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   },
+   "visual_test_val": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   }
+  }
+ },
+ "dhan_shomadhan": {
+  "before": {
+   "n_test": 132,
+   "time": {
+    "n_test_with_time": 132,
+    "within_5s": 6,
+    "within_10s": 25,
+    "within_30s": 87
+   },
+   "visual_test_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   },
+   "visual_val_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   },
+   "visual_test_val": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   }
+  },
+  "after": {
+   "n_test": 132,
+   "time": {
+    "n_test_with_time": 132,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 75
+   },
+   "visual_test_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   },
+   "nearest_train_clip_quantiles_50_90_100": [
+    0.958,
+    0.971,
+    0.979
+   ],
+   "visual_val_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   },
+   "visual_test_val": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   }
+  }
+ },
+ "bd5": {
+  "before": {
+   "n_test": 399,
+   "time": {
+    "n_test_with_time": 399,
+    "within_5s": 271,
+    "within_10s": 350,
+    "within_30s": 394
+   },
+   "visual_test_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 3,
+    "any_orientation_images": 3
+   },
+   "visual_val_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 1,
+    "any_orientation_images": 1
+   },
+   "visual_test_val": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   }
+  },
+  "after": {
+   "n_test": 401,
+   "time": {
+    "n_test_with_time": 401,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 188
+   },
+   "visual_test_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   },
+   "nearest_train_clip_quantiles_50_90_100": [
+    0.951,
+    0.967,
+    0.983
+   ],
+   "visual_val_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   },
+   "visual_test_val": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   }
+  }
+ },
+ "hasan_bf": {
+  "before": {
+   "n_test": 168,
+   "time": {
+    "n_test_with_time": 168,
+    "within_5s": 131,
+    "within_10s": 145,
+    "within_30s": 157
+   },
+   "visual_test_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 1,
+    "any_orientation_images": 1
+   },
+   "visual_val_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 1,
+    "any_orientation_images": 1
+   },
+   "visual_test_val": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   }
+  },
+  "after": {
+   "n_test": 156,
+   "time": {
+    "n_test_with_time": 156,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 50
+   },
+   "visual_test_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   },
+   "nearest_train_clip_quantiles_50_90_100": [
+    0.943,
+    0.963,
+    0.98
+   ],
+   "visual_val_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   },
+   "visual_test_val": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   }
+  }
+ },
+ "sethy": {
+  "before": {
+   "n_test": 717,
+   "visual_test_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 6314,
+    "any_orientation_images": 715
+   },
+   "visual_val_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 5870,
+    "any_orientation_images": 710
+   },
+   "visual_test_val": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 1363,
+    "any_orientation_images": 376
+   }
+  },
+  "after": {
+   "n_test": 742,
+   "visual_test_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   },
+   "nearest_train_clip_quantiles_50_90_100": [
+    0.926,
+    0.954,
+    0.983
+   ],
+   "visual_val_train": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   },
+   "visual_test_val": {
+    "upright_pairs": 0,
+    "upright_images": 0,
+    "any_orientation_pairs": 0,
+    "any_orientation_images": 0
+   }
+  }
+ }
+}

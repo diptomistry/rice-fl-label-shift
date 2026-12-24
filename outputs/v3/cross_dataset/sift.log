@@ -1,0 +1,36 @@
+features 197s
+stage 1: anchor 0/10899, 9472 pairs, 232 candidates, 3s
+stage 1: anchor 500/10899, 4745472 pairs, 293062 candidates, 1280s
+stage 1: anchor 1000/10899, 9481472 pairs, 422277 candidates, 3231s
+stage 1: anchor 1500/10899, 14152056 pairs, 583995 candidates, 5282s
+stage 1: anchor 2000/10899, 18446056 pairs, 708537 candidates, 6739s
+stage 1: anchor 2500/10899, 22233896 pairs, 751884 candidates, 8123s
+stage 1: anchor 3000/10899, 25195896 pairs, 981542 candidates, 9415s
+stage 1: anchor 3500/10899, 28157896 pairs, 1036897 candidates, 10720s
+stage 1: anchor 4000/10899, 31119896 pairs, 1170768 candidates, 11964s
+stage 1: anchor 4500/10899, 34081896 pairs, 1438516 candidates, 12839s
+stage 1: anchor 5000/10899, 37014516 pairs, 1556182 candidates, 13608s
+stage 1: anchor 5500/10899, 39411516 pairs, 1728946 candidates, 20699s
+stage 1: anchor 6000/10899, 41808516 pairs, 1891848 candidates, 49994s
+stage 1: anchor 6500/10899, 42307092 pairs, 1924974 candidates, 50098s
+stage 1: anchor 7000/10899, 42307092 pairs, 1924974 candidates, 50098s
+stage 1: anchor 7500/10899, 42307092 pairs, 1924974 candidates, 50098s
+stage 1: anchor 8000/10899, 42307092 pairs, 1924974 candidates, 50098s
+stage 1: anchor 8500/10899, 42307092 pairs, 1924974 candidates, 50098s
+stage 1: anchor 9000/10899, 42307092 pairs, 1924974 candidates, 50098s
+stage 1: anchor 9500/10899, 42307092 pairs, 1924974 candidates, 50098s
+stage 1: anchor 10000/10899, 42307092 pairs, 1924974 candidates, 50098s
+stage 1: anchor 10500/10899, 42307092 pairs, 1924974 candidates, 50098s
+stage 1 done: 42307092 pairs, 1924974 candidates, 50098s
+stage 2 11203s
+{
+ "cross_dataset_pairs": 42307092,
+ "stage1_candidates": 1924974,
+ "stage2_ge8": 1779,
+ "ge20_any_class": 0,
+ "ge20_same_class": 0,
+ "ge30_any_class": 0,
+ "ge30_same_class": 0,
+ "ge20_by_dataset_pair": [],
+ "max_inliers": 11
+}

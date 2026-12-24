@@ -1,0 +1,248 @@
+\documentclass[12pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{rotating}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lineno}
+\linenumbers
+
+\newcommand{\pmsd}{\ensuremath{\pm}}
+\setlength{\emergencystretch}{2em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+
+
+\renewcommand{\thetable}{S\arabic{table}}
+\begin{document}
+\sloppy
+\begin{center}
+{\Large Supplementary material}\\[4pt]
+Local normalisation helps participants, not newcomers: federated rice leaf disease recognition across heterogeneous public datasets\\[4pt]
+Diptajoy Mistry
+\end{center}
+
+\section*{S1. Implementation details}
+
+This section lists the settings needed to reproduce the results.
+Names in typewriter font are code identifiers.
+
+\paragraph{Model}
+We created the model with the following call:
+{\small
+\begin{verbatim}
+timm.create_model("mobilenetv2_100", pretrained=True,
+                  num_classes=6)
+\end{verbatim}
+}
+The six-way classifier is newly initialised by timm.
+We did not record the timm version used on Kaggle.
+With timm 1.0.32, this call loads the pretrained tag \texttt{ra\_in1k} (Hugging Face Hub \texttt{timm/mobilenetv2\_100.ra\_in1k}).
+% src: src/train_baseline.py (make_model, default model argument); local timm 1.0.32 default_cfg
+For the sensitivity runs, the same call used \texttt{"efficientnet\_b0"}.
+The Kaggle runs loaded \texttt{timm/efficientnet\_b0.ra\_in1k}, as their download log records.
+% src: src/fl_sim.py (--model choices); results/results_fl_effnet_a/__huggingface_repos__.json (repoId timm/efficientnet_b0.ra_in1k)
+On the GPU, forward passes ran in 16-bit automatic mixed precision.
+
+\paragraph{Input}
+Images were normalised with the ImageNet channel mean (0.485, 0.456, 0.406) and standard deviation (0.229, 0.224, 0.225).
+Training used torchvision \texttt{RandomResizedCrop(224)} with its default scale range of 0.08 to 1 and aspect range of 3/4 to 4/3.
+It was followed by \texttt{RandomHorizontalFlip} with probability 0.5.
+Evaluation used \texttt{Resize(256)} on the shorter side and \texttt{CenterCrop(224)}, both with bilinear interpolation.
+% src: src/train_baseline.py (MEAN, STD, TF_TRAIN, TF_EVAL)
+
+\paragraph{Near-duplicate links}
+Each image was rotated by its EXIF tag, converted to RGB and reduced to at most 512 pixels on its long side with Lanczos resampling.
+We computed the pHash with \texttt{imagehash.phash} at its default size of 64 bits.
+CLIP image embeddings came from OpenCLIP \texttt{ViT-B-32} with weights \texttt{laion2b\_s34b\_b79k}, normalised to unit length.
+Both were computed for eight orientations: the original, three rotations by 90 degrees, and four flips and transpositions.
+Two images were linked if, in one orientation, the Hamming distance was at most 6 and the cosine was at least 0.95.
+% src: src/02_duplicates.py; src/02b_orient_features.py; DC section 3, rule 2
+
+\paragraph{Same-leaf links}
+We read each image in greyscale and resized it to 600 pixels on its long side.
+OpenCV SIFT detected up to 1,000 keypoints with a contrast threshold of 0.02, both on the image and on its mirror image.
+Descriptors were converted to RootSIFT (L1 normalisation followed by a square root).
+A first stage used the 400 strongest keypoints of each image.
+It kept a pair if at least 10 matches were mutual nearest neighbours that passed a ratio test of 0.8.
+The second stage used all 1,000 keypoints, the same ratio test and one-to-one matching.
+It then fitted a homography with RANSAC at a reprojection threshold of 6 pixels, at most 2,000 iterations and confidence 0.995.
+We rejected the fit if the absolute determinant of its linear part lay outside 0.05 to 20.
+The inlier count of a pair is the larger of the counts for the original and the mirrored image.
+Pairs with at least 30 inliers in the same class were linked; the strict test used 20.
+% src: src/03c_local_features.py (docstring, STAGE1, K1, K2, inliers); DC section 10
+
+\paragraph{Aggregation and BN state}
+Client weights were $w_k = n_k / \sum_j n_j$, where $n_k$ is the number of training images of client $k$.
+In the sensitivity runs with group weights, $n_k$ was instead the number of distinct training groups of client $k$.
+% src: src/fl_sim.py (--weight groups: w = training groups, group_id)
+The server applied the following function to every shared key of the model state:
+{\small
+\begin{verbatim}
+def average(states, w, keys):
+    return {k: sum(wi * s[k] for wi, s in zip(w, states))
+               if states[0][k].is_floating_point()
+               else states[0][k].clone()
+            for k in keys}
+\end{verbatim}
+}
+% src: src/fl_sim.py (average, verbatim apart from line breaks)
+In FedAvg, \texttt{running\_mean} and \texttt{running\_var} are thus averaged like weights.
+The averaged variance has no term for the spread of the client means.
+The integer counter \texttt{num\_batches\_tracked} is copied from the first client.
+It has no effect on our results, because PyTorch uses it only when the BN momentum is unset, and training used the default momentum of 0.1.
+In FedBN, the BN scale, shift, running statistics and counter of each layer stay on the client.
+For a held-out client, FedBN used \texttt{average} over the four client BN states with the same weights.
+In FedAvg with frozen BN, BN layers stayed in evaluation mode during training.
+Their ImageNet running statistics were therefore never updated or sent, while their scale and shift were averaged.
+% src: src/fl_sim.py (bn_keys, shared, evaluate)
+
+\paragraph{EM prior correction}
+The starting prior $\pi$ is the training class prior: the client-weighted mean of the client priors (the pooled prior for the centralised model).
+The posteriors $p_{ic}$ are the softmax of the logits restricted to the classes the model was trained on.
+Each iteration sets $r_{ic} \propto p_{ic}\, q_c / \pi_c$ over classes with $\pi_c > 0$ and then updates $q_c$ to the mean of $r_{ic}$ over images.
+It stops when the largest change of $q$ falls below $10^{-8}$, or after 10,000 iterations.
+The prediction is the class with the largest $r_{ic}$.
+% src: src/label_shift.py (em_prior, predict_variants); src/fl_sim.py (prior)
+
+\paragraph{AdaBN}
+AdaBN reset the running statistics of every BN layer and set its momentum to none, so PyTorch keeps a plain cumulative average with equal weight per batch.
+Only the BN layers were in training mode, and no gradients were computed.
+The model then saw every unlabelled test image of the dataset once, with the evaluation transform.
+The images were shuffled with a generator seeded by the run's seed.
+They were split into $\max(\lfloor n/128 \rfloor, 1)$ batches of nearly equal size, where $n$ is the number of test images.
+After this pass, the original momentum was restored and the model was put in evaluation mode.
+% src: src/fl_sim.py (adabn)
+
+\paragraph{Post-hoc BN analyses}
+These analyses reuse the final checkpoints and change no learned weight.
+For pooled statistics, the final FedAvg model saw each client's training images once with the evaluation transform, in batches of 32.
+Its BN layers were in training mode with momentum 0, so each layer normalised with batch statistics, as in local training, and kept its stored statistics.
+Hooks recorded the exact mean $\mu_k$ and variance $v_k$ of every BN input over all images of client $k$.
+We pooled them as $\mu = \sum_k w_k \mu_k$ and $v = \sum_k w_k (v_k + \mu_k^2) - \mu^2$ and wrote them into the running statistics.
+For each client's own statistics we wrote $\mu_k$ and $v_k$ instead.
+For FedBN, the nearest client was fixed before any result was seen.
+We passed the unlabelled new images through the model with each client's BN state and recorded the mean and variance of every BN input.
+The distance to client $k$ was the mean over layers and channels of the Kullback-Leibler divergence from this target Gaussian to the client's stored Gaussian.
+The ensemble averaged the four softmax outputs.
+All post-hoc passes ran in float32 on an Apple GPU, while training used 16-bit mixed precision on Kaggle.
+% src: src/12_posthoc_bn.py (docstring); results/posthoc_v3/bn_posthoc.md (check line)
+Recomputing the reported settings this way changed macro-F1 by at most 0.010 per test set, and at least 98.4\% of predictions stayed the same.
+
+\paragraph{Bootstrap}
+Let $G$ be the number of test groups.
+Each resample draws $G$ groups with replacement.
+All images of a drawn group are kept, and a group drawn twice counts twice.
+We summed the confusion matrices of the drawn groups and computed macro-F1 from the sum.
+We used 1,000 resamples and took the 2.5th and 97.5th percentiles as the 95\% CI.
+For a paired difference, both models were scored on the same resamples.
+% src: src/train_baseline.py (group_ci); src/label_shift.py (boot_f1); src/fl_seed_report.py
+
+
+\section*{S2. Additional tables}
+
+\begin{table}[H]
+\centering
+\caption{Expected macro-F1 of predictors that ignore the image, mean over the five test datasets. Scored as the models: classes present in the test set that the model can predict. Random predictors: mean over 1,000 draws. Model classes: the classes of the model's training data (the own client for in-dataset and local models, all six classes in federation, the four training clients in LOCO). Training prior: random labels drawn with the training class shares. Majority: always the most frequent training class.}
+\label{tab:chance}
+% src: results/posthoc_v3/chance_baselines.md (Mean rows)
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Y c >{\centering\arraybackslash}p{1.9cm} >{\centering\arraybackslash}p{1.9cm} >{\centering\arraybackslash}p{1.6cm} c@{}}
+\toprule
+Setting & $1/K$ & Uniform, model classes & Uniform, test classes & Training prior & Majority \\
+\midrule
+In-dataset and local & 0.240 & 0.235 & 0.235 & 0.237 & 0.102 \\
+In federation & 0.240 & 0.193 & 0.235 & 0.194 & 0.080 \\
+LOCO and LODO & 0.240 & 0.194 & 0.237 & 0.178 & 0.035 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Group sizes (images per group) over all images of each dataset, and the number of test groups in the in-dataset split.}
+\label{tab:groupsize}
+% src: results/posthoc_v3/paper_summaries.md (group sizes per dataset)
+\footnotesize
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+Dataset & Images & Groups & Min & Median & Max & Test groups \\
+\midrule
+BD5 & 2,664 & 329 & 1 & 2 & 217 & 47 \\
+Dhan-Shomadhan & 884 & 749 & 1 & 1 & 7 & 115 \\
+Hasan B\&F & 1,130 & 198 & 1 & 4 & 53 & 32 \\
+RiceLeafBD & 1,427 & 919 & 1 & 1 & 94 & 147 \\
+Sethy & 4,794 & 255 & 4 & 12 & 166 & 38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{LOCO per-class F1, standard labels, mean over three seeds.}
+\label{tab:perclass}
+% src: results/posthoc_v3/paper_summaries.md (LOCO per-class F1); per_class_f1.csv
+\footnotesize
+\begin{tabular}{@{}l l c c c c@{}}
+\toprule
+Held out & Class & Centralised & FedBN & Frozen BN & FedAvg \\
+\midrule
+BD5 & Healthy & 0.140 & 0.468 & 0.175 & 0.485 \\
+ & Blast & 0.357 & 0.193 & 0.093 & 0.150 \\
+ & Tungro & 0.499 & 0.379 & 0.755 & 0.393 \\
+ & Sheath Blight & 0.271 & 0.492 & 0.369 & 0.471 \\
+Dhan-Shomadhan & Brown Spot & 0.145 & 0.096 & 0.136 & 0.086 \\
+ & Blast & 0.149 & 0.321 & 0.144 & 0.364 \\
+ & Tungro & 0.706 & 0.651 & 0.641 & 0.660 \\
+ & Sheath Blight & 0.245 & 0.249 & 0.189 & 0.212 \\
+Hasan B\&F & Healthy & 0.321 & 0.509 & 0.796 & 0.597 \\
+ & BLB & 0.103 & 0.215 & 0.327 & 0.211 \\
+ & Brown Spot & 0.483 & 0.338 & 0.320 & 0.321 \\
+ & Blast & 0.096 & 0.222 & 0.238 & 0.156 \\
+ & Sheath Blight & 0.030 & 0.332 & 0.137 & 0.292 \\
+RiceLeafBD & Healthy & 0.714 & 0.420 & 0.739 & 0.529 \\
+ & BLB & 0.186 & 0.337 & 0.475 & 0.376 \\
+ & Brown Spot & 0.493 & 0.518 & 0.649 & 0.412 \\
+ & Tungro & 0.344 & 0.434 & 0.692 & 0.494 \\
+Sethy & BLB & 0.532 & 0.210 & 0.318 & 0.156 \\
+ & Brown Spot & 0.687 & 0.669 & 0.821 & 0.681 \\
+ & Blast & 0.136 & 0.196 & 0.213 & 0.227 \\
+ & Tungro & 0.567 & 0.675 & 0.574 & 0.620 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Single-dataset centralised baseline: the fixed split of Table~2 against 5-fold group-aware cross-validation. Each fold is the test set once, the next fold is the validation set, and the other three train (about 60/20/20 instead of 70/15/15). Folds come from a stratified group k-fold over all images of the dataset (seed 0), so no group is split. Same recipe as Table~2: MobileNetV2, AdamW, early stopping on validation macro-F1. Fold mean: mean~$\pm$~standard deviation of the five fold scores; the folds share training images, so the standard deviation is not a standard error. Pooled: macro-F1 of the out-of-fold predictions of all five folds, with a 95\% CI from 1,000 resamples of groups.}
+\label{tab:cv5}
+% src: results/cv5_v3_split/out/cv5/results_cv5.md and results_baseline.csv (all cells except the first numeric column; pooled values recomputed from preds/ to more digits, same as results_cv5.md); main.tex Table 2 (fixed split, in-dataset column); src/train_baseline.py (--cv5 docstring, cv_folds, default seed 0)
+\small
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+Dataset & Fixed split & Fold mean & Fold range & Pooled [95\% CI] \\
+\midrule
+BD5 & 0.950 & 0.894~$\pm$~0.039 & 0.841 to 0.939 & 0.936 [0.913, 0.954] \\
+Dhan-Shomadhan & 0.657 & 0.732~$\pm$~0.014 & 0.717 to 0.748 & 0.732 [0.698, 0.760] \\
+Hasan B\&F & 0.566 & 0.552~$\pm$~0.071 & 0.459 to 0.649 & 0.588 [0.518, 0.640] \\
+RiceLeafBD & 0.887 & 0.872~$\pm$~0.026 & 0.836 to 0.897 & 0.882 [0.854, 0.901] \\
+Sethy & 0.925 & 0.859~$\pm$~0.013 & 0.850 to 0.882 & 0.865 [0.827, 0.896] \\
+\midrule
+Mean & 0.797 & 0.782 & & 0.801 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Per-class F1 scores in federation, per-class group sizes and confusion matrices for every method, setting and seed are in the released files (\texttt{results/posthoc\_v3}).
+% src: results/posthoc_v3/per_class_f1.csv, group_sizes.csv, confusion.csv, confusion.md
+
+\end{document}

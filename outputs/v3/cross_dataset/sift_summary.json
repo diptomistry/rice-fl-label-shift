@@ -1,0 +1,11 @@
+{
+ "cross_dataset_pairs": 42307092,
+ "stage1_candidates": 1924974,
+ "stage2_ge8": 1779,
+ "ge20_any_class": 0,
+ "ge20_same_class": 0,
+ "ge30_any_class": 0,
+ "ge30_same_class": 0,
+ "ge20_by_dataset_pair": [],
+ "max_inliers": 11
+}

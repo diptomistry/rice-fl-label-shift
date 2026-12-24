@@ -1,0 +1,13 @@
+setting,method,runs,clipped_pct_all_rounds,clipped_pct_rounds_1_10,clipped_pct_rounds_91_100,skipped_pct_all_rounds
+infed,central,3,3.4,29.3,0.1,0.0
+infed,fedavg,3,47.3,86.3,33.1,0.0
+infed,fedavg+gn,1,57.1,82.5,52.1,0.0
+infed,fedavg_frozenbn,3,52.5,82.0,45.8,0.0
+infed,fedbn,3,43.5,86.8,28.9,0.0
+infed,fedprox0.01,1,49.0,87.5,35.4,0.0
+infed,local,3,22.0,76.1,5.5,0.0
+infed,scaffold,1,31.3,88.3,8.9,0.0
+loco,central,15,4.5,35.7,0.3,0.0
+loco,fedavg,15,45.4,85.2,31.5,0.1
+loco,fedavg_frozenbn,15,50.5,79.6,42.5,0.1
+loco,fedbn,15,41.7,85.0,26.5,0.1

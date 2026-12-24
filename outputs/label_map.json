@@ -1,0 +1,158 @@
+{
+  "target_classes": [
+    "Healthy",
+    "BLB",
+    "BrownSpot",
+    "Blast",
+    "Tungro",
+    "SheathBlight"
+  ],
+  "datasets": {
+    "riceleafbd": {
+      "doi": "10.17632/kx9rx8p2mz.1",
+      "map": {
+        "Bacterial Leaf Blight": "BLB",
+        "Brown Spot": "BrownSpot",
+        "Healthy Leaf": "Healthy",
+        "Tungro Virus": "Tungro"
+      }
+    },
+    "dhan_shomadhan": {
+      "doi": "10.17632/znsxdctwtt.1",
+      "map": {
+        "Browon Spot": "BrownSpot",
+        "Brown Spot": "BrownSpot",
+        "Rice Blast": "Blast",
+        "Rice Turgro": "Tungro",
+        "Rice Tungro": "Tungro",
+        "Sheath Blight": "SheathBlight",
+        "Shath Blight": "SheathBlight",
+        "Leaf Scaled": "DROP"
+      }
+    },
+    "bd5": {
+      "doi": "10.17632/sjkptpgv79.2",
+      "map": {
+        "Blast": "Blast",
+        "Normal_Leaf": "Healthy",
+        "Sheath_Blight": "SheathBlight",
+        "Tungro": "Tungro",
+        "Narrow_Brown_Spot": "DROP"
+      }
+    },
+    "hasan_bf": {
+      "doi": "10.17632/hx6f852hw4.2",
+      "map": {
+        "Bacterial Leaf Blight": "BLB",
+        "Brown Spot": "BrownSpot",
+        "Healthy Rice Leaf": "Healthy",
+        "Leaf Blast": "Blast",
+        "Sheath Blight": "SheathBlight",
+        "Leaf scald": "DROP",
+        "Narrow Brown Leaf Spot": "DROP",
+        "Rice Hispa": "DROP"
+      }
+    },
+    "sethy": {
+      "doi": "10.17632/fwcj7stb8r.2",
+      "map": {
+        "Bacterialblight": "BLB",
+        "Blast": "Blast",
+        "Brownspot": "BrownSpot",
+        "Tungro": "Tungro"
+      }
+    }
+  },
+  "confirm_list": [
+    {
+      "dataset": "sethy",
+      "original": "Bacterialblight",
+      "mapped": "BLB",
+      "note": "'Bacterial blight' taken as bacterial leaf blight (Xanthomonas oryzae pv. oryzae)."
+    },
+    {
+      "dataset": "dhan_shomadhan",
+      "original": "Rice Blast",
+      "mapped": "Blast",
+      "note": "Organ not stated; all sampled images are leaves -> treated as leaf blast."
+    },
+    {
+      "dataset": "bd5",
+      "original": "Blast",
+      "mapped": "Blast",
+      "note": "Organ not stated; dataset is leaf images -> leaf blast."
+    },
+    {
+      "dataset": "sethy",
+      "original": "Blast",
+      "mapped": "Blast",
+      "note": "Organ not stated; dataset is leaf images -> leaf blast."
+    },
+    {
+      "dataset": "bd5",
+      "original": "Normal_Leaf",
+      "mapped": "Healthy",
+      "note": "'Normal' taken as healthy."
+    },
+    {
+      "dataset": "dhan_shomadhan",
+      "original": "Leaf Scaled",
+      "mapped": "DROP",
+      "note": "'Leaf Scaled' taken as leaf scald (not a target class)."
+    }
+  ],
+  "decisions_confirmed": [
+    {
+      "dataset": "sethy",
+      "original": "Bacterialblight",
+      "mapped": "BLB",
+      "status": "approved",
+      "date": "2026-12-15"
+    },
+    {
+      "dataset": "dhan_shomadhan",
+      "original": "Rice Blast",
+      "mapped": "Blast",
+      "status": "approved",
+      "date": "2026-12-15"
+    },
+    {
+      "dataset": "bd5",
+      "original": "Blast",
+      "mapped": "Blast",
+      "status": "approved",
+      "date": "2026-12-15"
+    },
+    {
+      "dataset": "sethy",
+      "original": "Blast",
+      "mapped": "Blast",
+      "status": "approved",
+      "date": "2026-12-15"
+    },
+    {
+      "dataset": "bd5",
+      "original": "Normal_Leaf",
+      "mapped": "Healthy",
+      "status": "approved",
+      "date": "2026-12-15"
+    },
+    {
+      "dataset": "dhan_shomadhan",
+      "original": "Leaf Scaled",
+      "mapped": "DROP",
+      "note": "= leaf scald, not a target class",
+      "status": "approved",
+      "date": "2026-12-15"
+    },
+    {
+      "item": "label-conflict duplicate groups",
+      "mapped": "DROP",
+      "n_groups": 32,
+      "n_images": 69,
+      "file": "outputs/label_conflicts.csv",
+      "status": "approved",
+      "date": "2026-12-15"
+    }
+  ]
+}

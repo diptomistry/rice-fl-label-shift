@@ -1,0 +1,145 @@
+setting,method,variant,test_set,n_seeds,mean,sd,seeds,scores
+infed,fedavg,standard,bd5,3,0.6057869797237627,0.0575152626756355,0 1 2,0.6056 0.6634 0.5484
+infed,fedavg,standard,dhan_shomadhan,3,0.6186384752370507,0.05342004174137214,0 1 2,0.5697 0.6756 0.6107
+infed,fedavg,standard,hasan_bf,3,0.5972361089874757,0.03331996956356167,0 1 2,0.6302 0.5979 0.5636
+infed,fedavg,standard,riceleafbd,3,0.8799181297947206,0.008849016590493657,0 1 2,0.8698 0.8862 0.8838
+infed,fedavg,standard,sethy,3,0.7783142712410888,0.03992999732859731,0 1 2,0.7811 0.8168 0.7371
+infed,fedavg,standard,MEAN,3,0.6959787929968199,0.02992039664565584,0 1 2,0.6913 0.7280 0.6687
+infed,fedavg,oracle,bd5,3,0.621296082017436,0.04596804399772967,0 1 2,0.6091 0.6721 0.5827
+infed,fedavg,oracle,dhan_shomadhan,3,0.6653410740562918,0.05394005794983056,0 1 2,0.6382 0.7275 0.6303
+infed,fedavg,oracle,hasan_bf,3,0.6456974710174486,0.041200163480020716,0 1 2,0.6671 0.6718 0.5982
+infed,fedavg,oracle,riceleafbd,3,0.9097299624621696,0.01182981416337447,0 1 2,0.8991 0.9076 0.9225
+infed,fedavg,oracle,sethy,3,0.8712773031052455,0.011016566493744924,0 1 2,0.8694 0.8831 0.8613
+infed,fedavg,oracle,MEAN,3,0.7426683785317184,0.027234058574053914,0 1 2,0.7366 0.7724 0.7190
+infed,fedavg,em,bd5,3,0.5109229712711795,0.039509294916989145,0 1 2,0.4878 0.5565 0.4885
+infed,fedavg,em,dhan_shomadhan,3,0.5326735724072412,0.10512942630427471,0 1 2,0.5139 0.6459 0.4382
+infed,fedavg,em,hasan_bf,3,0.5646704936586348,0.05454398986348087,0 1 2,0.6163 0.5700 0.5076
+infed,fedavg,em,riceleafbd,3,0.8976089672806182,0.02417471839602165,0 1 2,0.8698 0.9096 0.9135
+infed,fedavg,em,sethy,3,0.7387802202699311,0.04326963240130774,0 1 2,0.7392 0.7818 0.6953
+infed,fedavg,em,MEAN,3,0.648931244977521,0.04219247068375101,0 1 2,0.6454 0.6928 0.6086
+infed,fedbn,standard,bd5,3,0.9751415219428493,0.006326829288955935,0 1 2,0.9756 0.9812 0.9686
+infed,fedbn,standard,dhan_shomadhan,3,0.7550973294921773,0.0372644286099558,0 1 2,0.7368 0.7305 0.7980
+infed,fedbn,standard,hasan_bf,3,0.6836537609269122,0.02120561748625656,0 1 2,0.7010 0.6899 0.6600
+infed,fedbn,standard,riceleafbd,3,0.9251953375589282,0.020653690700030237,0 1 2,0.9014 0.9358 0.9384
+infed,fedbn,standard,sethy,3,0.9048331523530292,0.031165943192161823,0 1 2,0.9279 0.8694 0.9173
+infed,fedbn,standard,MEAN,3,0.8487842204547792,0.007552695685015606,0 1 2,0.8485 0.8414 0.8565
+infed,fedbn,oracle,bd5,3,0.9819684781562493,0.0011020924237912348,0 1 2,0.9807 0.9826 0.9826
+infed,fedbn,oracle,dhan_shomadhan,3,0.8081379701863435,0.01716021508169895,0 1 2,0.8102 0.7900 0.8242
+infed,fedbn,oracle,hasan_bf,3,0.7111918437002412,0.02738964620356177,0 1 2,0.7172 0.7351 0.6813
+infed,fedbn,oracle,riceleafbd,3,0.9478447517656768,0.005460945067051142,0 1 2,0.9422 0.9532 0.9481
+infed,fedbn,oracle,sethy,3,0.968747982585247,0.013546199193547593,0 1 2,0.9782 0.9532 0.9748
+infed,fedbn,oracle,MEAN,3,0.8835782052787516,0.001867449106950944,0 1 2,0.8857 0.8828 0.8822
+infed,fedbn,em,bd5,3,0.9844501783138072,0.0032047057970065675,0 1 2,0.9821 0.9832 0.9881
+infed,fedbn,em,dhan_shomadhan,3,0.7354089761844937,0.04502806178085773,0 1 2,0.7319 0.6922 0.7821
+infed,fedbn,em,hasan_bf,3,0.6963032704767107,0.02250559780104495,0 1 2,0.7142 0.7036 0.6710
+infed,fedbn,em,riceleafbd,3,0.9441965161134919,0.011278886038292616,0 1 2,0.9315 0.9481 0.9530
+infed,fedbn,em,sethy,3,0.9241702152348915,0.027234785394149294,0 1 2,0.9487 0.8948 0.9290
+infed,fedbn,em,MEAN,3,0.856905831264679,0.010936951381368111,0 1 2,0.8617 0.8444 0.8646
+loco,fedavg,standard,bd5,1,0.5673158715197623,,0,0.5673
+loco,fedavg,standard,dhan_shomadhan,1,0.32497827746207875,,0,0.3250
+loco,fedavg,standard,hasan_bf,1,0.3230874807311451,,0,0.3231
+loco,fedavg,standard,riceleafbd,1,0.36355446513897216,,0,0.3636
+loco,fedavg,standard,sethy,1,0.5083959853747398,,0,0.5084
+loco,fedavg,standard,MEAN,1,0.41746641604533963,,0,0.4175
+loco,fedavg,oracle,bd5,1,0.574963747612256,,0,0.5750
+loco,fedavg,oracle,dhan_shomadhan,1,0.3589808593682262,,0,0.3590
+loco,fedavg,oracle,hasan_bf,1,0.3444403734181719,,0,0.3444
+loco,fedavg,oracle,riceleafbd,1,0.41628371762098404,,0,0.4163
+loco,fedavg,oracle,sethy,1,0.5387086937649356,,0,0.5387
+loco,fedavg,oracle,MEAN,1,0.44667547835691473,,0,0.4467
+loco,fedavg,em,bd5,1,0.5555436566133997,,0,0.5555
+loco,fedavg,em,dhan_shomadhan,1,0.3580270513235031,,0,0.3580
+loco,fedavg,em,hasan_bf,1,0.28808725675248953,,0,0.2881
+loco,fedavg,em,riceleafbd,1,0.3238187831581159,,0,0.3238
+loco,fedavg,em,sethy,1,0.4693683956633169,,0,0.4694
+loco,fedavg,em,MEAN,1,0.39896902870216505,,0,0.3990
+loco,fedbn,standard,bd5,1,0.3289009861960672,,0,0.3289
+loco,fedbn,standard,dhan_shomadhan,1,0.34378023139080194,,0,0.3438
+loco,fedbn,standard,hasan_bf,1,0.2613355334589114,,0,0.2613
+loco,fedbn,standard,riceleafbd,1,0.37412353587556124,,0,0.3741
+loco,fedbn,standard,sethy,1,0.4849795509236875,,0,0.4850
+loco,fedbn,standard,MEAN,1,0.35862396756900583,,0,0.3586
+loco,fedbn,oracle,bd5,1,0.3301801677780891,,0,0.3302
+loco,fedbn,oracle,dhan_shomadhan,1,0.36991470291212075,,0,0.3699
+loco,fedbn,oracle,hasan_bf,1,0.29614327559892617,,0,0.2961
+loco,fedbn,oracle,riceleafbd,1,0.41934050578942106,,0,0.4193
+loco,fedbn,oracle,sethy,1,0.5080053714847379,,0,0.5080
+loco,fedbn,oracle,MEAN,1,0.384716804712659,,0,0.3847
+loco,fedbn,em,bd5,1,0.12624147684008186,,0,0.1262
+loco,fedbn,em,dhan_shomadhan,1,0.39045354634969015,,0,0.3905
+loco,fedbn,em,hasan_bf,1,0.22132491756715272,,0,0.2213
+loco,fedbn,em,riceleafbd,1,0.31035103066979197,,0,0.3104
+loco,fedbn,em,sethy,1,0.37241128419881353,,0,0.3724
+loco,fedbn,em,MEAN,1,0.284156451125106,,0,0.2842
+loco,fedavg (AdaBN),standard,bd5,1,0.3427267668259428,,0,0.3427
+loco,fedavg (AdaBN),standard,dhan_shomadhan,1,0.27492895218522206,,0,0.2749
+loco,fedavg (AdaBN),standard,hasan_bf,1,0.23696489265191537,,0,0.2370
+loco,fedavg (AdaBN),standard,riceleafbd,1,0.357813910789357,,0,0.3578
+loco,fedavg (AdaBN),standard,sethy,1,0.44854252018200147,,0,0.4485
+loco,fedavg (AdaBN),standard,MEAN,1,0.3321954085268878,,0,0.3322
+loco,fedavg (AdaBN),oracle,bd5,1,0.3699683496339221,,0,0.3700
+loco,fedavg (AdaBN),oracle,dhan_shomadhan,1,0.3078962305813456,,0,0.3079
+loco,fedavg (AdaBN),oracle,hasan_bf,1,0.27821673351358506,,0,0.2782
+loco,fedavg (AdaBN),oracle,riceleafbd,1,0.4416998015813213,,0,0.4417
+loco,fedavg (AdaBN),oracle,sethy,1,0.504391468568942,,0,0.5044
+loco,fedavg (AdaBN),oracle,MEAN,1,0.3804345167758232,,0,0.3804
+loco,fedavg (AdaBN),em,bd5,1,0.3404712576713066,,0,0.3405
+loco,fedavg (AdaBN),em,dhan_shomadhan,1,0.29685287291351925,,0,0.2969
+loco,fedavg (AdaBN),em,hasan_bf,1,0.22610616135841285,,0,0.2261
+loco,fedavg (AdaBN),em,riceleafbd,1,0.36195517279591477,,0,0.3620
+loco,fedavg (AdaBN),em,sethy,1,0.44687559297753493,,0,0.4469
+loco,fedavg (AdaBN),em,MEAN,1,0.3344522115433377,,0,0.3345
+loco,fedbn (AdaBN),standard,bd5,1,0.31951985304349495,,0,0.3195
+loco,fedbn (AdaBN),standard,dhan_shomadhan,1,0.30664299174768317,,0,0.3066
+loco,fedbn (AdaBN),standard,hasan_bf,1,0.24762954762709888,,0,0.2476
+loco,fedbn (AdaBN),standard,riceleafbd,1,0.34325707559429797,,0,0.3433
+loco,fedbn (AdaBN),standard,sethy,1,0.4884633249807591,,0,0.4885
+loco,fedbn (AdaBN),standard,MEAN,1,0.3411025585986668,,0,0.3411
+loco,fedbn (AdaBN),oracle,bd5,1,0.35017231581890895,,0,0.3502
+loco,fedbn (AdaBN),oracle,dhan_shomadhan,1,0.33822786358618695,,0,0.3382
+loco,fedbn (AdaBN),oracle,hasan_bf,1,0.27299010182454675,,0,0.2730
+loco,fedbn (AdaBN),oracle,riceleafbd,1,0.43454063541972815,,0,0.4345
+loco,fedbn (AdaBN),oracle,sethy,1,0.5228780442601892,,0,0.5229
+loco,fedbn (AdaBN),oracle,MEAN,1,0.383761792181912,,0,0.3838
+loco,fedbn (AdaBN),em,bd5,1,0.3194402961713611,,0,0.3194
+loco,fedbn (AdaBN),em,dhan_shomadhan,1,0.33132955940935094,,0,0.3313
+loco,fedbn (AdaBN),em,hasan_bf,1,0.2358653958848699,,0,0.2359
+loco,fedbn (AdaBN),em,riceleafbd,1,0.351149907887907,,0,0.3511
+loco,fedbn (AdaBN),em,sethy,1,0.47826699252933985,,0,0.4783
+loco,fedbn (AdaBN),em,MEAN,1,0.34321043037656573,,0,0.3432
+loco,fedavg_frozenbn,standard,bd5,1,0.38028820504597555,,0,0.3803
+loco,fedavg_frozenbn,standard,dhan_shomadhan,1,0.24998567526439736,,0,0.2500
+loco,fedavg_frozenbn,standard,hasan_bf,1,0.3469142242824267,,0,0.3469
+loco,fedavg_frozenbn,standard,riceleafbd,1,0.6092480912762884,,0,0.6092
+loco,fedavg_frozenbn,standard,sethy,1,0.5156724243519042,,0,0.5157
+loco,fedavg_frozenbn,standard,MEAN,1,0.4204217240441984,,0,0.4204
+loco,fedavg_frozenbn,oracle,bd5,1,0.3902780682213837,,0,0.3903
+loco,fedavg_frozenbn,oracle,dhan_shomadhan,1,0.26870569995858745,,0,0.2687
+loco,fedavg_frozenbn,oracle,hasan_bf,1,0.37211064519227266,,0,0.3721
+loco,fedavg_frozenbn,oracle,riceleafbd,1,0.6656282178405655,,0,0.6656
+loco,fedavg_frozenbn,oracle,sethy,1,0.5184308332749676,,0,0.5184
+loco,fedavg_frozenbn,oracle,MEAN,1,0.4430306928975554,,0,0.4430
+loco,fedavg_frozenbn,em,bd5,1,0.29578502187447253,,0,0.2958
+loco,fedavg_frozenbn,em,dhan_shomadhan,1,0.29282380808001024,,0,0.2928
+loco,fedavg_frozenbn,em,hasan_bf,1,0.3503722903369114,,0,0.3504
+loco,fedavg_frozenbn,em,riceleafbd,1,0.6037811157932431,,0,0.6038
+loco,fedavg_frozenbn,em,sethy,1,0.4314970381858092,,0,0.4315
+loco,fedavg_frozenbn,em,MEAN,1,0.3948518548540893,,0,0.3949
+loco,fedavg_frozenbn (AdaBN),standard,bd5,1,0.27825438876137376,,0,0.2783
+loco,fedavg_frozenbn (AdaBN),standard,dhan_shomadhan,1,0.2479008607869933,,0,0.2479
+loco,fedavg_frozenbn (AdaBN),standard,hasan_bf,1,0.2226564266025115,,0,0.2227
+loco,fedavg_frozenbn (AdaBN),standard,riceleafbd,1,0.24813437962181817,,0,0.2481
+loco,fedavg_frozenbn (AdaBN),standard,sethy,1,0.32661818082854754,,0,0.3266
+loco,fedavg_frozenbn (AdaBN),standard,MEAN,1,0.2647128473202488,,0,0.2647
+loco,fedavg_frozenbn (AdaBN),oracle,bd5,1,0.3903084234996176,,0,0.3903
+loco,fedavg_frozenbn (AdaBN),oracle,dhan_shomadhan,1,0.2716976960231872,,0,0.2717
+loco,fedavg_frozenbn (AdaBN),oracle,hasan_bf,1,0.22048741645070105,,0,0.2205
+loco,fedavg_frozenbn (AdaBN),oracle,riceleafbd,1,0.32779720084740593,,0,0.3278
+loco,fedavg_frozenbn (AdaBN),oracle,sethy,1,0.35319610523821804,,0,0.3532
+loco,fedavg_frozenbn (AdaBN),oracle,MEAN,1,0.312697368411826,,0,0.3127
+loco,fedavg_frozenbn (AdaBN),em,bd5,1,0.22451264106229052,,0,0.2245
+loco,fedavg_frozenbn (AdaBN),em,dhan_shomadhan,1,0.25037384806602475,,0,0.2504
+loco,fedavg_frozenbn (AdaBN),em,hasan_bf,1,0.19842316241991548,,0,0.1984
+loco,fedavg_frozenbn (AdaBN),em,riceleafbd,1,0.18845017480610124,,0,0.1885
+loco,fedavg_frozenbn (AdaBN),em,sethy,1,0.23393043999819807,,0,0.2339
+loco,fedavg_frozenbn (AdaBN),em,MEAN,1,0.219138053270506,,0,0.2191

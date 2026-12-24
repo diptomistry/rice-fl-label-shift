@@ -1,0 +1,31 @@
+{
+ "cross_dataset_pairs": 42307092,
+ "near_dup_pairs": 0,
+ "near_dup_pairs_same_class": 0,
+ "clip_ge_095_pairs": 45,
+ "clip_ge_095_same_class": 3,
+ "phash_le_6_pairs": 22,
+ "clip_ge_095_phash_range": [
+  22,
+  30
+ ],
+ "clip_ge_095_by_dataset_pair": [
+  {
+   "dataset_i": "dhan_shomadhan",
+   "dataset_j": "hasan_bf",
+   "n": 17
+  },
+  {
+   "dataset_i": "riceleafbd",
+   "dataset_j": "dhan_shomadhan",
+   "n": 21
+  },
+  {
+   "dataset_i": "riceleafbd",
+   "dataset_j": "hasan_bf",
+   "n": 7
+  }
+ ],
+ "min_phash_hamming_any_pair": 2,
+ "max_clip_cos_any_pair": 0.9608
+}

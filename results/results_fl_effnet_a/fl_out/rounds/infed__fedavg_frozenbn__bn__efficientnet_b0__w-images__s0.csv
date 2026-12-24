@@ -1,0 +1,2 @@
+round,lr,loss_bd5,skipped_pct_bd5,clipped_pct_bd5,grad_norm_bd5,loss_dhan_shomadhan,skipped_pct_dhan_shomadhan,clipped_pct_dhan_shomadhan,grad_norm_dhan_shomadhan,loss_hasan_bf,skipped_pct_hasan_bf,clipped_pct_hasan_bf,grad_norm_hasan_bf,loss_riceleafbd,skipped_pct_riceleafbd,clipped_pct_riceleafbd,grad_norm_riceleafbd,loss_sethy,skipped_pct_sethy,clipped_pct_sethy,grad_norm_sethy
+1,0.01,1.143736709504438,8.47,100.0,30.8666,2.1596461142263106,5.0,100.0,46.1521,1.8686068156484668,0.0,100.0,32.7258,1.1994185121218057,3.03,100.0,30.2909,,36.27,100.0,106718.5658

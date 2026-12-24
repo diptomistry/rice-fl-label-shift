@@ -1,0 +1,628 @@
+{
+ "riceleafbd": {
+  "v2": {
+   "n": {
+    "train": 1006,
+    "val": 211,
+    "test": 210
+   },
+   "time_test_train": {
+    "n_with_time": 66,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 44
+   },
+   "visual_test_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_train": {
+    "pairs": 151,
+    "images": 52
+   },
+   "sift8_29_test_train": {
+    "pairs": 102,
+    "images": 33
+   },
+   "time_val_train": {
+    "n_with_time": 67,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 49
+   },
+   "visual_val_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_val_train": {
+    "pairs": 268,
+    "images": 58
+   },
+   "sift8_29_val_train": {
+    "pairs": 195,
+    "images": 46
+   },
+   "time_test_val": {
+    "n_with_time": 66,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 14
+   },
+   "visual_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_val": {
+    "pairs": 31,
+    "images": 18
+   },
+   "sift8_29_test_val": {
+    "pairs": 29,
+    "images": 17
+   }
+  },
+  "v3": {
+   "n": {
+    "train": 1037,
+    "val": 195,
+    "test": 195
+   },
+   "time_test_train": {
+    "n_with_time": 54,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 37
+   },
+   "visual_test_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_test_train": {
+    "pairs": 25,
+    "images": 17
+   },
+   "time_val_train": {
+    "n_with_time": 51,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 27
+   },
+   "visual_val_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_val_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_val_train": {
+    "pairs": 25,
+    "images": 20
+   },
+   "time_test_val": {
+    "n_with_time": 54,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 11
+   },
+   "visual_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_test_val": {
+    "pairs": 7,
+    "images": 7
+   }
+  }
+ },
+ "dhan_shomadhan": {
+  "v2": {
+   "n": {
+    "train": 620,
+    "val": 132,
+    "test": 132
+   },
+   "time_test_train": {
+    "n_with_time": 132,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 75
+   },
+   "visual_test_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_train": {
+    "pairs": 1,
+    "images": 1
+   },
+   "sift8_29_test_train": {
+    "pairs": 3,
+    "images": 2
+   },
+   "time_val_train": {
+    "n_with_time": 132,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 56
+   },
+   "visual_val_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_val_train": {
+    "pairs": 4,
+    "images": 2
+   },
+   "sift8_29_val_train": {
+    "pairs": 3,
+    "images": 3
+   },
+   "time_test_val": {
+    "n_with_time": 132,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 18
+   },
+   "visual_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_test_val": {
+    "pairs": 1,
+    "images": 1
+   }
+  },
+  "v3": {
+   "n": {
+    "train": 620,
+    "val": 132,
+    "test": 132
+   },
+   "time_test_train": {
+    "n_with_time": 132,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 65
+   },
+   "visual_test_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_test_train": {
+    "pairs": 3,
+    "images": 3
+   },
+   "time_val_train": {
+    "n_with_time": 132,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 68
+   },
+   "visual_val_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_val_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_val_train": {
+    "pairs": 3,
+    "images": 3
+   },
+   "time_test_val": {
+    "n_with_time": 132,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 17
+   },
+   "visual_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_test_val": {
+    "pairs": 0,
+    "images": 0
+   }
+  }
+ },
+ "bd5": {
+  "v2": {
+   "n": {
+    "train": 1833,
+    "val": 430,
+    "test": 401
+   },
+   "time_test_train": {
+    "n_with_time": 401,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 188
+   },
+   "visual_test_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_train": {
+    "pairs": 97,
+    "images": 31
+   },
+   "sift8_29_test_train": {
+    "pairs": 1232,
+    "images": 234
+   },
+   "time_val_train": {
+    "n_with_time": 430,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 168
+   },
+   "visual_val_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_val_train": {
+    "pairs": 73,
+    "images": 33
+   },
+   "sift8_29_val_train": {
+    "pairs": 1175,
+    "images": 239
+   },
+   "time_test_val": {
+    "n_with_time": 401,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 27
+   },
+   "visual_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_val": {
+    "pairs": 16,
+    "images": 7
+   },
+   "sift8_29_test_val": {
+    "pairs": 196,
+    "images": 112
+   }
+  },
+  "v3": {
+   "n": {
+    "train": 1859,
+    "val": 412,
+    "test": 393
+   },
+   "time_test_train": {
+    "n_with_time": 393,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 132
+   },
+   "visual_test_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_test_train": {
+    "pairs": 991,
+    "images": 230
+   },
+   "time_val_train": {
+    "n_with_time": 412,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 137
+   },
+   "visual_val_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_val_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_val_train": {
+    "pairs": 968,
+    "images": 232
+   },
+   "time_test_val": {
+    "n_with_time": 393,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 55
+   },
+   "visual_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_test_val": {
+    "pairs": 319,
+    "images": 137
+   }
+  }
+ },
+ "hasan_bf": {
+  "v2": {
+   "n": {
+    "train": 817,
+    "val": 157,
+    "test": 156
+   },
+   "time_test_train": {
+    "n_with_time": 156,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 50
+   },
+   "visual_test_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_train": {
+    "pairs": 482,
+    "images": 25
+   },
+   "sift8_29_test_train": {
+    "pairs": 24,
+    "images": 16
+   },
+   "time_val_train": {
+    "n_with_time": 157,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 55
+   },
+   "visual_val_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_val_train": {
+    "pairs": 139,
+    "images": 19
+   },
+   "sift8_29_val_train": {
+    "pairs": 37,
+    "images": 18
+   },
+   "time_test_val": {
+    "n_with_time": 156,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 17
+   },
+   "visual_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_val": {
+    "pairs": 60,
+    "images": 12
+   },
+   "sift8_29_test_val": {
+    "pairs": 1,
+    "images": 1
+   }
+  },
+  "v3": {
+   "n": {
+    "train": 799,
+    "val": 146,
+    "test": 185
+   },
+   "time_test_train": {
+    "n_with_time": 185,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 35
+   },
+   "visual_test_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_test_train": {
+    "pairs": 4,
+    "images": 4
+   },
+   "time_val_train": {
+    "n_with_time": 146,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 67
+   },
+   "visual_val_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_val_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_val_train": {
+    "pairs": 8,
+    "images": 7
+   },
+   "time_test_val": {
+    "n_with_time": 185,
+    "within_5s": 0,
+    "within_10s": 0,
+    "within_30s": 7
+   },
+   "visual_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_test_val": {
+    "pairs": 0,
+    "images": 0
+   }
+  }
+ },
+ "sethy": {
+  "v2": {
+   "n": {
+    "train": 3251,
+    "val": 801,
+    "test": 742
+   },
+   "visual_test_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_train": {
+    "pairs": 48,
+    "images": 18
+   },
+   "sift8_29_test_train": {
+    "pairs": 1109,
+    "images": 102
+   },
+   "visual_val_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_val_train": {
+    "pairs": 37,
+    "images": 10
+   },
+   "sift8_29_val_train": {
+    "pairs": 1007,
+    "images": 236
+   },
+   "visual_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_test_val": {
+    "pairs": 681,
+    "images": 56
+   }
+  },
+  "v3": {
+   "n": {
+    "train": 3259,
+    "val": 784,
+    "test": 751
+   },
+   "visual_test_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_test_train": {
+    "pairs": 1593,
+    "images": 186
+   },
+   "visual_val_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_val_train": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_val_train": {
+    "pairs": 811,
+    "images": 176
+   },
+   "visual_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift30_test_val": {
+    "pairs": 0,
+    "images": 0
+   },
+   "sift8_29_test_val": {
+    "pairs": 12,
+    "images": 12
+   }
+  }
+ },
+ "cross_dataset_visual": {
+  "riceleafbd~dhan_shomadhan": {
+   "pairs": 0,
+   "images": 0
+  },
+  "riceleafbd~bd5": {
+   "pairs": 0,
+   "images": 0
+  },
+  "riceleafbd~hasan_bf": {
+   "pairs": 0,
+   "images": 0
+  },
+  "riceleafbd~sethy": {
+   "pairs": 0,
+   "images": 0
+  },
+  "dhan_shomadhan~bd5": {
+   "pairs": 0,
+   "images": 0
+  },
+  "dhan_shomadhan~hasan_bf": {
+   "pairs": 0,
+   "images": 0
+  },
+  "dhan_shomadhan~sethy": {
+   "pairs": 0,
+   "images": 0
+  },
+  "bd5~hasan_bf": {
+   "pairs": 0,
+   "images": 0
+  },
+  "bd5~sethy": {
+   "pairs": 0,
+   "images": 0
+  },
+  "hasan_bf~sethy": {
+   "pairs": 0,
+   "images": 0
+  }
+ }
+}

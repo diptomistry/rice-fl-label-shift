@@ -1,0 +1,484 @@
+% Every entry below was checked against one of these sources (named in the "note to self" comment above each entry):
+%   S1  = step1_novelty_check.md (PaperPublish/)
+%   AGR = reference list of PapersToRead/1-s2.0-S0957417425019906-main.pdf (AGRIFOLD)
+%   CHO = reference list of PapersToRead/mathematics-13-01401.pdf (Chorney et al.)
+%   PAU = reference list of PapersToRead/2609.31709v1.pdf (Paul)
+%   MEN = rice_fl/outputs/mendeley_metadata/*.json (Mendeley Data API responses saved on disk)
+%   T1  = rice_fl/results/paper/table1_datasets.md (DOIs of the archives actually used)
+%   XR  = Crossref REST API record for the DOI (api.crossref.org/works/<doi>), checked 2026-12-20
+%   ARX = arXiv API record (export.arxiv.org/api/query?id_list=...), checked 2026-12-20
+%   MAPI= Mendeley Data public API record for the dataset, checked 2026-12-20
+%   PMLR= proceedings.mlr.press landing page metadata, checked 2026-12-20
+% Page ranges use {\char45} so that BibTeX does not turn the hyphen into a dash.
+% Anything not verifiable from these sources is cited in main.tex as \cite{TODO-...} and listed in paper/TODO_citations.md.
+
+% S1, PDF title page
+@article{piccialli2025agrifold,
+  author  = {Piccialli, Francesco and Della Bruna, Ciro and Chiaro, Diletta and Qi, Pian and Savoia, Martina},
+  title   = {{AGRIFOLD}: {AGRIculture} Federated learning for Optimized Leaf disease Detection},
+  journal = {Expert Systems with Applications},
+  volume  = {289},
+  pages   = {128371},
+  year    = {2025},
+  doi     = {10.1016/j.eswa.2025.128371}
+}
+
+% S1, PDF title page
+@article{chorney2025federated,
+  author  = {Chorney, Wesley and Rahman, Abdur and Wang, Yibin and Wang, Haifeng and Peng, Zhaohua},
+  title   = {Federated Learning for Heterogeneous Multi-Site Crop Disease Diagnosis},
+  journal = {Mathematics},
+  volume  = {13},
+  number  = {9},
+  pages   = {1401},
+  year    = {2025},
+  doi     = {10.3390/math13091401}
+}
+
+% S1, PDF title page
+@misc{paul2026cross,
+  author       = {Paul, Anindya},
+  title        = {Cross-Dataset Generalization of {Bangladeshi} Rice Leaf Disease Classifiers: Benchmark, Diagnosis, and Mitigation},
+  howpublished = {arXiv preprint arXiv:2609.31709},
+  year         = {2026}
+}
+
+% AGR, CHO
+@inproceedings{mcmahan2017communication,
+  author    = {McMahan, B. and Moore, E. and Ramage, D. and Hampson, S. and {y Arcas}, B. A.},
+  title     = {Communication-efficient learning of deep networks from decentralized data},
+  booktitle = {Proceedings of the 20th International Conference on Artificial Intelligence and Statistics},
+  pages     = {1273{\char45}1282},
+  year      = {2017}
+}
+
+% AGR
+@article{li2020fedprox,
+  author  = {Li, T. and Sahu, A. K. and Zaheer, M. and Sanjabi, M. and Talwalkar, A. and Smith, V.},
+  title   = {Federated optimization in heterogeneous networks},
+  journal = {Proceedings of Machine Learning and Systems},
+  volume  = {2},
+  pages   = {429{\char45}450},
+  year    = {2020}
+}
+
+% AGR
+@inproceedings{karimireddy2020scaffold,
+  author    = {Karimireddy, S. P. and Kale, S. and Mohri, M. and Reddi, S. and Stich, S. and Suresh, A. T.},
+  title     = {{SCAFFOLD}: Stochastic controlled averaging for federated learning},
+  booktitle = {International Conference on Machine Learning},
+  pages     = {5132{\char45}5143},
+  year      = {2020}
+}
+
+% AGR; ARX (arXiv:2102.07623, comment "Accepted at ICLR 2021")
+@inproceedings{li2021fedbn,
+  author    = {Li, Xiaoxiao and Jiang, Meirui and Zhang, Xiaofei and Kamp, Michael and Dou, Qi},
+  title     = {{FedBN}: Federated learning on non-{IID} features via local batch normalization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+  note      = {arXiv:2102.07623}
+}
+
+% AGR, CHO
+@article{li2020challenges,
+  author  = {Li, T. and Sahu, A. K. and Talwalkar, A. and Smith, V.},
+  title   = {Federated learning: Challenges, methods, and future directions},
+  journal = {IEEE Signal Processing Magazine},
+  volume  = {37},
+  number  = {3},
+  pages   = {50{\char45}60},
+  year    = {2020}
+}
+
+% AGR, CHO
+@misc{beutel2022flower,
+  author       = {Beutel, D. J. and Topal, T. and Mathur, A. and Qiu, X. and Fernandez-Marques, J. and Gao, Y. and Sani, L. and Li, K. H. and Parcollet, T. and {de Gusm{\~a}o}, P. P. B. and others},
+  title        = {Flower: A Friendly Federated Learning Framework},
+  howpublished = {\url{https://hal.science/hal-03601230/}},
+  year         = {2022}
+}
+
+% PAU
+@misc{li2016adabn,
+  author       = {Li, Yanghao and Wang, Naiyan and Shi, Jian and Liu, Jiaying and Hou, Xiaodi},
+  title        = {Revisiting batch normalization for practical domain adaptation},
+  howpublished = {arXiv preprint arXiv:1603.04779},
+  year         = {2016}
+}
+
+% PAU
+@book{quinonero2009dataset,
+  author    = {Qui{\~n}onero-Candela, Joaquin and Sugiyama, Masashi and Schwaighofer, Anton and Lawrence, Neil D.},
+  title     = {Dataset Shift in Machine Learning},
+  publisher = {MIT Press},
+  year      = {2009}
+}
+
+% PAU
+@article{zhou2022domain,
+  author  = {Zhou, Kaiyang and Liu, Ziwei and Qiao, Yu and Xiang, Tao and Loy, Chen Change},
+  title   = {Domain generalization: A survey},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {45},
+  number  = {4},
+  pages   = {4396{\char45}4415},
+  year    = {2022}
+}
+
+% PAU
+@article{barbedo2018impact,
+  author  = {Barbedo, Jayme Garcia Arnal},
+  title   = {Impact of dataset size and variety on the effectiveness of deep learning and transfer learning for plant disease classification},
+  journal = {Computers and Electronics in Agriculture},
+  volume  = {153},
+  pages   = {46{\char45}53},
+  year    = {2018}
+}
+
+% PAU
+@article{mohanty2016using,
+  author  = {Mohanty, Sharada P. and Hughes, David P. and Salath{\'e}, Marcel},
+  title   = {Using deep learning for image-based plant disease detection},
+  journal = {Frontiers in Plant Science},
+  volume  = {7},
+  pages   = {1419},
+  year    = {2016}
+}
+
+% PAU
+@article{ferentinos2018deep,
+  author  = {Ferentinos, Konstantinos P.},
+  title   = {Deep learning models for plant disease detection and diagnosis},
+  journal = {Computers and Electronics in Agriculture},
+  volume  = {145},
+  pages   = {311{\char45}318},
+  year    = {2018}
+}
+
+% PAU
+@misc{wightman2019timm,
+  author       = {Wightman, Ross},
+  title        = {{PyTorch} Image Models (timm)},
+  howpublished = {\url{https://github.com/huggingface/pytorch-image-models}},
+  year         = {2019}
+}
+
+% CHO
+@inproceedings{sandler2018mobilenetv2,
+  author    = {Sandler, M. and Howard, A. and Zhu, M. and Zhmoginov, A. and Chen, L. C.},
+  title     = {{MobileNetV2}: Inverted residuals and linear bottlenecks},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition},
+  pages     = {4510{\char45}4520},
+  year      = {2018}
+}
+
+% AGR, CHO
+@article{aggarwal2024resource,
+  author  = {Aggarwal, M. and Khullar, V. and Goyal, N. and Prola, T. A.},
+  title   = {Resource-efficient federated learning over {IoAT} for rice leaf disease classification},
+  journal = {Computers and Electronics in Agriculture},
+  volume  = {221},
+  pages   = {109001},
+  year    = {2024}
+}
+
+% AGR
+@article{sethy2020deep,
+  author  = {Sethy, P. K. and Barpanda, N. K. and Rath, A. K. and Behera, S. K.},
+  title   = {Deep feature based rice leaf disease identification using support vector machine},
+  journal = {Computers and Electronics in Agriculture},
+  volume  = {175},
+  pages   = {105527},
+  year    = {2020},
+  doi     = {10.1016/j.compag.2020.105527}
+}
+
+% Datasets
+
+% MAPI (authors: the record lists only these two; PAU listed six); title from PAU; DOI from T1
+@misc{rimi2025riceleafbd,
+  author       = {Rimi, Sadia Afrin and Chowdhury, Md Jalal Uddin},
+  title        = {{RiceLeafBD}: A real-field image dataset for rice leaf disease detection and classification in {Bangladesh}},
+  howpublished = {Mendeley Data, version 1},
+  year         = {2025},
+  doi          = {10.17632/kx9rx8p2mz.1}
+}
+
+% PAU, CHO; DOI from T1
+@misc{hossain2021dhan,
+  author       = {Hossain, M. F. and Abujar, S. and Noori, S. R. H. and Hossain, S. A.},
+  title        = {{Dhan-Shomadhan}: A dataset of rice leaf disease classification for {Bangladeshi} local rice},
+  howpublished = {Mendeley Data, version 1},
+  year         = {2021},
+  doi          = {10.17632/znsxdctwtt.1}
+}
+
+% CHO (author, title); MAPI: version 2 published 2024-07-18 (version 1: 2020-07-18); DOI from T1
+@misc{sethy2020data,
+  author       = {Sethy, P. K.},
+  title        = {Rice Leaf Disease Image Samples},
+  howpublished = {Mendeley Data, version 2},
+  year         = {2024},
+  doi          = {10.17632/fwcj7stb8r.2}
+}
+
+% MEN (sjkptpgv79_v2.json: title, authors, version, DOI, publication date 2026-07-28)
+@misc{islam2026bd5,
+  author       = {Islam, Md Nafijul and Habib, Md Nayeem Hasan and Hasan, Sojib and Mojumdar, Mayen Uddin},
+  title        = {{RiceLeafDisease-BD5}: A Field-Collected Five-Class Image Dataset from {Bangladesh}},
+  howpublished = {Mendeley Data, version 2},
+  year         = {2026},
+  doi          = {10.17632/sjkptpgv79.2}
+}
+
+% MAPI (title, authors, version 2, published 2023-11-27, CC BY 4.0); DOI from T1
+@misc{hasan2023dataset,
+  author       = {Hasan, Mehedi and Khatun, Sonia and Raihan, Md. Abu and Uddin, Abdul Hasib},
+  title        = {Rice Leaf Bacterial and Fungal Disease Dataset},
+  howpublished = {Mendeley Data, version 2},
+  year         = {2023},
+  doi          = {10.17632/hx6f852hw4.2}
+}
+
+% Methods and tools
+
+% XR 10.3390/agronomy13102483 (title, authors, volume, issue, article number); abstract read for the description in Section 2.2
+@article{aggarwal2023agronomy,
+  author  = {Aggarwal, Meenakshi and Khullar, Vikas and Goyal, Nitin and Gautam, Rashi and Alblehai, Fahad and Elghatwary, Magdy and Singh, Aman},
+  title   = {Federated Transfer Learning for Rice-Leaf Disease Classification across Multiclient Cross-Silo Datasets},
+  journal = {Agronomy},
+  volume  = {13},
+  number  = {10},
+  pages   = {2483},
+  year    = {2023},
+  doi     = {10.3390/agronomy13102483}
+}
+
+% ARX 2611.06221 (title, authors, abstract read for the description in Section 2.2)
+@misc{saini2026fedxcrop,
+  author       = {Saini, Kriti and P, Manikandan},
+  title        = {{FedXCrop}: Privacy-Preserving Crop Disease Detection via Federated Learning with Post-Aggregation Explainability under Non-{IID} Farm Distributions},
+  howpublished = {arXiv preprint arXiv:2611.06221},
+  year         = {2026}
+}
+
+% XR 10.1007/978-3-030-01261-8_1
+@inproceedings{wu2018group,
+  author    = {Wu, Yuxin and He, Kaiming},
+  title     = {Group Normalization},
+  booktitle = {Computer Vision {\textendash} ECCV 2018},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {11217},
+  publisher = {Springer},
+  pages     = {3{\char45}19},
+  year      = {2018},
+  doi       = {10.1007/978-3-030-01261-8_1}
+}
+
+% XR 10.1109/ICCV51070.2023.01505
+@inproceedings{park2023label,
+  author    = {Park, Sunghyun and Yang, Seunghan and Choo, Jaegul and Yun, Sungrack},
+  title     = {Label Shift Adapter for Test-Time Adaptation under Covariate and Label Shifts},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages     = {16375{\char45}16385},
+  year      = {2023},
+  doi       = {10.1109/ICCV51070.2023.01505}
+}
+
+% ARX 2402.04958 (comment: "Accepted at the Conference on Lifelong Learning Agents (CoLLAs) 2024")
+@misc{vianna2024channel,
+  author       = {Vianna, Pedro and Chaudhary, Muawiz and Mehrbod, Paria and Tang, An and Cloutier, Guy and Wolf, Guy and Eickenberg, Michael and Belilovsky, Eugene},
+  title        = {Channel-Selective Normalization for Label-Shift Robust Test-Time Adaptation},
+  howpublished = {Conference on Lifelong Learning Agents (CoLLAs) 2024; arXiv preprint arXiv:2402.04958},
+  year         = {2024}
+}
+
+% XR 10.1162/089976602753284446
+@article{saerens2002adjusting,
+  author  = {Saerens, Marco and Latinne, Patrice and Decaestecker, Christine},
+  title   = {Adjusting the Outputs of a Classifier to New a Priori Probabilities: A Simple Procedure},
+  journal = {Neural Computation},
+  volume  = {14},
+  number  = {1},
+  pages   = {21{\char45}41},
+  year    = {2002},
+  doi     = {10.1162/089976602753284446}
+}
+
+% Title page of the thesis PDF (phash.org/docs/pubs/thesis_zauner.pdf), read 2026-12-20
+@mastersthesis{zauner2010implementation,
+  author = {Zauner, Christoph},
+  title  = {Implementation and Benchmarking of Perceptual Image Hash Functions},
+  school = {Upper Austria University of Applied Sciences, Hagenberg Campus},
+  type   = {Master's thesis (Diplomarbeit)},
+  year   = {2010}
+}
+
+% PMLR (radford21a: title, pages 8748 to 8763, ICML 2021); ARX 2103.00020 (author list)
+@inproceedings{radford2021learning,
+  author    = {Radford, Alec and Kim, Jong Wook and Hallacy, Chris and Ramesh, Aditya and Goh, Gabriel and Agarwal, Sandhini and Sastry, Girish and Askell, Amanda and Mishkin, Pamela and Clark, Jack and Krueger, Gretchen and Sutskever, Ilya},
+  title     = {Learning Transferable Visual Models From Natural Language Supervision},
+  booktitle = {Proceedings of the 38th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {139},
+  pages     = {8748{\char45}8763},
+  year      = {2021}
+}
+
+% XR 10.1023/B:VISI.0000029664.99615.94
+@article{lowe2004distinctive,
+  author  = {Lowe, David G.},
+  title   = {Distinctive Image Features from Scale-Invariant Keypoints},
+  journal = {International Journal of Computer Vision},
+  volume  = {60},
+  number  = {2},
+  pages   = {91{\char45}110},
+  year    = {2004},
+  doi     = {10.1023/B:VISI.0000029664.99615.94}
+}
+
+% XR 10.1145/358669.358692
+@article{fischler1981random,
+  author  = {Fischler, Martin A. and Bolles, Robert C.},
+  title   = {Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography},
+  journal = {Communications of the ACM},
+  volume  = {24},
+  number  = {6},
+  pages   = {381{\char45}395},
+  year    = {1981},
+  doi     = {10.1145/358669.358692}
+}
+
+% XR 10.1109/CVPR.2009.5206848
+@inproceedings{deng2009imagenet,
+  author    = {Deng, Jia and Dong, Wei and Socher, Richard and Li, Li-Jia and Li, Kai and Fei-Fei, Li},
+  title     = {{ImageNet}: A large-scale hierarchical image database},
+  booktitle = {2009 IEEE Conference on Computer Vision and Pattern Recognition},
+  pages     = {248{\char45}255},
+  year      = {2009},
+  doi       = {10.1109/CVPR.2009.5206848}
+}
+
+% ARX 1608.03983 (comment: "ICLR 2017 conference paper")
+@inproceedings{loshchilov2017sgdr,
+  author    = {Loshchilov, Ilya and Hutter, Frank},
+  title     = {{SGDR}: Stochastic Gradient Descent with Warm Restarts},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2017},
+  note      = {arXiv:1608.03983}
+}
+
+% XR 10.1007/978-1-4899-4541-9 (Springer US record, issued 1993)
+@book{efron1993introduction,
+  author    = {Efron, Bradley and Tibshirani, Robert J.},
+  title     = {An Introduction to the Bootstrap},
+  publisher = {Chapman and Hall},
+  address   = {New York},
+  year      = {1993},
+  doi       = {10.1007/978-1-4899-4541-9}
+}
+
+% PMLR (tan19a: title, authors, pages 6105 to 6114, ICML 2019, volume 97), read 2026-12-24
+@inproceedings{tan2019efficientnet,
+  author    = {Tan, Mingxing and Le, Quoc},
+  title     = {{EfficientNet}: Rethinking Model Scaling for Convolutional Neural Networks},
+  booktitle = {Proceedings of the 36th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {97},
+  pages     = {6105{\char45}6114},
+  year      = {2019}
+}
+
+% XR 10.1109/CVPR46437.2021.00107 (title, authors, pages 1013 to 1023, CVPR 2021), read 2026-12-24
+@inproceedings{liu2021feddg,
+  author    = {Liu, Quande and Chen, Cheng and Qin, Jing and Dou, Qi and Heng, Pheng-Ann},
+  title     = {{FedDG}: Federated Domain Generalization on Medical Image Segmentation via Episodic Learning in Continuous Frequency Space},
+  booktitle = {2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {1013{\char45}1023},
+  year      = {2021},
+  doi       = {10.1109/CVPR46437.2021.00107}
+}
+
+% XR 10.52202/068431-2814 (title, authors, Advances in Neural Information Processing Systems 35, pages 38831 to 38843), read 2026-12-24
+@inproceedings{nguyen2022fedsr,
+  author    = {Nguyen, A. Tuan and Torr, Philip and Lim, Ser Nam},
+  title     = {{FedSR}: A Simple and Effective Domain Generalization Method for Federated Learning},
+  booktitle = {Advances in Neural Information Processing Systems 35 (NeurIPS 2022)},
+  pages     = {38831{\char45}38843},
+  year      = {2022},
+  doi       = {10.52202/068431-2814}
+}
+
+% ARX 1912.00818 (title, authors, submitted 2 Dec 2019; no journal reference), read 2026-12-24
+@misc{arivazhagan2019federated,
+  author       = {Arivazhagan, Manoj Ghuhan and Aggarwal, Vinay and Singh, Aaditya Kumar and Choudhary, Sunav},
+  title        = {Federated Learning with Personalization Layers},
+  howpublished = {arXiv preprint arXiv:1912.00818},
+  year         = {2019}
+}
+
+% PMLR (collins21a: title, authors, pages 2089 to 2099, ICML 2021, volume 139), read 2026-12-24
+@inproceedings{collins2021exploiting,
+  author    = {Collins, Liam and Hassani, Hamed and Mokhtari, Aryan and Shakkottai, Sanjay},
+  title     = {Exploiting Shared Representations for Personalized Federated Learning},
+  booktitle = {Proceedings of the 38th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {139},
+  pages     = {2089{\char45}2099},
+  year      = {2021}
+}
+
+% PMLR (li21h: title, authors, pages 6357 to 6368, ICML 2021, volume 139), read 2026-12-24
+@inproceedings{li2021ditto,
+  author    = {Li, Tian and Hu, Shengyuan and Beirami, Ahmad and Smith, Virginia},
+  title     = {Ditto: Fair and Robust Federated Learning Through Personalization},
+  booktitle = {Proceedings of the 38th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {139},
+  pages     = {6357{\char45}6368},
+  year      = {2021}
+}
+
+% XR 10.1145/3447548.3467254 (title and subtitle, authors, pages 995 to 1005, KDD '21), read 2026-12-24
+@inproceedings{li2021fedrs,
+  author    = {Li, Xin-Chun and Zhan, De-Chuan},
+  title     = {{FedRS}: Federated Learning with Restricted Softmax for Label Distribution Non-{IID} Data},
+  booktitle = {Proceedings of the 27th ACM SIGKDD Conference on Knowledge Discovery \& Data Mining},
+  pages     = {995{\char45}1005},
+  year      = {2021},
+  doi       = {10.1145/3447548.3467254}
+}
+
+% PMLR (zhang22p: title, authors, pages 26311 to 26329, ICML 2022, volume 162), read 2026-12-24
+@inproceedings{zhang2022federated,
+  author    = {Zhang, Jie and Li, Zhiqi and Li, Bo and Xu, Jianghe and Wu, Shuang and Ding, Shouhong and Wu, Chao},
+  title     = {Federated Learning with Label Distribution Skew via Logits Calibration},
+  booktitle = {Proceedings of the 39th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {162},
+  pages     = {26311{\char45}26329},
+  year      = {2022}
+}
+
+% XR 10.34133/plantphenomics.0038 (title, authors, Plant Phenomics 5, article 0038, 2023), read 2026-12-24
+@article{wu2023laboratory,
+  author  = {Wu, Xinlu and Fan, Xijian and Luo, Peng and Choudhury, Sruti Das and Tjahjadi, Tardi and Hu, Chunhua},
+  title   = {From Laboratory to Field: Unsupervised Domain Adaptation for Plant Disease Recognition in the Wild},
+  journal = {Plant Phenomics},
+  volume  = {5},
+  pages   = {0038},
+  year    = {2023},
+  doi     = {10.34133/plantphenomics.0038}
+}
+
+% XR 10.1016/j.engappai.2025.111168 (title, authors, Engineering Applications of Artificial Intelligence 156, article 111168, 2025), read 2026-12-24
+@article{zhan2025domain,
+  author  = {Zhan, Kun and Peng, Yingqiong and Liao, Muxin and Wang, Yinglong},
+  title   = {Domain generalization plant leaf disease recognition: Toward from laboratory to field},
+  journal = {Engineering Applications of Artificial Intelligence},
+  volume  = {156},
+  pages   = {111168},
+  year    = {2025},
+  doi     = {10.1016/j.engappai.2025.111168}
+}

@@ -1,0 +1,11 @@
+run_id,exp,test_set,strict_test,macro_F1_normal,macro_F1,ci95_low,ci95_high,n_test_groups,min_groups_per_class,accuracy,per_class_F1,n_images,n_removed,classes_lost
+pooled__all,pooled,bd5,sift20,1.0,1.0,1.0,1.0,41,3,1.0,"{""Healthy"": 1.0, ""Blast"": 1.0, ""Tungro"": 1.0, ""SheathBlight"": 1.0}",372,21,
+pooled__all,pooled,bd5,sift20_time30,1.0,1.0,1.0,1.0,19,3,1.0,"{""Healthy"": 1.0, ""Blast"": 1.0, ""Tungro"": 1.0, ""SheathBlight"": 1.0}",207,186,
+pooled__all,pooled,dhan_shomadhan,sift20,0.6791165162852726,0.6791165162852726,0.5788081288295918,0.7646205605526102,115,19,0.6893939393939394,"{""BrownSpot"": 0.6, ""Blast"": 0.6829, ""Tungro"": 0.6809, ""SheathBlight"": 0.7527}",132,0,
+pooled__all,pooled,dhan_shomadhan,sift20_time30,0.6791165162852726,0.5643185051079788,0.4116940625104226,0.6983498883322472,49,11,0.5636363636363636,"{""BrownSpot"": 0.6364, ""Blast"": 0.5, ""Tungro"": 0.5263, ""SheathBlight"": 0.5946}",55,77,
+pooled__all,pooled,hasan_bf,sift20,0.6657963471364294,0.6657963471364294,0.4074352510854744,0.7483500592723962,32,6,0.7027027027027027,"{""Healthy"": 0.9375, ""BLB"": 0.4255, ""BrownSpot"": 0.8548, ""Blast"": 0.4444, ""SheathBlight"": 0.6667}",185,0,
+pooled__all,pooled,hasan_bf,sift20_time30,0.6657963471364294,0.5893337187454835,0.3341251296910894,0.8107628665982537,24,1,0.6870748299319728,"{""Healthy"": 0.9091, ""BLB"": 0.0, ""BrownSpot"": 0.8468, ""Blast"": 0.4848, ""SheathBlight"": 0.7059}",147,38,
+pooled__all,pooled,riceleafbd,sift20,0.9180505853695676,0.9174749805915315,0.8764435545966747,0.9519975499648348,146,18,0.9010416666666666,"{""Healthy"": 0.9855, ""BLB"": 0.898, ""BrownSpot"": 0.9216, ""Tungro"": 0.8649}",192,3,
+pooled__all,pooled,riceleafbd,sift20_time30,0.9180505853695676,0.9121990259518441,0.8638915406587028,0.9487934839367821,124,3,0.88,"{""Healthy"": 1.0, ""BLB"": 0.898, ""BrownSpot"": 0.9216, ""Tungro"": 0.8293}",150,45,
+pooled__all,pooled,sethy,sift20,0.9223610199023272,0.9203975365758105,0.8507461735407433,0.9647879049399013,38,5,0.9285714285714286,"{""BLB"": 0.8793, ""BrownSpot"": 0.9511, ""Blast"": 0.862, ""Tungro"": 0.9893}",728,23,
+pooled__all,pooled,sethy,sift20_time30,0.9223610199023272,0.9203975365758105,0.8507461735407433,0.9647879049399013,38,5,0.9285714285714286,"{""BLB"": 0.8793, ""BrownSpot"": 0.9511, ""Blast"": 0.862, ""Tungro"": 0.9893}",728,23,

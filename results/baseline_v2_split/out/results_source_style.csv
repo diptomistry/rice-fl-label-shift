@@ -1,0 +1,3 @@
+run_id,test_set,source_style,n_images,class_counts,macro_F1,ci95_low,ci95_high,n_test_groups,min_groups_per_class,accuracy,per_class_F1,skipped
+in_dataset__riceleafbd,riceleafbd,facebook,142,"{""BrownSpot"": 53, ""BLB"": 49, ""Tungro"": 40}",0.889370580959366,0.8319589536279772,0.9368933033321888,138,40,0.8943661971830986,"{""BLB"": 0.8687, ""BrownSpot"": 0.9533, ""Tungro"": 0.8462}",
+in_dataset__riceleafbd,riceleafbd,camera,66,"{""Healthy"": 36, ""Tungro"": 30}",0.9242250287026407,0.8072017596502132,1.0,32,14,0.9242424242424242,"{""Healthy"": 0.9254, ""Tungro"": 0.9231}",

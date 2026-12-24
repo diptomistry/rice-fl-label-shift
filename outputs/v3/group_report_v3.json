@@ -1,0 +1,163 @@
+{
+ "riceleafbd": {
+  "new_links": 952,
+  "groups_v2": 1103,
+  "groups_v3": 919,
+  "classes": {
+   "BLB": {
+    "images": 334,
+    "groups": 280,
+    "largest": 4,
+    "share": 0.012
+   },
+   "BrownSpot": {
+    "images": 347,
+    "groups": 284,
+    "largest": 21,
+    "share": 0.0605
+   },
+   "Healthy": {
+    "images": 252,
+    "groups": 98,
+    "largest": 23,
+    "share": 0.0913
+   },
+   "Tungro": {
+    "images": 494,
+    "groups": 257,
+    "largest": 94,
+    "share": 0.1903
+   }
+  }
+ },
+ "dhan_shomadhan": {
+  "new_links": 7,
+  "groups_v2": 752,
+  "groups_v3": 749,
+  "classes": {
+   "Blast": {
+    "images": 268,
+    "groups": 222,
+    "largest": 4,
+    "share": 0.0149
+   },
+   "BrownSpot": {
+    "images": 139,
+    "groups": 121,
+    "largest": 5,
+    "share": 0.036
+   },
+   "SheathBlight": {
+    "images": 283,
+    "groups": 253,
+    "largest": 3,
+    "share": 0.0106
+   },
+   "Tungro": {
+    "images": 194,
+    "groups": 153,
+    "largest": 7,
+    "share": 0.0361
+   }
+  }
+ },
+ "bd5": {
+  "new_links": 508,
+  "groups_v2": 416,
+  "groups_v3": 329,
+  "classes": {
+   "Blast": {
+    "images": 720,
+    "groups": 18,
+    "largest": 217,
+    "share": 0.3014
+   },
+   "Healthy": {
+    "images": 827,
+    "groups": 83,
+    "largest": 53,
+    "share": 0.0641
+   },
+   "SheathBlight": {
+    "images": 623,
+    "groups": 166,
+    "largest": 36,
+    "share": 0.0578
+   },
+   "Tungro": {
+    "images": 494,
+    "groups": 62,
+    "largest": 63,
+    "share": 0.1275
+   }
+  }
+ },
+ "hasan_bf": {
+  "new_links": 778,
+  "groups_v2": 215,
+  "groups_v3": 198,
+  "classes": {
+   "BLB": {
+    "images": 179,
+    "groups": 38,
+    "largest": 19,
+    "share": 0.1061
+   },
+   "Blast": {
+    "images": 270,
+    "groups": 48,
+    "largest": 25,
+    "share": 0.0926
+   },
+   "BrownSpot": {
+    "images": 260,
+    "groups": 31,
+    "largest": 53,
+    "share": 0.2038
+   },
+   "Healthy": {
+    "images": 154,
+    "groups": 42,
+    "largest": 13,
+    "share": 0.0844
+   },
+   "SheathBlight": {
+    "images": 267,
+    "groups": 39,
+    "largest": 28,
+    "share": 0.1049
+   }
+  }
+ },
+ "sethy": {
+  "new_links": 456,
+  "groups_v2": 292,
+  "groups_v3": 255,
+  "classes": {
+   "BLB": {
+    "images": 1326,
+    "groups": 62,
+    "largest": 102,
+    "share": 0.0769
+   },
+   "Blast": {
+    "images": 960,
+    "groups": 68,
+    "largest": 48,
+    "share": 0.05
+   },
+   "BrownSpot": {
+    "images": 1200,
+    "groups": 89,
+    "largest": 36,
+    "share": 0.03
+   },
+   "Tungro": {
+    "images": 1308,
+    "groups": 36,
+    "largest": 166,
+    "share": 0.1269
+   }
+  }
+ }
+}

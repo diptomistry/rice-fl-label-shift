@@ -1,0 +1,36 @@
+# Raw dataset downloads (read-only sources; download them by DOI, see README.md)
+/Dhan-Shomadhan/
+/bd5_sjkptpgv79/
+/hasan_bf_hx6f852hw4/
+/riceleafbd_kx9rx8p2mz/
+/sethy_fwcj7stb8r/
+/github_kein_rice/
+/uci_rice/
+
+# Extracted and processed image copies, and archives
+/extracted/
+/processed*/
+*.zip
+*.rar
+*.7z
+
+# Model checkpoints and the feature cache (large, rebuilt by the scripts)
+*.pt
+/outputs/cache/
+
+# Environment and system files
+/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# LaTeX build files (the PDFs are kept)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.bbl
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.spl
+paper/*.synctex.gz

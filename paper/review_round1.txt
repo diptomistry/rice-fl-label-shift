@@ -1,0 +1,685 @@
+# **Blind peer review**
+
+**Manuscript:** *Local normalisation helps participants, not newcomers: federated rice leaf disease recognition across heterogeneous public datasets*
+
+**Review type:** Independent, anonymous academic peer review
+
+**Scope:** I am evaluating the manuscript as a journal reviewer, not as an editor or collaborator. I will assess its novelty, technical correctness, experimental design, statistical validity, reproducibility, literature positioning, and presentation. I will be deliberately critical rather than encouraging.
+
+## **1. Overall assessment**
+
+Major revision
+
+Not publication-ready
+
+The paper addresses a meaningful research problem: whether federated learning methods that perform well for participating clients also generalise to previously unseen datasets.
+
+The distinction between in-federation and leave-one-client-out (LOCO) evaluation is valuable. The leakage-control pipeline is another potentially important contribution.
+
+However, I see substantial weaknesses that prevent me from recommending acceptance in its current form.
+
+The biggest issue is that **the paper's strongest conclusions are broader than the experimental evidence supports.** In particular, the manuscript attributes poor unseen-dataset performance primarily to appearance shift, identifies BN-statistic averaging as the main cost of FedAvg, and makes claims about the relative usefulness of federated and centralised learning. Some of these interpretations need stronger experimental isolation.
+
+My initial assessment:
+
+| Evaluation criterion       | Score / 10 |
+| -------------------------- | ---------- |
+| Research significance      | 8          |
+| Originality                | 7          |
+| Technical methodology      | 6          |
+| Experimental design        | 5          |
+| Statistical analysis       | 6          |
+| Results and interpretation | 6          |
+| Literature review          | 5          |
+| Reproducibility            | 3          |
+| Writing and presentation   | 7          |
+| **Overall**                | **5.8**    |
+
+These are reviewer judgements, not measured quantities.
+
+## **2. Summary of the contribution**
+
+The study uses five public rice leaf disease datasets as federated clients, with 10,899 images grouped into 2,450 independent units after leakage control.
+
+It investigates:
+
+1. Cross-dataset generalisation under leakage-controlled evaluation.
+2. FedAvg versus FedBN and other BN-handling strategies.
+3. Generalisation to an unseen dataset through LOCO.
+4. AdaBN and EM-based prior correction.
+5. The impact of restricting predictions to the known class set.
+
+The most interesting reported findings are:
+
+| Experiment                    | Reported macro-F1 |
+| ----------------------------- | ----------------- |
+| Centralised, within-dataset   | 0.797             |
+| Centralised, unseen dataset   | 0.337             |
+| FedAvg, in federation         | 0.668             |
+| FedBN, in federation          | 0.846             |
+| Local training, in federation | 0.884             |
+| FedAvg, unseen dataset        | 0.379             |
+| FedBN, unseen dataset         | 0.380             |
+| Frozen BN, unseen dataset     | 0.422             |
+
+The results suggest that the method ranking changes substantially depending on whether evaluation concerns existing participants or unseen datasets.
+
+That is a worthwhile research question.
+
+## **3. Major technical concerns**
+
+These are the issues I would expect reviewers to investigate most seriously.
+
+### **3.1. FedBN evaluation on unseen clients is not sufficiently justified**
+
+Major concern
+
+**Relevant sections:** 4.5, 5.3 and 6.2.
+
+The paper states that the held-out client has no local BN parameters. To evaluate FedBN, you use a client-weighted average of the participating clients' BN scales, shifts and running statistics.
+
+This is a consequential design decision.
+
+FedBN explicitly preserves client-specific BN parameters. Averaging them to construct a new global BN state is not necessarily an appropriate inference strategy for an unseen client.
+
+There are several possible alternatives:
+
+- Use the BN state of a selected source client.
+- Average the affine parameters but estimate running statistics separately.
+- Re-estimate statistics using unlabelled target samples.
+- Evaluate an ensemble of client-specific BN states.
+- Introduce a calibration dataset from the new client.
+
+Your current experiment tests one particular way of deploying FedBN to an unseen client, not the general ability of FedBN to generalise.
+
+Consequently, the conclusion:
+
+> The FedBN advantage vanishes on unseen datasets.
+
+is stronger than the evidence permits.
+
+**Required revision:**
+
+Explicitly describe this as an unseen-client inference policy and test at least two alternative BN-state selection strategies. If computational resources permit, include a small target calibration experiment.
+
+Until then, narrow the conclusion to:
+
+"FedBN provides no improvement over FedAvg when its client-specific BN states are replaced by their client-weighted average for unseen-client inference."
+
+That would be substantially more defensible.
+
+### **3.2. The causal attribution to BN-statistic averaging is incomplete**
+
+**Relevant section:** 5.2.
+
+The paper reports:
+
+| Method            | Macro-F1 |
+| ----------------- | -------- |
+| FedAvg            | 0.668    |
+| FedAvg, frozen BN | 0.794    |
+| FedBN             | 0.846    |
+
+This is one of the strongest experimental observations in the paper.
+
+However, the explanation that averaging BN statistics is responsible for most of the FedAvg deficit requires more careful treatment.
+
+There is an important technical distinction between:
+
+- Averaging BN running means and variances.
+- Combining the underlying activation distributions.
+- Training with fixed pretrained BN statistics.
+- Keeping client-specific BN statistics.
+
+Averaging running variances is not generally equivalent to computing the variance of a pooled distribution.
+
+For example, if clients have substantially different activation means, simply averaging their variances ignores the between-client component of the pooled variance.
+
+Your FedAvg implementation needs to be examined carefully here.
+
+**What I would require:**
+
+1. Explain exactly how BN buffers are aggregated, including running means, running variances and `num_batches_tracked`.
+2. Clarify whether aggregation is performed directly on PyTorch state dictionaries.
+3. Include a statistically correct pooled-statistics baseline, if feasible.
+4. Compare the resulting BN statistics with the statistics obtained from pooled data.
+5. Report whether the observed effect is consistent across layers.
+
+Without this analysis, the experiment demonstrates that the tested BN handling strategies behave differently, but does not completely establish the underlying mechanism.
+
+### **3.3. Cross-dataset leakage control is insufficiently documented**
+
+Potentially serious
+
+**Relevant section:** 3.2.
+
+This is particularly important because leakage control is one of the paper's main contributions.
+
+The manuscript says:
+
+> No exact or near-duplicate image is shared between two datasets.
+
+However, the described SHA-256, pHash, CLIP, burst and SIFT checks are explicitly performed within individual datasets.&#x20;
+
+main(20261220-132935).pdf
+
+
+
+You then conclude that LOCO evaluation does not require these checks.
+
+I have a problem with this reasoning.
+
+If two public datasets contain photographs derived from the same original source, the model could encounter a related image in a training client and another version in the held-out client.
+
+This would undermine the claim that LOCO measures genuinely unseen-dataset generalisation.
+
+I am not claiming that such duplicates exist in your data. I am saying that the manuscript does not sufficiently establish their absence.
+
+**Required revision:**
+
+- Perform cross-dataset exact hash comparisons.
+- Perform cross-dataset perceptual similarity checks.
+- Include a cross-dataset embedding similarity analysis.
+- Investigate suspicious matches manually.
+- Report the number of cross-dataset matches discovered.
+
+This is a high-priority requirement because it directly affects the validity of the central generalisation experiment.
+
+### **3.4. Image-level evaluation may undermine the claimed independent sampling unit**
+
+**Relevant sections:** 3.2 and 4.7.
+
+The paper correctly recognises that images within a group are not independent observations.
+
+However, there is an important question about the actual metric calculation.
+
+You calculate macro-F1 on images and bootstrap groups. The datasets contain extremely unequal group sizes.
+
+For example:
+
+- BD5: 2,664 images and 329 groups.
+- Sethy: 4,794 images and 255 groups.
+
+A group containing many augmented images can therefore contribute much more to image-level macro-F1 than a group containing only one image.
+
+Group bootstrapping addresses dependence in the uncertainty calculation, but it does not automatically make the point estimate group-balanced.
+
+This is particularly concerning for Sethy, which contains augmented copies and has undergone substantial grouping.&#x20;
+
+main(20261220-132935).pdf
+
+
+
+**Required revision:**
+
+Report both:
+
+1. Your existing image-level macro-F1.
+2. A group-balanced evaluation, where each independent group has equal influence.
+
+Explain exactly how group resampling is performed and whether all images from a sampled group are retained.
+
+This sensitivity analysis could substantially improve the credibility of the results.
+
+### **3.5. The conclusion that appearance shift dominates label shift is not fully established**
+
+**Relevant sections:** 5.4 and 6.3.
+
+The paper uses two observations:
+
+- Oracle class-set restriction improves macro-F1 by only 0.029–0.046.
+- EM prior correction reduces performance.
+
+You interpret these findings as evidence that appearance shift dominates label shift.
+
+I agree that the results are consistent with this hypothesis.
+
+However, the experiments do not independently quantify the contributions of appearance shift and label shift.
+
+There are several possible explanations for the poor EM results:
+
+- Incorrect model calibration.
+- Violation of the label-shift assumption.
+- Inaccurate estimation of target priors.
+- Severe class-conditional appearance differences.
+- Interaction between these factors.
+
+Similarly, oracle class restriction is not a complete measurement of label-shift impact.
+
+**Suggested additional experiments:**
+
+- Report per-dataset source and target class priors.
+- Measure calibration using ECE or Brier score.
+- Compare estimated EM priors with actual target priors as an offline diagnostic.
+- Evaluate a controlled label-shift experiment using the same image domains.
+- Evaluate controlled appearance shift while keeping class proportions fixed.
+
+The last two experiments would be especially valuable because they isolate the two factors.
+
+For now, I recommend changing the conclusion to:
+
+"Our results suggest that appearance differences are an important limitation and that correcting class coverage alone does not resolve the cross-dataset performance gap."
+
+This avoids making a stronger causal claim than the experiments support.
+
+### **3.6. The FedAvg aggregation weights deserve additional investigation**
+
+The manuscript weights client updates according to the number of training images.
+
+That is consistent with conventional sample-weighted FedAvg.
+
+However, your leakage pipeline identifies many highly correlated images and merges them into independent groups. The number of images per independent group differs considerably across datasets.
+
+This creates an interesting methodological issue.
+
+A dataset with many photographs of the same physical leaves can have a disproportionately large influence on the federated model compared with a dataset containing more independent leaves.
+
+The paper should investigate whether the results change when client weighting is based on:
+
+- Number of training images.
+- Number of independent groups.
+- Equal client weighting.
+
+This is particularly relevant because your paper places so much emphasis on independent evidence.
+
+It could also become an interesting secondary finding.
+
+### **3.7. The centralised-versus-federated comparison is not completely controlled**
+
+The paper acknowledges that the centralised model uses different class masking from individual federated clients.&#x20;
+
+main(20261220-132935).pdf
+
+
+
+There is another issue worth investigating.
+
+The centralised model trains on pooled data, whereas federated clients independently perform local optimisation before aggregation.
+
+Although both use 100 epochs/rounds, they do not have identical optimisation trajectories.
+
+This is expected in FL, but it means the observed differences cannot automatically be attributed to federation alone.
+
+I recommend:
+
+- Matching the class masking policy.
+- Including an equal-compute comparison.
+- Reporting the total number of optimizer steps.
+- Including a pooled-training baseline with the same client-specific masking policy, if meaningful.
+
+The current results are still useful, but the interpretation should remain cautious.
+
+## **4. Experimental design and statistical weaknesses**
+
+### **4.1. Only three random seeds**
+
+Three seeds are insufficient for making strong claims about methods with substantial variance.
+
+For example, the centralised BD5 LOCO results range from 0.189 to 0.451.
+
+That is a substantial variation.
+
+The authors acknowledge this limitation, which is good.&#x20;
+
+main(20261220-132935).pdf
+
+
+
+Nevertheless, I would prefer at least five seeds, ideally ten for the main comparisons.
+
+If additional compute is unavailable, report the current results as preliminary and avoid treating small differences as robust.
+
+### **4.2. Five datasets are not five independent populations**
+
+You have five datasets and five clients, but this is still a small and potentially unrepresentative sample of the rice disease imaging ecosystem.
+
+The LOCO experiment is particularly vulnerable because each held-out dataset represents one domain.
+
+You should avoid generalising the findings to agricultural FL broadly.
+
+The paper is stronger when framed as an empirical study of five heterogeneous public rice disease datasets.
+
+### **4.3. The chance-level comparison is questionable**
+
+You repeatedly use 0.20 and 0.25 as chance macro-F1 values.
+
+These are convenient reference values, but they are not necessarily the appropriate random-classifier baselines for imbalanced multiclass datasets.
+
+A random classifier's expected macro-F1 depends on the actual class distribution and prediction distribution.
+
+I recommend reporting:
+
+- Uniform random classifier performance.
+- Training-prior random classifier performance.
+- Majority-class baseline.
+- A simple pretrained linear-probe baseline.
+
+This would make the interpretation of scores below or above chance more rigorous.
+
+### **4.4. The absence of strong modern baselines**
+
+MobileNetV2 is a reasonable lightweight architecture, but the paper's central claims concern domain generalisation.
+
+I would expect at least one stronger comparison:
+
+- EfficientNet-B0.
+- ResNet50.
+- ConvNeXt-Tiny.
+- A pretrained modern vision transformer.
+
+More importantly, consider including one domain-generalisation baseline.
+
+For example, a method trained with domain-aware augmentation or an established domain-generalisation objective.
+
+You do not necessarily need all these models. One additional architecture and one meaningful domain-generalisation baseline would substantially improve the paper.
+
+### **4.5. Exploratory methods are too limited**
+
+FedProx, SCAFFOLD and FedAvg + GN are evaluated with one seed.
+
+The manuscript appropriately labels them exploratory.
+
+However, their inclusion in the results and discussion can create an impression of broader algorithmic coverage than the experiments justify.
+
+I would either:
+
+- Run at least three seeds for FedProx and SCAFFOLD; or
+- Keep them in a clearly separated exploratory appendix and avoid comparative conclusions.
+
+## **5. Novelty and literature positioning**
+
+Promising contribution
+
+The most interesting aspect of the paper is not the use of FedBN itself.
+
+FedBN is already an established approach.
+
+The stronger contribution is the distinction between:
+
+**Performance for participating clients versus performance for previously unseen clients.**
+
+This is an important evaluation distinction, and the results suggest that the method ranking can change substantially between these settings.
+
+The leakage-control pipeline is potentially another valuable contribution.
+
+However, the novelty needs to be positioned more precisely.
+
+I would like to see a clearer comparison against existing work on:
+
+1. Federated domain generalisation.
+2. Cross-silo federated learning under feature shift.
+3. Personalised federated learning.
+4. Test-time adaptation for unseen clients.
+5. Federated learning with heterogeneous label spaces.
+6. Agricultural domain generalisation.
+
+Your current related-work section discusses FedAvg, FedProx, SCAFFOLD, FedBN, AGRIFOLD and related rice datasets, but the connection to the wider domain-generalisation literature could be stronger.
+
+There is also an important distinction between:
+
+- An unseen client from a previously represented domain.
+- An unseen dataset from a different collection process.
+- A genuinely unseen agricultural environment.
+
+Your LOCO experiments principally investigate the second situation.
+
+The terminology should make this distinction explicit.
+
+## **6. Reproducibility and manuscript completeness**
+
+Publication blocker
+
+This is where the current PDF has the most immediately visible problems.
+
+### **6.1. Unresolved citation placeholders**
+
+I found multiple unresolved references marked with `(?)`.
+
+Examples include:
+
+- Hasan dataset citation.
+- ImageNet pretraining reference.
+- Perceptual hashing.
+- CLIP similarity.
+- SIFT.
+- RANSAC.
+- Cosine learning-rate schedule.
+- EM prior estimation.
+- Bootstrap confidence intervals.
+
+These appear throughout the manuscript.&#x20;
+
+main(20261220-132935).pdf
+
+main(20261220-132935).pdf
+
+
+
+This is unacceptable in a submission-ready manuscript.
+
+Every methodological component should have an appropriate reference where relevant.
+
+### **6.2. Code availability is incomplete**
+
+The manuscript says:
+
+`[repository URL to be added]`
+
+This is a significant issue because your paper's methodological contribution relies heavily on custom deduplication, grouping and leakage-control procedures.
+
+The code should be publicly available, ideally with:
+
+- Dataset download instructions.
+- Environment and dependency versions.
+- Preprocessing scripts.
+- Duplicate detection scripts.
+- Group assignments.
+- Fixed train/validation/test splits.
+- Training configurations.
+- Evaluation scripts.
+- Per-image predictions.
+- Instructions to reproduce the tables.
+
+The code availability statement should be completed before submission.&#x20;
+
+main(20261220-132935).pdf
+
+
+
+### **6.3. Generative AI declaration is unfinished**
+
+The declaration currently says:
+
+`[To be completed by the author according to the journal’s policy.]`
+
+This must be completed before submission.
+
+### **6.4. Methodological details are missing**
+
+Some important implementation details are not sufficiently specified.
+
+I would request:
+
+- Exact MobileNetV2 variant and pretrained checkpoint.
+- Image normalisation mean and standard deviation.
+- Exact implementation of CLIP similarity.
+- CLIP model/checkpoint identifier.
+- pHash implementation and configuration.
+- SIFT detector parameters.
+- RANSAC parameters.
+- EM stopping criterion and convergence details.
+- AdaBN batch construction and momentum handling.
+- Exact BN aggregation implementation.
+- Details of group-bootstrap sampling.
+
+These details matter because the work claims a reusable leakage-control methodology.
+
+### **6.5. Dataset provenance needs stronger documentation**
+
+The paper identifies several inconsistencies in the public datasets, which is good.
+
+However, the Hasan B&F dataset citation is incomplete, and the dataset versions and archive contents need to be fully traceable.
+
+Also, verify that the stated CC BY 4.0 licence applies to all the underlying images, not merely to the dataset record.
+
+## **7. Additional issues that should be addressed**
+
+These are not necessarily acceptance blockers individually, but they would improve the manuscript.
+
+| Issue                                    | Location    | Suggested improvement                                       |
+| ---------------------------------------- | ----------- | ----------------------------------------------------------- |
+| Dataset group-size distribution missing  | Section 3   | Report minimum, median, maximum and class-wise group sizes. |
+| Similarity thresholds unexplained        | Section 3.2 | Include threshold sensitivity analysis.                     |
+| ImageNet preprocessing unspecified       | Section 4.1 | Report normalisation and checkpoint details.                |
+| Test monitoring during training          | Section 4.4 | Use validation-based collapse detection instead.            |
+| No per-class performance analysis        | Section 5   | Include class-wise F1 and confusion matrices.               |
+| No calibration analysis                  | Section 5.4 | Include ECE or Brier score.                                 |
+| No computational cost comparison         | Section 5   | Report communication and training costs.                    |
+| Limited domain-generalisation discussion | Section 2   | Expand related work.                                        |
+| Single fixed data split                  | Section 3   | Test sensitivity to alternative group-aware splits.         |
+
+One particularly important issue is the dataset confounding described in Section 3.3.
+
+For example, RiceLeafBD's Healthy images come from one phone model, while two disease classes are associated with social-media downloads. BD5 largely contains detached leaves on plain backgrounds.
+
+These properties mean the model may learn dataset-specific shortcuts rather than disease symptoms.
+
+The paper acknowledges this, but the problem deserves greater emphasis when interpreting the high in-federation scores.
+
+## **8. What I genuinely like about this paper**
+
+Despite the criticisms, there are several strong aspects.
+
+### **A. The research question is good**
+
+Many FL papers report performance on participating clients and implicitly assume that the resulting model will work for new clients.
+
+Your paper questions that assumption experimentally.
+
+This is a meaningful contribution.
+
+### **B. The leakage-control work is valuable**
+
+The identification of:
+
+- 1,299 exact duplicates.
+- Rotated and flipped copies.
+- Burst photographs.
+- Same-leaf photographs.
+- 2,450 independent groups.
+
+is useful.
+
+The observation that 715 of 717 Sethy test images would have had a rotated or flipped copy in training without the relevant grouping rule is particularly compelling.
+
+This could become a substantial methodological contribution in its own right.
+
+### **C. The frozen-BN experiment is interesting**
+
+The progression from 0.668 to 0.794 to 0.846 is an interesting result.
+
+It gives a much more informative comparison than simply reporting FedAvg versus FedBN.
+
+The additional frozen-BN experiment helps investigate why the methods differ.
+
+### **D. The negative findings are worth publishing**
+
+The fact that AdaBN and EM correction reduce performance is scientifically interesting.
+
+Negative results are valuable when they are carefully controlled and interpreted.
+
+I would not remove these experiments.
+
+### **E. The manuscript is relatively well organised**
+
+The paper has a logical progression:
+
+1. Establish the generalisation problem.
+2. Investigate dataset leakage.
+3. Introduce the FL methods.
+4. Evaluate participating clients.
+5. Evaluate unseen clients.
+6. Investigate test-time corrections.
+7. Discuss practical implications.
+
+The writing is generally understandable, and the limitations section is more transparent than many manuscripts I review.
+
+## **9. Required revisions ranked by priority**
+
+If I were handling this manuscript as a reviewer, these would be my requests.
+
+## **Priority 1 — Essential**
+
+Must address
+
+1. Establish cross-dataset duplicate checking rather than relying on within-dataset checks.
+2. Justify the BN aggregation policy used for unseen FedBN clients.
+3. Investigate whether image-level metrics are biased by unequal group sizes.
+4. Clarify the BN-statistics aggregation implementation.
+5. Remove or qualify the causal claim that appearance shift dominates label shift.
+6. Complete all missing citations and manuscript placeholders.
+7. Publish the code and reproducibility materials.
+
+## **Priority 2 — Strongly recommended**
+
+1. Add more random seeds.
+2. Include a group-balanced evaluation.
+3. Add a controlled label-shift versus appearance-shift experiment.
+4. Add a stronger architecture or domain-generalisation baseline.
+5. Test image-count versus group-count client weighting.
+6. Include per-class results and calibration analysis.
+
+## **Priority 3 — Presentation improvements**
+
+1. Expand the related-work section.
+2. Clarify the scope of LOCO generalisation.
+3. Improve methodological implementation details.
+4. Refine practical recommendations.
+5. Complete the AI declaration and dataset provenance documentation.
+
+## **10. Final reviewer recommendation**
+
+Major revision
+
+# **5.8 / 10**
+
+**Recommendation: Major Revision**
+
+The manuscript investigates an important problem in federated agricultural image classification. The distinction between participating-client performance and unseen-client generalisation is meaningful, and the leakage-control pipeline has potential methodological value.
+
+However, important questions remain regarding cross-dataset leakage, the inference strategy for FedBN, group-level evaluation, and the interpretation of BN-related effects. Several conclusions are currently stronger than the experimental evidence supports.
+
+The manuscript also requires substantial reproducibility and citation corrections.
+
+I would encourage resubmission after major methodological clarification and additional experiments.
+
+## **11. My assessment of the paper's publication potential**
+
+I would distinguish between two questions:
+
+**Is the research idea publishable?**
+
+Yes. There is a legitimate research contribution here.
+
+**Is this particular experimental package sufficiently convincing for a competitive journal?**
+
+Not yet.
+
+I see two possible publication directions:
+
+| Direction                                               | Assessment                               |
+| ------------------------------------------------------- | ---------------------------------------- |
+| Agricultural AI / applied machine learning              | Promising after major revision           |
+| Strong federated learning / domain generalisation venue | Needs substantially stronger experiments |
+
+The strongest way to improve this paper is not to add ten more FL algorithms.
+
+It is to establish that the central observations survive better-controlled experiments.
+
+In particular, I would prioritise cross-dataset leakage verification, alternative FedBN inference policies, and group-balanced evaluation.
+
+**My final verdict:** I would not reject the underlying research idea. I would, however, reject the current version if the journal did not permit major revision.
+
+**One important distinction:** This is a technical review of the supplied manuscript, not an independent verification of the original datasets, cited publications or experimental code. I have not claimed to reproduce the reported results.
+
+I can also conduct a second, much harsher review in the style of an IEEE Transactions or Elsevier Q1 journal reviewer, focusing on whether the paper's novelty and experimental evidence would survive a competitive editorial process.

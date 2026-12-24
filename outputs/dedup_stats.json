@@ -1,0 +1,90 @@
+{
+  "clip_model": "ViT-B-32/laion2b_s34b_b79k",
+  "device": "mps",
+  "n_images": 13449,
+  "edges_union": 54107,
+  "exact_pairs": {
+    "within": 1396
+  },
+  "phash_only": 390,
+  "clip_only": 44486,
+  "both": 9231,
+  "both_by_pair": {
+    "bd5|bd5": 1042,
+    "dhan_shomadhan|dhan_shomadhan": 9,
+    "hasan_bf|hasan_bf": 497,
+    "riceleafbd|riceleafbd": 150,
+    "sethy|sethy": 7533
+  },
+  "clip_only_by_pair": {
+    "bd5|bd5": 13597,
+    "dhan_shomadhan|dhan_shomadhan": 3992,
+    "dhan_shomadhan|hasan_bf": 15,
+    "hasan_bf|hasan_bf": 2560,
+    "riceleafbd|dhan_shomadhan": 5,
+    "riceleafbd|hasan_bf": 4,
+    "riceleafbd|riceleafbd": 1678,
+    "sethy|sethy": 22635
+  },
+  "phash_only_by_pair": {
+    "bd5|bd5": 29,
+    "dhan_shomadhan|dhan_shomadhan": 37,
+    "hasan_bf|hasan_bf": 11,
+    "riceleafbd|riceleafbd": 3,
+    "sethy|sethy": 310
+  },
+  "exact_removed_within": {
+    "bd5": 3,
+    "dhan_shomadhan": 0,
+    "hasan_bf": 49,
+    "riceleafbd": 109,
+    "sethy": 1138
+  },
+  "images_in_multi_groups": {
+    "bd5": 1457,
+    "dhan_shomadhan": 16,
+    "hasan_bf": 462,
+    "riceleafbd": 241,
+    "sethy": 5620
+  },
+  "n_groups": 8376,
+  "cross_dataset_groups": 0,
+  "label_conflict_edges_within": 35,
+  "dhan_field_to_white": {
+    "n_field": 337,
+    "n_white": 769,
+    "max_cos_per_field_quantiles": [
+      0.6017133593559265,
+      0.7827847599983215,
+      0.8022298216819763,
+      0.8206092715263367,
+      0.8402001976966857,
+      0.8692299127578735
+    ],
+    "min_hamming_per_field_quantiles": [
+      14.0,
+      20.0,
+      20.0,
+      22.0,
+      26.0
+    ],
+    "n_field_with_white_cos_ge_095": 0,
+    "n_field_with_white_ham_le_6": 0
+  },
+  "dhan_field_to_field_max_cos_quantiles": [
+    0.8310304284095764,
+    0.9322067499160767,
+    0.9482390880584717,
+    0.9589223861694336,
+    0.9703964591026306,
+    0.9746187925338745
+  ],
+  "dhan_white_to_white_max_cos_quantiles": [
+    0.887063205242157,
+    0.9507284164428711,
+    0.9600627422332764,
+    0.9669549465179443,
+    0.9748644828796387,
+    0.9829432368278503
+  ]
+}

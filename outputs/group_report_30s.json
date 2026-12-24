@@ -1,0 +1,372 @@
+{
+ "window_s": 30,
+ "pair_diagnostics": {
+  "sethy same-number pairs": {
+   "pairs": 10277,
+   "phash_le6_and_clip": 0.782,
+   "clip_ge_095": 0.87,
+   "ham_median": 0.0,
+   "clip_quantiles_1_5_50": [
+    0.788,
+    0.868,
+    0.983
+   ]
+  },
+  "  same-number Bacterialblight numbered": {
+   "pairs": 3315,
+   "phash_le6_and_clip": 0.783,
+   "clip_ge_095": 0.877,
+   "ham_median": 0.0,
+   "clip_quantiles_1_5_50": [
+    0.915,
+    0.937,
+    0.983
+   ]
+  },
+  "  same-number Blast numbered": {
+   "pairs": 2400,
+   "phash_le6_and_clip": 0.869,
+   "clip_ge_095": 0.983,
+   "ham_median": 0.0,
+   "clip_quantiles_1_5_50": [
+    0.944,
+    0.96,
+    0.986
+   ]
+  },
+  "  same-number Brownspot numbered": {
+   "pairs": 2000,
+   "phash_le6_and_clip": 0.838,
+   "clip_ge_095": 0.993,
+   "ham_median": 0.0,
+   "clip_quantiles_1_5_50": [
+    0.951,
+    0.962,
+    0.985
+   ]
+  },
+  "  same-number Brownspot orig/rotated": {
+   "pairs": 100,
+   "phash_le6_and_clip": 0.08,
+   "clip_ge_095": 0.12,
+   "ham_median": 24.0,
+   "clip_quantiles_1_5_50": [
+    0.718,
+    0.741,
+    0.87
+   ]
+  },
+  "  same-number Tungro numbered": {
+   "pairs": 2462,
+   "phash_le6_and_clip": 0.678,
+   "clip_ge_095": 0.682,
+   "ham_median": 0.0,
+   "clip_quantiles_1_5_50": [
+    0.757,
+    0.801,
+    0.981
+   ]
+  },
+  "consecutive pairs": {
+   "pairs": 9354,
+   "phash_le6_and_clip": 0.158,
+   "clip_ge_095": 0.196,
+   "ham_median": 24.0,
+   "clip_quantiles_1_5_50": [
+    0.599,
+    0.673,
+    0.864
+   ]
+  },
+  "control: random sethy same-class pairs": {
+   "pairs": 2036,
+   "phash_le6_and_clip": 0.01,
+   "clip_ge_095": 0.012,
+   "ham_median": 26.0,
+   "clip_quantiles_1_5_50": [
+    0.604,
+    0.657,
+    0.812
+   ]
+  }
+ },
+ "datasets": {
+  "riceleafbd": {
+   "images": 1427,
+   "pct_time": 34.5,
+   "pct_number": 0.0,
+   "groups_before": 1409,
+   "groups_after": 956,
+   "largest": 70,
+   "mixed_class_groups": 0,
+   "rules": {
+    "burst": {
+     "pairs": 1447,
+     "images_linked": 486,
+     "largest_group_by_rule_alone": 70
+    },
+    "existing": {
+     "pairs": 18,
+     "images_linked": 36,
+     "largest_group_by_rule_alone": 2
+    },
+    "orient": {
+     "pairs": 18,
+     "images_linked": 36,
+     "largest_group_by_rule_alone": 2
+    }
+   },
+   "classes": {
+    "BLB": {
+     "images": 334,
+     "groups": 321,
+     "largest": 2,
+     "largest_pct": 0.6
+    },
+    "BrownSpot": {
+     "images": 347,
+     "groups": 346,
+     "largest": 2,
+     "largest_pct": 0.6
+    },
+    "Healthy": {
+     "images": 252,
+     "groups": 21,
+     "largest": 40,
+     "largest_pct": 15.9
+    },
+    "Tungro": {
+     "images": 494,
+     "groups": 268,
+     "largest": 70,
+     "largest_pct": 14.2
+    }
+   }
+  },
+  "dhan_shomadhan": {
+   "images": 884,
+   "pct_time": 100.0,
+   "pct_number": 100.0,
+   "groups_before": 880,
+   "groups_after": 393,
+   "largest": 49,
+   "mixed_class_groups": 0,
+   "rules": {
+    "burst": {
+     "pairs": 717,
+     "images_linked": 654,
+     "largest_group_by_rule_alone": 49
+    },
+    "existing": {
+     "pairs": 4,
+     "images_linked": 8,
+     "largest_group_by_rule_alone": 2
+    },
+    "orient": {
+     "pairs": 4,
+     "images_linked": 8,
+     "largest_group_by_rule_alone": 2
+    }
+   },
+   "classes": {
+    "Blast": {
+     "images": 268,
+     "groups": 128,
+     "largest": 10,
+     "largest_pct": 3.7
+    },
+    "BrownSpot": {
+     "images": 139,
+     "groups": 85,
+     "largest": 12,
+     "largest_pct": 8.6
+    },
+    "SheathBlight": {
+     "images": 283,
+     "groups": 96,
+     "largest": 49,
+     "largest_pct": 17.3
+    },
+    "Tungro": {
+     "images": 194,
+     "groups": 84,
+     "largest": 24,
+     "largest_pct": 12.4
+    }
+   }
+  },
+  "bd5": {
+   "images": 2664,
+   "pct_time": 100.0,
+   "pct_number": 0.0,
+   "groups_before": 1951,
+   "groups_after": 120,
+   "largest": 471,
+   "mixed_class_groups": 0,
+   "rules": {
+    "burst": {
+     "pairs": 20347,
+     "images_linked": 2632,
+     "largest_group_by_rule_alone": 471
+    },
+    "existing": {
+     "pairs": 713,
+     "images_linked": 1243,
+     "largest_group_by_rule_alone": 12
+    },
+    "orient": {
+     "pairs": 907,
+     "images_linked": 1250,
+     "largest_group_by_rule_alone": 12
+    }
+   },
+   "classes": {
+    "Blast": {
+     "images": 720,
+     "groups": 3,
+     "largest": 471,
+     "largest_pct": 65.4
+    },
+    "Healthy": {
+     "images": 827,
+     "groups": 20,
+     "largest": 111,
+     "largest_pct": 13.4
+    },
+    "SheathBlight": {
+     "images": 623,
+     "groups": 81,
+     "largest": 81,
+     "largest_pct": 13.0
+    },
+    "Tungro": {
+     "images": 494,
+     "groups": 16,
+     "largest": 109,
+     "largest_pct": 22.1
+    }
+   }
+  },
+  "hasan_bf": {
+   "images": 1130,
+   "pct_time": 100.0,
+   "pct_number": 100.0,
+   "groups_before": 952,
+   "groups_after": 158,
+   "largest": 87,
+   "mixed_class_groups": 0,
+   "rules": {
+    "burst": {
+     "pairs": 5607,
+     "images_linked": 1106,
+     "largest_group_by_rule_alone": 87
+    },
+    "existing": {
+     "pairs": 178,
+     "images_linked": 280,
+     "largest_group_by_rule_alone": 8
+    },
+    "orient": {
+     "pairs": 298,
+     "images_linked": 288,
+     "largest_group_by_rule_alone": 8
+    }
+   },
+   "classes": {
+    "BLB": {
+     "images": 179,
+     "groups": 25,
+     "largest": 32,
+     "largest_pct": 17.9
+    },
+    "Blast": {
+     "images": 270,
+     "groups": 34,
+     "largest": 87,
+     "largest_pct": 32.2
+    },
+    "BrownSpot": {
+     "images": 260,
+     "groups": 36,
+     "largest": 28,
+     "largest_pct": 10.8
+    },
+    "Healthy": {
+     "images": 154,
+     "groups": 32,
+     "largest": 19,
+     "largest_pct": 12.3
+    },
+    "SheathBlight": {
+     "images": 267,
+     "groups": 31,
+     "largest": 37,
+     "largest_pct": 13.9
+    }
+   }
+  },
+  "sethy": {
+   "images": 4794,
+   "pct_time": 0.0,
+   "pct_number": 100.0,
+   "groups_before": 2120,
+   "groups_after": 292,
+   "largest": 166,
+   "mixed_class_groups": 0,
+   "rules": {
+    "consec": {
+     "pairs": 1829,
+     "images_linked": 1623,
+     "largest_group_by_rule_alone": 25
+    },
+    "existing": {
+     "pairs": 2674,
+     "images_linked": 4470,
+     "largest_group_by_rule_alone": 13
+    },
+    "orient": {
+     "pairs": 38162,
+     "images_linked": 4794,
+     "largest_group_by_rule_alone": 62
+    },
+    "samenum": {
+     "pairs": 9377,
+     "images_linked": 4394,
+     "largest_group_by_rule_alone": 6
+    }
+   },
+   "classes": {
+    "BLB": {
+     "images": 1326,
+     "groups": 72,
+     "largest": 42,
+     "largest_pct": 3.2
+    },
+    "Blast": {
+     "images": 960,
+     "groups": 76,
+     "largest": 24,
+     "largest_pct": 2.5
+    },
+    "BrownSpot": {
+     "images": 1200,
+     "groups": 97,
+     "largest": 24,
+     "largest_pct": 2.0
+    },
+    "Tungro": {
+     "images": 1308,
+     "groups": 47,
+     "largest": 166,
+     "largest_pct": 12.7
+    }
+   }
+  }
+ },
+ "gates": [
+  "bd5/Blast: largest group 471 of 720 images (65.4%) > 20%",
+  "bd5/Tungro: largest group 109 of 494 images (22.1%) > 20%",
+  "hasan_bf/Blast: largest group 87 of 270 images (32.2%) > 20%",
+  "sethy: 4 group(s) > 50 images, largest 166"
+ ]
+}
