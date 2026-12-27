@@ -27,7 +27,8 @@ Files inside a run folder are never edited. Never put numbers from different spl
 | `results_fl_effnet_a` | `outputs/splits_v3/` (v3) | in federation: client test splits; LOCO: all images of the held-out dataset | **v3 split, Phase 3, EfficientNet-B0, seed 0, image weights**: in federation fedavg, fedbn, fedavg_frozenbn; LOCO bd5 and dhan_shomadhan × 3 methods. 8 of 9 finished; infed fedavg_frozenbn aborted (non-finite training loss in round 1, client sethy). Exploratory, one seed |
 | `results_fl_effnet_b` | `outputs/splits_v3/` (v3) | all images of the held-out dataset | **v3 split, Phase 3, EfficientNet-B0, seed 0, image weights**: LOCO hasan_bf, riceleafbd, sethy × 3 methods. 9 of 9 finished. Exploratory, one seed |
 | `fl_out_fl_groupweight` | `outputs/splits_v3/` (v3) | as in `fl_v3_infed` / `fl_v3_loco` | **v3 split, Phase 3, MobileNetV2, client weights by group count (`--weight groups`)**: in federation fedavg, fedbn × seeds 0-2; LOCO 5 holdouts × fedavg, fedbn, fedavg_frozenbn, seed 0. 21 of 21 finished |
-| `phase3_v3` | – | – | **Not a Kaggle run**: `src/fl_seed_report.py` over the three folders above (`groupweight/`, `effnet/`). Every score was recomputed from the saved predictions and matched |
+| `fl_v3_groupweight_seeds` | `outputs/splits_v3/` (v3) | all images of the held-out dataset | **v3 split, Phase 3, MobileNetV2, client weights by group count (`--weight groups`)**: LOCO 5 holdouts × fedavg, fedbn, fedavg_frozenbn, seeds 1 (`s1/`) and 2 (`s2/`). 30 of 30 finished; 5.48 + 5.58 GPU h |
+| `phase3_v3` | – | – | **Not a Kaggle run**: `src/fl_seed_report.py` over the folders above (`groupweight/`: `fl_out_fl_groupweight` + `fl_v3_groupweight_seeds/s1` + `s2`; `effnet/`: the two EfficientNet folders). Every score was recomputed from the saved predictions and matched |
 
 Suggested name for the next run: `baseline_v3_split_noBD5`.
 Add a row here for every new run.

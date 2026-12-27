@@ -122,7 +122,7 @@ change to `src/fl_sim.py`, `src/label_shift.py` or `src/train_baseline.py`, rebu
 | `run_fl_seeds_loco_s1.ipynb`, `run_fl_seeds_loco_s2.ipynb` | LOCO, seeds 1 and 2 | `fl_out_loco_s1/`, `fl_out_seeds_loco_s2/` | Table 4 |
 | `run_fl_groupweight.ipynb` | group-based client weights | `fl_out_fl_groupweight/` | Table 6 |
 | `run_fl_effnet_a.ipynb`, `run_fl_effnet_b.ipynb` | EfficientNet-B0 | `results_fl_effnet_a/`, `results_fl_effnet_b/` | Table 6 |
-| `run_fl_groupweight_seeds_s1.ipynb`, `_s2.ipynb` | group weights, LOCO seeds 1 and 2 | prepared, **not run** | – |
+| `run_fl_groupweight_seeds_s1.ipynb`, `_s2.ipynb` | group weights, LOCO seeds 1 and 2 | `fl_v3_groupweight_seeds/s1/`, `s2/` | Table 6 |
 
 `kaggle/phase3_estimates.md` gives the GPU hours.
 
@@ -142,7 +142,7 @@ change to `src/fl_sim.py`, `src/label_shift.py` or `src/train_baseline.py`, rebu
 Step 7 runs the seed report once per sensitivity configuration, because each report needs one backbone and one weighting:
 
 ```bash
-.venv/bin/python src/fl_seed_report.py --runs results/fl_out_fl_groupweight --out results/phase3_v3/groupweight
+.venv/bin/python src/fl_seed_report.py --runs results/fl_out_fl_groupweight results/fl_v3_groupweight_seeds/s1 results/fl_v3_groupweight_seeds/s2 --out results/phase3_v3/groupweight
 .venv/bin/python src/fl_seed_report.py --runs results/results_fl_effnet_a results/results_fl_effnet_b --out results/phase3_v3/effnet
 ```
 

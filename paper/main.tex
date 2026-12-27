@@ -61,7 +61,7 @@ FedAvg scored 0.668, while FedBN, which keeps BN local, scored 0.846, and local 
 The FedBN gain held with group-based client weights and with EfficientNet-B0.
 On a held-out dataset from another collection, FedBN with client-averaged BN states gave no gain over FedAvg (0.380 against 0.379), here or in any sensitivity run.
 A pooled centralised model was no better (0.350).
-FedAvg with frozen ImageNet BN statistics was modestly better (0.422) but tied with FedAvg under group-based weights.
+FedAvg with frozen ImageNet BN statistics was modestly better (0.422) but not clearly better under group-based weights.
 Re-estimating BN statistics on the new data (AdaBN) and correcting class priors with expectation maximisation (EM) both lowered scores.
 Restricting predictions to the true classes added only 0.029 to 0.046.
 Our results suggest that appearance differences are an important limitation, and correcting class coverage alone does not close the gap.
@@ -138,7 +138,7 @@ We make five contributions.
 % src: T2, row Mean (0.797, 0.337)
 \item We show that the handling of BN statistics accounts for most of the FedAvg deficit inside the federation in our setting. FedBN and local training come close to a centralised model, while FedAvg scores 0.178 to 0.233 lower. Testing the trained FedAvg model with each client's own BN statistics recovers 0.144 of this deficit. The FedBN advantage holds with clients weighted by groups and with EfficientNet-B0 (Sections~\ref{sec:res-infed} and~\ref{sec:res-sens}).
 % src: SR, In federation, standard: fedbn - fedavg +0.178; central - fedavg +0.233
-\item We show that FedBN gives no gain over FedAvg for an unseen client when its client BN states are replaced by their client-weighted average. This holds with either backbone and either weighting, and with group weights FedBN even scores below FedAvg in one seed. A centralised model is no better than FL there: it scores below FedAvg and FedBN in two of three seeds. FedAvg with frozen BN statistics is modestly better with image weights on both backbones, but it only ties with FedAvg when clients are weighted by groups. The FedAvg score on a new dataset also depends on the client weighting (Sections~\ref{sec:res-loco} and~\ref{sec:res-sens}).
+\item We show that FedBN gives no gain over FedAvg for an unseen client when its client BN states are replaced by their client-weighted average. This holds with either backbone and either weighting, and with group weights FedBN even scores below FedAvg in two of three seeds. A centralised model is no better than FL there: it scores below FedAvg and FedBN in two of three seeds. FedAvg with frozen BN statistics is modestly better with image weights on both backbones, but with group weights it beats FedAvg in only one of three seeds. The FedAvg score on a new dataset also depends on the client weighting (Sections~\ref{sec:res-loco} and~\ref{sec:res-sens}).
 \item We show that two standard test-time fixes, AdaBN and EM prior correction, lower scores on new datasets. Restricting predictions to the true class set recovers only 0.029 to 0.046. Our results suggest that appearance differences are an important limitation, and correcting class coverage alone does not close the gap (Section~\ref{sec:res-tta}).
 % src: T4, columns Delta oracle (+0.029 to +0.046), Delta AdaBN, Delta EM
 \item We describe a reusable leakage-control pipeline and report how many leaked test images each step removed (Section~\ref{sec:data}).
@@ -523,8 +523,9 @@ We trained each main method with seeds 0, 1 and 2.
 The seed changes the initialisation of the classifier, the batch order and the augmentation, while the data split stays fixed.
 In total we ran 78 main training runs of 100 rounds each: 18 in federation and 60 in LOCO.
 % src: RS (infed 18, loco 60, all finished)
-The sensitivity checks added 39 runs: 21 with group weights and 18 with EfficientNet-B0.
-% src: results/fl_out_fl_groupweight/results_fl.csv (21 runs); results/results_fl_effnet_a and _b/fl_out/results_fl.csv (9 + 9 runs)
+The sensitivity checks added 69 runs: 51 with group weights and 18 with EfficientNet-B0.
+The group-weight runs used seeds 0 to 2 in both settings, without frozen BN in federation, and the EfficientNet-B0 runs used seed 0.
+% src: results/fl_out_fl_groupweight/results_fl.csv (21 runs: infed fedavg, fedbn x seeds 0-2; loco seed 0); results/fl_v3_groupweight_seeds/s1 and s2/fl_out/results_fl.csv (15 + 15 loco runs); results/results_fl_effnet_a and _b/fl_out/results_fl.csv (9 + 9 runs)
 All methods took almost the same number of optimiser steps.
 In federation, every federated method took 239 local steps per round, 23,900 in total, and the centralised model took 237 steps per epoch.
 % src: results/posthoc_v3/steps_comm.md (infed rows)
@@ -554,7 +555,7 @@ The third rule aborted a run if more than half of its steps in a round had an in
 A run also stopped if the mean training loss of a client in a round was not finite.
 No main run collapsed or aborted: all 78 runs finished 100 rounds.
 % src: RS; src/fl_sim.py (abort on non-finite training loss)
-Of the 39 sensitivity runs, one stopped on a non-finite loss in round 1 (Section~\ref{sec:res-sens}).
+Of the 69 sensitivity runs, one stopped on a non-finite loss in round 1 (Section~\ref{sec:res-sens}).
 % src: results/results_fl_effnet_a/fl_out/results_fl.csv (infed fedavg_frozenbn efficientnet_b0: aborted, round 1, client sethy)
 The collapse check therefore never triggered.
 It only stopped failed runs and was never used to select a model or a round.
@@ -880,7 +881,7 @@ It lost on BD5 ($-0.027 \pm 0.069$) and Dhan-Shomadhan ($-0.053 \pm 0.084$).
 % src: SR (LOCO per test set: fedavg_frozenbn - fedavg)
 Inside the federation, the same method scored 0.052 below FedBN (Section~\ref{sec:res-infed}).
 So no BN handling was best for both participants and newcomers.
-With group weights, frozen BN only tied with FedAvg (Section~\ref{sec:res-sens}).
+With group weights, frozen BN beat FedAvg in only one of three seeds (Section~\ref{sec:res-sens}).
 
 \begin{figure}[t]
 \centering
@@ -957,7 +958,7 @@ MobileNetV2, groups & 3 & \tw{0.696}{$\pm$~0.030} & \tw{0.849}{$\pm$~0.008} & n.
 \multicolumn{7}{@{}l}{\emph{Leave one client out}} \\
 MobileNetV2, images & 3 & \tw{0.379}{$\pm$~0.006} & \tw{0.380}{$\pm$~0.007} & \tw{0.422}{$\pm$~0.008} & \tw{$+$0.001~$\pm$~0.005}{(0/0)} & \tw{$+$0.043~$\pm$~0.013}{(3/0)} \\
 \tl{MobileNetV2, images}{seed 0 only} & 1 & 0.383 & 0.388 & 0.412 & \tw{$+$0.004}{[$-$0.013, $+$0.021]} & \tw{$+$0.029}{[$+$0.008, $+$0.050]} \\
-\tl{MobileNetV2, groups}{exploratory} & 1 & 0.417 & 0.359 & 0.420 & \tw{$-$0.059}{[$-$0.074, $-$0.042]} & \tw{$+$0.003}{[$-$0.013, $+$0.021]} \\
+MobileNetV2, groups & 3 & \tw{0.408}{$\pm$~0.016} & \tw{0.375}{$\pm$~0.017} & \tw{0.420}{$\pm$~0.007} & \tw{$-$0.033~$\pm$~0.033}{(0/2)} & \tw{$+$0.012~$\pm$~0.023}{(1/0)} \\
 \tl{EfficientNet-B0, images}{exploratory} & 1 & 0.327 & 0.331 & 0.440 & \tw{$+$0.004}{[$-$0.012, $+$0.021]} & \tw{$+$0.114}{[$+$0.095, $+$0.133]} \\
 \bottomrule
 \end{tabular}}
@@ -966,26 +967,30 @@ MobileNetV2, images & 3 & \tw{0.379}{$\pm$~0.006} & \tw{0.380}{$\pm$~0.007} & \t
 On new datasets, FedBN gave no gain over FedAvg in any configuration.
 With EfficientNet-B0, its difference from FedAvg was $+0.004$ [$-0.012$, $0.021$].
 % src: results/phase3_v3/effnet/seed_pairs.csv (loco, standard, MEAN: fedbn - fedavg +0.0039 [-0.0119,+0.0208])
-With group weights, FedBN scored 0.059 below FedAvg in seed 0, and the CI lay below zero: [$-0.074$, $-0.042$].
-% src: results/phase3_v3/groupweight/seed_pairs.csv (loco, standard, MEAN: fedbn - fedavg -0.0588 [-0.0744,-0.0416])
+With group weights, FedBN scored $0.033 \pm 0.033$ below FedAvg.
+The CI lay below zero in two of three seeds, and seed 2 tied: $+0.003$ [$-0.012$, $0.019$].
+% src: results/phase3_v3/groupweight/seed_pairs.csv (loco, standard, MEAN: fedbn - fedavg -0.0335 +- 0.0326; s0 -0.0588 [-0.0744,-0.0416], s1 -0.0449 [-0.0635,-0.0270], s2 +0.0033 [-0.0124,+0.0189])
 
 Frozen BN was the best method on new datasets with image weights, on both backbones, but not with group weights.
 With EfficientNet-B0 it beat FedAvg by 0.114 [0.095, 0.133] and FedBN by 0.110 [0.089, 0.130].
 % src: results/phase3_v3/effnet/seed_pairs.csv (loco, standard, MEAN: fedavg_frozenbn - fedavg +0.1136 [+0.0947,+0.1332]; fedavg_frozenbn - fedbn +0.1097 [+0.0890,+0.1295])
-With group weights it tied with FedAvg: $+0.003$ [$-0.013$, $0.021$].
-It still beat FedBN by 0.062 [0.046, 0.080].
-% src: results/phase3_v3/groupweight/seed_pairs.csv (loco, standard, MEAN: fedavg_frozenbn - fedavg +0.0030 [-0.0132,+0.0207]; fedavg_frozenbn - fedbn +0.0618 [+0.0457,+0.0801])
+With group weights, it differed from FedAvg by $+0.012 \pm 0.023$.
+The CI lay above zero in one seed of three, and the other two seeds tied.
+It still beat FedBN by $0.045 \pm 0.015$, with the CI above zero in all three seeds.
+% src: results/phase3_v3/groupweight/seed_pairs.csv (loco, standard, MEAN: fedavg_frozenbn - fedavg +0.0119 +- 0.0225, s0 +0.0030 [-0.0132,+0.0207], s1 -0.0048 [-0.0266,+0.0140], s2 +0.0375 [+0.0182,+0.0580]; fedavg_frozenbn - fedbn +0.0454 +- 0.0145, 3 CIs above 0)
 So we do not claim that frozen BN is generally better for newcomers.
 
 The FedAvg score on new datasets depended on the client weighting.
-In seed 0, it rose from 0.383 with image weights to 0.417 with group weights.
-% src: results/fl_v3_seed_summary/seed_scores.csv (loco fedavg MEAN s0 0.3833); results/phase3_v3/groupweight/seed_scores.csv (loco fedavg MEAN 0.4175)
-Most of this change came from BD5, which rose from 0.360 to 0.567 when held out.
-Dhan-Shomadhan and RiceLeafBD fell by 0.064 and 0.089, and Hasan B\&F and Sethy rose by 0.029 and 0.087.
-% src: seed_scores.csv as above, loco fedavg s0 per test set: image 0.360/0.389/0.294/0.453/0.421, groups 0.567/0.325/0.323/0.364/0.508
-The FedBN score moved the other way, from 0.388 to 0.359, and frozen BN changed little, from 0.412 to 0.420.
-% src: seed_scores.csv as above, loco MEAN s0: fedbn 0.3877 / 0.3586; fedavg_frozenbn 0.4125 / 0.4204
-These LOCO results with group weights rest on one seed, so we treat them as exploratory.
+Over three seeds, it rose from $0.379 \pm 0.006$ with image weights to $0.408 \pm 0.016$ with group weights.
+% src: results/fl_v3_seed_summary/seed_scores.csv (loco fedavg MEAN 0.3789 +- 0.0055); results/phase3_v3/groupweight/seed_scores.csv (loco fedavg MEAN 0.4083 +- 0.0164)
+The change varied by held-out dataset.
+BD5 rose most, from 0.375 to 0.489, and Sethy rose from 0.421 to 0.463.
+Dhan-Shomadhan, Hasan B\&F and RiceLeafBD changed by 0.015 or less.
+% src: seed_scores.csv as above, loco fedavg 3-seed means per test set: image 0.375/0.331/0.315/0.453/0.421, groups 0.489/0.343/0.300/0.446/0.463
+BD5 was also the most seed-sensitive dataset: with group weights, FedAvg scored 0.392 to 0.567 on it across seeds.
+% src: results/phase3_v3/groupweight/seed_scores.csv (loco fedavg bd5 scores 0.5673 0.5069 0.3919; sd 0.089, the largest of the five test sets)
+FedBN and frozen BN changed little, from 0.380 to 0.375 and from 0.422 to 0.420.
+% src: seed_scores.csv as above, loco MEAN 3 seeds: fedbn 0.3800 / 0.3748; fedavg_frozenbn 0.4219 / 0.4202
 
 One run failed: EfficientNet-B0 with frozen BN in federation stopped in round 1.
 Its mean training loss on Sethy was not finite.
@@ -1030,7 +1035,7 @@ A newcomer has none of these, so it must use some shared BN state.
 We used the client-weighted average of the FedBN parameters, which plays the same role as the server statistics in FedAvg.
 FedBN and FedAvg then scored the same on new datasets (0.380 and 0.379).
 % src: T4 (Mean: FedBN 0.380, FedAvg 0.379)
-FedBN also gave no gain with EfficientNet-B0, and with group weights it scored below FedAvg in one seed (Section~\ref{sec:res-sens}).
+FedBN also gave no gain with EfficientNet-B0, and with group weights it scored below FedAvg in two of three seeds (Section~\ref{sec:res-sens}).
 In our setting, the FedBN benefit was therefore a benefit for participants.
 It did not carry over to newcomers with the averaged BN state that we tested.
 An ensemble over the client states and the nearest client did not help either.
@@ -1039,14 +1044,15 @@ The best single client state scored 0.025 above the average, but no rule without
 Frozen BN did slightly better on new datasets with image weights, perhaps because ImageNet statistics are not tied to any training client.
 Its gain came mainly from one dataset, RiceLeafBD, and it lost on two others.
 We cannot tell from our data why RiceLeafBD in particular benefits.
-The gain also held with EfficientNet-B0, but with group weights frozen BN only tied with FedAvg in one seed.
+The gain also held with EfficientNet-B0, but with group weights frozen BN beat FedAvg in only one of three seeds.
 So the frozen BN advantage depends on the setting, and we do not read it as a general rule.
 Frozen BN was also fragile in training.
 It did not train at a clipping norm of 20 with MobileNetV2, and with EfficientNet-B0 it diverged in round 1 inside the federation.
 % src: CC (frozen BN at clip 20: 0.0477); results/results_fl_effnet_a/fl_out/results_fl.csv (infed fedavg_frozenbn efficientnet_b0 aborted in round 1)
 The client weighting mattered as well.
-Group weights raised the FedAvg LOCO score from 0.383 to 0.417 in seed 0, mainly through BD5.
-% src: Table tab:sens (LOCO fedavg seed 0: 0.383 image weights, 0.417 group weights; BD5 0.360 to 0.567)
+Group weights raised the FedAvg LOCO score from 0.379 to 0.408 over three seeds.
+The gain varied by held-out dataset, and BD5 was the most seed-sensitive (0.392 to 0.567).
+% src: Table tab:sens (LOCO fedavg 3 seeds: 0.379 image weights, 0.408 group weights); results/phase3_v3/groupweight/seed_scores.csv (loco fedavg bd5 0.3919 to 0.5673)
 A newcomer's score can thus depend on how the participants are weighted, which a deployment must decide in advance.
 
 \subsection{Why AdaBN and EM fail here}
@@ -1120,7 +1126,7 @@ They come from five public rice datasets and may not hold for other crops or ima
 A newcomer gains more by collecting some labelled images and joining the federation.
 \item Evaluate on a held-out client, not only on the clients' own test splits. The two evaluations ranked the methods differently.
 \item Do not apply AdaBN or EM prior correction without checking them on a held-out dataset. Both lowered scores for every method in our setting.
-\item Report and justify the client weighting. Weighting clients by groups instead of images changed the FedAvg score on new datasets from 0.383 to 0.417 in one seed.
+\item Report and justify the client weighting. Weighting clients by groups instead of images changed the FedAvg score on new datasets from 0.379 to 0.408 over three seeds.
 \item Control leakage with groups, not images, and report the number of independent test groups. In our data, a random split would have put copies of 715 of 717 Sethy test images into training.
 % src: DC section 3 (Sethy 715/717)
 \end{enumerate}
@@ -1132,7 +1138,7 @@ A newcomer gains more by collecting some labelled images and joining the federat
 Our results come from one setting, and several limits apply.
 \begin{itemize}
 \item \textbf{Two backbones, one seed for the second.} Our main results use MobileNetV2. EfficientNet-B0 was run with one seed only, so its results are exploratory. Networks with other normalisation may behave differently.
-\item \textbf{Client weighting.} With group weights, the LOCO runs used one seed. In that seed, frozen BN lost its advantage over FedAvg and FedBN fell below FedAvg, so the LOCO ranking may depend on the weighting.
+\item \textbf{Client weighting.} With group weights, frozen BN beat FedAvg on new datasets in only one of three seeds, and FedBN fell below FedAvg in two. The LOCO ranking therefore depends on the weighting. We tested only two weightings.
 \item \textbf{Fragile frozen BN training.} Frozen BN failed to train at a clipping norm of 20 and diverged in round 1 with EfficientNet-B0 in federation. We did not rerun the failed run, so that cell of Table~\ref{tab:sens} is empty.
 \item \textbf{Five datasets.} Five clients and five held-out tests give few independent units. Each LOCO result rests on one dataset.
 \item \textbf{Simulated FL.} We trained all clients on one GPU with full participation in every round. Real deployments face dropped clients, unequal compute and communication limits.
