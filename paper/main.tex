@@ -1124,7 +1124,7 @@ Our results suggest that a newcomer should not rely on the shared model alone; w
 \item Evaluate on a held-out client, not only on the clients' own test splits. The two evaluations ranked the methods differently.
 \item Do not apply AdaBN or EM prior correction without checking them on a held-out dataset. Both lowered scores for every method in our setting.
 \item Report and justify the client weighting. Weighting clients by groups instead of images changed the FedAvg score on new datasets from 0.379 to 0.408 over three seeds.
-\item Control leakage with groups, not images, and report the number of independent test groups. In our data, a random split would have put copies of 715 of 717 Sethy test images into training.
+\item Control leakage with groups, not images, and report the number of independent test groups. In our data, without rotation-aware matching, 715 of 717 Sethy test images had a rotated or flipped copy in training.
 % src: DC section 3 (Sethy 715/717)
 \end{enumerate}
 
@@ -1190,6 +1190,10 @@ The author declares no known competing financial interests or personal relations
 \section*{Declaration of generative AI and AI-assisted technologies in the writing process}
 
 During the preparation of this work the author used Claude (Anthropic) as an AI assistant to help write and debug data-processing, training and analysis code, to run consistency checks on results, and to draft and edit parts of the manuscript. The author designed the study, made all methodological decisions, ran the experiments, reviewed and verified all code, results and text, and takes full responsibility for the content of the published article.
+
+\section*{Funding}
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Acknowledgements}
 
