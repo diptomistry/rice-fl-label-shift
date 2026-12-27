@@ -58,7 +58,7 @@ Leakage control removed 1,299 exact copies and merged related photographs into 2
 After this control, a centralised MobileNetV2 reached a mean macro-F1 of 0.797 within a dataset but only 0.337 on an unseen dataset.
 Inside the federation, the handling of batch normalisation (BN) statistics accounted for most of the FedAvg deficit in our setting.
 FedAvg scored 0.668, while FedBN, which keeps BN local, scored 0.846, and local training scored 0.884 (three-seed means).
-The FedBN gain held with group-based client weights and with EfficientNet-B0.
+The FedBN gain held with group-based client weights and with EfficientNet-B0 (one seed).
 On a held-out dataset from another collection, FedBN with client-averaged BN states gave no gain over FedAvg (0.380 against 0.379), here or in any sensitivity run.
 A pooled centralised model was no better (0.350).
 FedAvg with frozen ImageNet BN statistics was modestly better (0.422) but not clearly better under group-based weights.
@@ -203,10 +203,7 @@ The released code may differ from the code that produced the published tables.
 Either way, the effect of local BN statistics on plant disease FL has not been tested on a backbone that uses BN throughout.
 
 Other FL studies on rice split one dataset into several clients.
-\citet{aggarwal2024resource} used one dataset of 5,932 images with four diseases and FedAvg with an EfficientNetB3 backbone, as summarised by \citet{piccialli2025agrifold}.
-% src: AGRIFOLD PDF, section 2.2 (text extracted from PapersToRead/1-s2.0-S0957417425019906-main.pdf)
-The same size and class list match the Sethy dataset, which contains many exact and rotated copies (Section~\ref{sec:data}).
-An earlier study by Aggarwal and co-authors on federated transfer learning for rice also formed its clients from splits of one dataset \citep{aggarwal2023agronomy}.
+A study by Aggarwal and co-authors on federated transfer learning for rice formed its clients from splits of one dataset \citep{aggarwal2023agronomy}.
 FedXCrop compared FedAvg and FedProx under label skew on PlantVillage with MobileNetV2 \citep{saini2026fedxcrop}.
 None of these studies used separate public datasets as clients, and none tested an unseen client.
 
@@ -648,9 +645,8 @@ The gap was 0.460, or 58\% of the in-dataset score.
 % src: T2, row Mean (0.797, 0.337, 0.460); 0.460/0.797 = 0.577
 The gap was largest for BD5 (0.950 within, 0.315 across) and smallest for Dhan-Shomadhan (0.657 within, 0.364 across).
 % src: T2 (BD5, Dhan-Shomadhan rows)
-On Hasan B\&F, the LODO score of 0.161 [0.117, 0.195] lay below the chance level of 0.20.
-% src: T2 (Hasan B&F row); T4 note (chance)
-A model trained on the other four datasets was thus worse than guessing on this dataset.
+On Hasan B\&F, the LODO score of 0.161 [0.117, 0.195] lay below the 1/K reference of 0.20 and near the image-blind baselines of Supplementary Table~S1.
+% src: T2 (Hasan B&F row); T4 note (1/K reference); results/posthoc_v3/chance_baselines.md (loco/lodo, Hasan B&F: random predictors 0.168 to 0.198)
 With group-balanced macro-F1, the gap stayed large: 0.769 within a dataset against 0.316 across datasets.
 % src: results/posthoc_v3/group_balanced.md (Table 2 analogue, MEAN)
 The fixed split did not drive the in-dataset level.
@@ -1015,7 +1011,7 @@ At test time, FedAvg normalises every client with the averaged running statistic
 The clients in our federation differ strongly in appearance, from detached leaves on white paper to field scenes, so the averaged statistics can be far from each client's own.
 Three results support this account.
 First, FedAvg with frozen BN avoids the mismatch, because it normalises with the same fixed statistics in training and test, and it recovers 0.126 of the deficit.
-Second, FedBN removes the mismatch fully for the participants and recovers 0.178.
+Second, FedBN avoids the mismatch for the participants and recovers 0.178.
 Third, the FedBN gain was largest on Dhan-Shomadhan and BD5, the two clients with mostly white-background images.
 % src: SR (fedavg_frozenbn - fedavg +0.126; fedbn - fedavg +0.178; per test set fedbn - fedavg: dhan +0.297, bd5 +0.240); T1 (Capture); DC section 8
 The centralised model does not suffer from the mismatch.
@@ -1123,7 +1119,7 @@ They come from five public rice datasets and may not hold for other crops or ima
 % src: SR (fedbn - fedavg +0.178; local - fedbn +0.038)
 \item Do not promise that a federated model will serve a new farm or dataset. On new datasets, every method we tested reached 0.350 to 0.422, against 0.668 to 0.900 inside the federation.
 % src: T4 (Mean: 0.350 to 0.422); T3 (Mean: 0.668 to 0.900)
-A newcomer gains more by collecting some labelled images and joining the federation.
+Our results suggest that a newcomer should not rely on the shared model alone; whether a few labelled images and joining the federation close the gap remains to be tested.
 \item Evaluate on a held-out client, not only on the clients' own test splits. The two evaluations ranked the methods differently.
 \item Do not apply AdaBN or EM prior correction without checking them on a held-out dataset. Both lowered scores for every method in our setting.
 \item Report and justify the client weighting. Weighting clients by groups instead of images changed the FedAvg score on new datasets from 0.379 to 0.408 over three seeds.
