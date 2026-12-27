@@ -19,7 +19,6 @@
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
-\usepackage{rotating}
 \usepackage{tabularx}
 \usepackage{float}
 \usepackage{graphicx}
@@ -274,21 +273,21 @@ Every dataset lacks one to two of these six classes (Table~\ref{tab:datasets}).
 For Hasan B\&F we used only the archive of original images and ignored its augmented archive.
 % src: T1 note; ST
 
-\begin{table}[t]
+\begin{table}[tbp]
 \centering
 \caption{Datasets used as clients. Files: image files in the published archive. Copies: exact byte copies removed within the dataset. Images: images kept after deduplication, mapping to six classes and removal of groups with conflicting labels. Groups: independent groups after leakage control (Section~\ref{sec:grouping}); splits and confidence intervals use groups. All five datasets are listed as CC BY 4.0.}
 \label{tab:datasets}
 % src: T1 (all columns); DOIs as in T1
-\scriptsize
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} r r r r Y Y@{}}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} r r r r Y Y@{}}
 \toprule
 Dataset (DOI) & Files & Copies & Images & Groups & Classes used (images) & Capture \\
 \midrule
-BD5\newline {\scriptsize 10.17632/sjkptpgv79.2} & 3,150 & 3 & 2,664 & 329 & Blast 720; Healthy 827; Sheath Blight 623; Tungro 494 & Detached leaves on a plain white or bluish-white background \\
-Dhan-Shomadhan\newline {\scriptsize 10.17632/znsxdctwtt.1} & 1,106 & 0 & 884 & 749 & Blast 268; Brown Spot 139; Sheath Blight 283; Tungro 194 & Whole plants in the field, and detached leaves on white paper \\
-Hasan B\&F\newline {\scriptsize 10.17632/hx6f852hw4.2} & 1,701 & 49 & 1,130 & 198 & BLB 179; Blast 270; Brown Spot 260; Healthy 154; Sheath Blight 267 & Mostly field; a minority on plain backgrounds \\
-RiceLeafBD\newline {\scriptsize 10.17632/kx9rx8p2mz.1} & 1,560 & 109 & 1,427 & 919 & BLB 334; Brown Spot 347; Healthy 252; Tungro 494 & Field; BLB and Brown Spot files are social media downloads, Healthy files are phone photographs \\
-Sethy\newline {\scriptsize 10.17632/fwcj7stb8r.2} & 5,932 & 1,138 & 4,794 & 255 & BLB 1,326; Blast 960; Brown Spot 1,200; Tungro 1,308 & Field close-ups, leaves on fabric and hand-held leaves; includes augmented copies \\
+BD5\newline {\scriptsize 10.17632/\newline sjkptpgv79.2} & 3,150 & 3 & 2,664 & 329 & Blast 720; Healthy 827; Sheath Blight 623; Tungro 494 & Detached leaves on a plain white or bluish-white background \\
+Dhan-Shomadhan\newline {\scriptsize 10.17632/\newline znsxdctwtt.1} & 1,106 & 0 & 884 & 749 & Blast 268; Brown Spot 139; Sheath Blight 283; Tungro 194 & Whole plants in the field, and detached leaves on white paper \\
+Hasan B\&F\newline {\scriptsize 10.17632/\newline hx6f852hw4.2} & 1,701 & 49 & 1,130 & 198 & BLB 179; Blast 270; Brown Spot 260; Healthy 154; Sheath Blight 267 & Mostly field; a minority on plain backgrounds \\
+RiceLeafBD\newline {\scriptsize 10.17632/\newline kx9rx8p2mz.1} & 1,560 & 109 & 1,427 & 919 & BLB 334; Brown Spot 347; Healthy 252; Tungro 494 & Field; BLB and Brown Spot files are social media downloads, Healthy files are phone photographs \\
+Sethy\newline {\scriptsize 10.17632/\newline fwcj7stb8r.2} & 5,932 & 1,138 & 4,794 & 255 & BLB 1,326; Blast 960; Brown Spot 1,200; Tungro 1,308 & Field close-ups, leaves on fabric and hand-held leaves; includes augmented copies \\
 \midrule
 Total & 13,449 & 1,299 & 10,899 & 2,450 & 6 classes & \\
 \bottomrule
@@ -314,7 +313,7 @@ We also ran the same-leaf SIFT check of rule (d) across datasets, with mirrored 
 No cross-dataset pair reached 20 inliers, let alone 30; the strongest match had 11 inliers, and the top 20 matches were unrelated images.
 % src: outputs/v3/cross_dataset/sift_summary.json (ge20_any_class 0, ge30_any_class 0, max_inliers 11); top20_sift.jpg
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \begin{tikzpicture}[
   node distance=4mm and 4mm,
@@ -664,7 +663,7 @@ The largest change was for Sethy, from 0.925 to 0.923, after removing 23 images.
 So the remaining weak same-leaf matches do not drive the in-dataset scores.
 Residual session similarity, which the strict test does not cover for every dataset, may still inflate them.
 
-\begin{table}[t]
+\begin{table}[tbp]
 \centering
 \caption{Centralised baseline (MobileNetV2, AdamW, early stopping, one seed). In-dataset: trained and tested on one dataset. Strict: the same predictions scored without test images that have a same-class match of at least 20 SIFT inliers in training or validation (number of images removed in brackets). LODO: trained on the other four datasets, tested on all images of the held-out dataset. Macro-F1 with 95\% CI from 1,000 resamples of test groups.}
 \label{tab:baseline}
@@ -694,25 +693,25 @@ Local training reached 0.884~$\pm$~0.010, and FedBN reached 0.846~$\pm$~0.003.
 FedAvg with frozen BN reached 0.794~$\pm$~0.015, and FedAvg reached only 0.668~$\pm$~0.029.
 % src: T3 (standard rows, Mean column)
 
-\begin{table}[t]
+\begin{table}[tbp]
 \centering
 \caption{In federation: macro-F1 on each client's own test split, mean~$\pm$~standard deviation over three training seeds. Standard labels: the model may predict any class it was trained on. Mean: mean over the five clients, computed per seed. Oracle mean: the same with predictions restricted to the client's own classes. Recipe for every row: SGD, cosine schedule over 100 rounds (100 epochs for the centralised model), gradient clipping at 5.0, last round reported.}
 \label{tab:infed}
 % src: T3 (standard rows for the five 3-seed methods; oracle rows, Mean column)
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\linewidth}{!}{%
+\small
+\setlength{\tabcolsep}{1.8pt}
+\newcommand{\ms}[2]{\begin{tabular}[t]{@{}c@{}}#1\\[-1pt]{\footnotesize $\pm$~#2}\end{tabular}}
 \begin{tabular}{@{}l c c c c c c c@{}}
 \toprule
-Method & BD5 & Dhan-Shom. & Hasan B\&F & Rice\-LeafBD & Sethy & Mean & Oracle mean \\
+Method & BD5 & Dhan-Shom. & Hasan B\&F & RiceLeafBD & Sethy & Mean & \begin{tabular}[t]{@{}c@{}}Oracle\\ mean\end{tabular} \\
 \midrule
-Centralised & 0.995~$\pm$~0.002 & 0.819~$\pm$~0.015 & 0.766~$\pm$~0.016 & 0.952~$\pm$~0.006 & 0.970~$\pm$~0.020 & 0.900~$\pm$~0.001 & 0.902~$\pm$~0.003 \\
-Local only & 0.981~$\pm$~0.004 & 0.805~$\pm$~0.009 & 0.721~$\pm$~0.052 & 0.951~$\pm$~0.020 & 0.962~$\pm$~0.024 & 0.884~$\pm$~0.010 & 0.884~$\pm$~0.010 \\
-FedBN & 0.975~$\pm$~0.016 & 0.718~$\pm$~0.039 & 0.727~$\pm$~0.038 & 0.892~$\pm$~0.008 & 0.917~$\pm$~0.010 & 0.846~$\pm$~0.003 & 0.878~$\pm$~0.001 \\
-FedAvg, frozen BN & 0.976~$\pm$~0.001 & 0.638~$\pm$~0.027 & 0.691~$\pm$~0.028 & 0.868~$\pm$~0.009 & 0.796~$\pm$~0.031 & 0.794~$\pm$~0.015 & 0.844~$\pm$~0.015 \\
-FedAvg & 0.735~$\pm$~0.060 & 0.421~$\pm$~0.019 & 0.539~$\pm$~0.057 & 0.808~$\pm$~0.029 & 0.835~$\pm$~0.048 & 0.668~$\pm$~0.029 & 0.722~$\pm$~0.026 \\
+Centralised & \ms{0.995}{0.002} & \ms{0.819}{0.015} & \ms{0.766}{0.016} & \ms{0.952}{0.006} & \ms{0.970}{0.020} & \ms{0.900}{0.001} & \ms{0.902}{0.003} \\[2pt]
+Local only & \ms{0.981}{0.004} & \ms{0.805}{0.009} & \ms{0.721}{0.052} & \ms{0.951}{0.020} & \ms{0.962}{0.024} & \ms{0.884}{0.010} & \ms{0.884}{0.010} \\[2pt]
+FedBN & \ms{0.975}{0.016} & \ms{0.718}{0.039} & \ms{0.727}{0.038} & \ms{0.892}{0.008} & \ms{0.917}{0.010} & \ms{0.846}{0.003} & \ms{0.878}{0.001} \\[2pt]
+\begin{tabular}[t]{@{}l@{}}FedAvg,\\ frozen BN\end{tabular} & \ms{0.976}{0.001} & \ms{0.638}{0.027} & \ms{0.691}{0.028} & \ms{0.868}{0.009} & \ms{0.796}{0.031} & \ms{0.794}{0.015} & \ms{0.844}{0.015} \\[2pt]
+FedAvg & \ms{0.735}{0.060} & \ms{0.421}{0.019} & \ms{0.539}{0.057} & \ms{0.808}{0.029} & \ms{0.835}{0.048} & \ms{0.668}{0.029} & \ms{0.722}{0.026} \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
 The paired differences confirm this order (Table~\ref{tab:pairs}).
@@ -776,27 +775,45 @@ FedAvg with frozen BN reached 0.422~$\pm$~0.008, and the centralised model 0.350
 These means are only 0.11 to 0.18 above the mean chance level of 0.24.
 % src: T4 (Mean 0.350 and 0.422); chance 0.24 = mean of 0.25 (four datasets) and 0.20 (Hasan B&F), as in F2 / Fig. 2
 
-\begin{sidewaystable}
+\begin{table}[tbp]
 \centering
-\caption{Leave one client out: macro-F1 on all images of the held-out dataset, mean~$\pm$~standard deviation over three seeds, standard labels. BN at test time is the state the method trains with: server statistics (FedAvg, centralised), the client-weighted average (FedBN) or ImageNet statistics (frozen BN). The last three columns give the change of the mean over held-out datasets, computed per seed for the same model: oracle label set, AdaBN and EM prior correction. Chance: 0.25 (0.20 for Hasan B\&F).}
+\caption{Leave one client out: macro-F1 on all images of the held-out dataset, mean~$\pm$~standard deviation over three seeds, standard labels. BN at test time is the state the method trains with: server statistics (FedAvg, centralised), the client-weighted average (FedBN) or ImageNet statistics (frozen BN). Chance: 0.25 (0.20 for Hasan B\&F).}
 \label{tab:loco}
 % src: T4 (all cells)
-\footnotesize
+\small
 \setlength{\tabcolsep}{4pt}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}l c c c c c c c c c@{}}
+\newcommand{\ms}[2]{\begin{tabular}[t]{@{}c@{}}#1\\[-1pt]{\footnotesize $\pm$~#2}\end{tabular}}
+\begin{tabular}{@{}l c c c c c c@{}}
 \toprule
-Method & BD5 & Dhan-Shom. & Hasan B\&F & Rice\-LeafBD & Sethy & Mean & $\Delta$ oracle & $\Delta$ AdaBN & $\Delta$ EM \\
+Method & BD5 & Dhan-Shom. & Hasan B\&F & RiceLeafBD & Sethy & Mean \\
 \midrule
-Centralised & 0.317~$\pm$~0.131 & 0.311~$\pm$~0.011 & 0.207~$\pm$~0.029 & 0.434~$\pm$~0.015 & 0.480~$\pm$~0.035 & 0.350~$\pm$~0.023 & $+$0.032~$\pm$~0.005 & $-$0.058~$\pm$~0.006 & $-$0.014~$\pm$~0.006 \\
-FedAvg & 0.375~$\pm$~0.032 & 0.331~$\pm$~0.051 & 0.315~$\pm$~0.023 & 0.453~$\pm$~0.037 & 0.421~$\pm$~0.025 & 0.379~$\pm$~0.006 & $+$0.034~$\pm$~0.001 & $-$0.035~$\pm$~0.003 & $-$0.047~$\pm$~0.012 \\
-FedBN & 0.383~$\pm$~0.107 & 0.329~$\pm$~0.091 & 0.323~$\pm$~0.074 & 0.427~$\pm$~0.069 & 0.437~$\pm$~0.025 & 0.380~$\pm$~0.007 & $+$0.029~$\pm$~0.008 & $-$0.041~$\pm$~0.005 & $-$0.057~$\pm$~0.017 \\
-FedAvg, frozen BN & 0.348~$\pm$~0.046 & 0.277~$\pm$~0.041 & 0.364~$\pm$~0.012 & 0.639~$\pm$~0.021 & 0.481~$\pm$~0.007 & 0.422~$\pm$~0.008 & $+$0.046~$\pm$~0.007 & $-$0.148~$\pm$~0.025 & $-$0.049~$\pm$~0.011 \\
+Centralised & \ms{0.317}{0.131} & \ms{0.311}{0.011} & \ms{0.207}{0.029} & \ms{0.434}{0.015} & \ms{0.480}{0.035} & \ms{0.350}{0.023} \\[2pt]
+FedAvg & \ms{0.375}{0.032} & \ms{0.331}{0.051} & \ms{0.315}{0.023} & \ms{0.453}{0.037} & \ms{0.421}{0.025} & \ms{0.379}{0.006} \\[2pt]
+FedBN & \ms{0.383}{0.107} & \ms{0.329}{0.091} & \ms{0.323}{0.074} & \ms{0.427}{0.069} & \ms{0.437}{0.025} & \ms{0.380}{0.007} \\[2pt]
+\begin{tabular}[t]{@{}l@{}}FedAvg,\\ frozen BN\end{tabular} & \ms{0.348}{0.046} & \ms{0.277}{0.041} & \ms{0.364}{0.012} & \ms{0.639}{0.021} & \ms{0.481}{0.007} & \ms{0.422}{0.008} \\
 \bottomrule
-\end{tabular}}
-\end{sidewaystable}
+\end{tabular}
+\end{table}
 
-\begin{figure}[t]
+\begin{table}[tbp]
+\centering
+\caption{Change of the LOCO mean macro-F1 over the five held-out datasets, computed per seed for the same model, mean~$\pm$~standard deviation over three seeds, standard labels. Oracle: predictions restricted to the true label set of the held-out dataset. AdaBN: BN statistics re-estimated on the unlabelled held-out images. EM: EM prior correction.}
+\label{tab:tta}
+% src: T4 (Delta oracle, Delta AdaBN, Delta EM columns)
+\small
+\begin{tabular}{@{}l c c c@{}}
+\toprule
+Method & $\Delta$ oracle & $\Delta$ AdaBN & $\Delta$ EM \\
+\midrule
+Centralised & $+$0.032~$\pm$~0.005 & $-$0.058~$\pm$~0.006 & $-$0.014~$\pm$~0.006 \\
+FedAvg & $+$0.034~$\pm$~0.001 & $-$0.035~$\pm$~0.003 & $-$0.047~$\pm$~0.012 \\
+FedBN & $+$0.029~$\pm$~0.008 & $-$0.041~$\pm$~0.005 & $-$0.057~$\pm$~0.017 \\
+FedAvg, frozen BN & $+$0.046~$\pm$~0.007 & $-$0.148~$\pm$~0.025 & $-$0.049~$\pm$~0.011 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_infed_vs_loco.pdf}
 \caption{Macro-F1 in federation (own test split) and on a held-out dataset (LOCO), mean over datasets. Small dots show single seeds; large dots and bars show the mean~$\pm$~standard deviation over three seeds. Local training has no LOCO setting. The two settings use different test images, so the vertical distance between them is not a paired difference. The dashed line marks the mean chance level.}
@@ -823,7 +840,7 @@ Picking the best one, however, needs labels from the new dataset.
 For FedAvg, correctly pooled statistics also changed nothing on new datasets: 0.375~$\pm$~0.011 against 0.379~$\pm$~0.006.
 % src: results/posthoc_v3/bn_posthoc.md (b, LOCO, standard: pooled 0.375 +- 0.011; global (recomputed) 0.379 +- 0.006; paired -0.004 +- 0.005)
 
-\begin{table}[t]
+\begin{table}[tbp]
 \centering
 \caption{Post-hoc BN analyses with the trained models: only the BN statistics or states used at test time change. Macro-F1, standard labels, mean over test datasets, mean~$\pm$~standard deviation over three seeds. Difference: paired, same seed, against the first row of each block. All statistics come from training images, except AdaBN, which uses the unlabelled test images (transductive). Recomputed rows repeat the reported setting in float32 and differ from Tables~\ref{tab:infed} and~\ref{tab:loco} by at most 0.010 per test set.}
 \label{tab:bnpolicy}
@@ -880,7 +897,7 @@ Inside the federation, the same method scored 0.052 below FedBN (Section~\ref{se
 So no BN handling was best for both participants and newcomers.
 With group weights, frozen BN beat FedAvg in only one of three seeds (Section~\ref{sec:res-sens}).
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_loco_differences.pdf}
 \caption{Per-dataset LOCO differences in macro-F1, computed for the same seed: FedAvg with frozen BN minus FedAvg (blue) and FedBN minus FedAvg (orange). Small dots show single seeds; large markers and bars show the mean~$\pm$~standard deviation over three seeds. The right-hand column shows the mean over the five held-out datasets.}
@@ -891,7 +908,7 @@ With group weights, frozen BN beat FedAvg in only one of three seeds (Section~\r
 \subsection{AdaBN and EM lower scores; the label set explains little}
 \label{sec:res-tta}
 
-Both test-time fixes lowered the LOCO scores of every method (Table~\ref{tab:loco}, last two columns).
+Both test-time fixes lowered the LOCO scores of every method (Table~\ref{tab:tta}).
 AdaBN lowered the mean by 0.035~$\pm$~0.003 for FedAvg, 0.041~$\pm$~0.005 for FedBN, 0.058~$\pm$~0.006 for the centralised model and 0.148~$\pm$~0.025 for frozen BN.
 For each of these four methods, the CI of the change lay below zero in all three seeds.
 % src: T4 (Delta AdaBN); SR (LOCO, standard: "(AdaBN) - " rows, 0 of 3 higher, all CIs below 0)
@@ -901,7 +918,7 @@ Inside the federation, AdaBN also lowered the centralised model, by 0.194~$\pm$~
 % src: SR (In federation, standard: central (AdaBN) - central -0.194 +- 0.013)
 
 Knowing the true class set helped only a little.
-With the oracle label set, the LOCO mean rose by 0.029 to 0.046, depending on the method.
+With the oracle label set, the LOCO mean rose by 0.029 to 0.046, depending on the method (Table~\ref{tab:tta}).
 % src: T4 (Delta oracle: +0.029 to +0.046)
 Even then, the means stayed between 0.382 and 0.468.
 % src: SR (LOCO, oracle: MEAN column, central 0.382, fedavg_frozenbn 0.468)
@@ -932,19 +949,18 @@ With EfficientNet-B0 and one seed, FedBN beat FedAvg by 0.170 [0.130, 0.215].
 The matching MobileNetV2 seed gave 0.209 [0.169, 0.250].
 % src: results/fl_v3_seed_summary/seed_pairs.csv (infed, standard, MEAN: fedbn - fedavg s0 +0.2087 [+0.1692,+0.2499])
 
-\begin{table}[t]
+\begin{table}[tbp]
 \centering
 \caption{Sensitivity to client weighting and backbone: macro-F1, standard labels, mean over test sets. Three-seed rows give mean~$\pm$~standard deviation over seeds, and their differences give in brackets the number of seeds whose paired CI lies above / below zero. One-seed rows are exploratory, and their differences give the paired 95\% bootstrap CI over test groups. Differences are paired, same seed. n.r.: not run. Failed: the run stopped on a non-finite training loss in round 1.}
 \label{tab:sens}
 % src: results/fl_v3_seed_summary/seed_scores.csv and seed_pairs.csv (image weights); results/phase3_v3/groupweight/ and results/phase3_v3/effnet/ (seed_scores.csv, seed_pairs.csv); test_set MEAN, variant standard
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{1.4pt}
 \newcommand{\tw}[2]{\begin{tabular}[t]{@{}c@{}}#1\\[-1pt]{\scriptsize #2}\end{tabular}}
 \newcommand{\tl}[2]{\begin{tabular}[t]{@{}l@{}}#1\\[-1pt]{\scriptsize #2}\end{tabular}}
-\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}l c c c c c c@{}}
 \toprule
-Backbone, client weights & Seeds & FedAvg & FedBN & Frozen BN & \tw{FedBN}{$-$ FedAvg} & \tw{Frozen BN}{$-$ FedAvg} \\
+\tl{Backbone,}{client weights} & Seeds & FedAvg & FedBN & Frozen BN & \tw{FedBN}{$-$ FedAvg} & \tw{Frozen BN}{$-$ FedAvg} \\
 \midrule
 \multicolumn{7}{@{}l}{\emph{In federation}} \\
 MobileNetV2, images & 3 & \tw{0.668}{$\pm$~0.029} & \tw{0.846}{$\pm$~0.003} & \tw{0.794}{$\pm$~0.015} & \tw{$+$0.178~$\pm$~0.031}{(3/0)} & \tw{$+$0.126~$\pm$~0.032}{(3/0)} \\
@@ -958,7 +974,7 @@ MobileNetV2, images & 3 & \tw{0.379}{$\pm$~0.006} & \tw{0.380}{$\pm$~0.007} & \t
 MobileNetV2, groups & 3 & \tw{0.408}{$\pm$~0.016} & \tw{0.375}{$\pm$~0.017} & \tw{0.420}{$\pm$~0.007} & \tw{$-$0.033~$\pm$~0.033}{(0/2)} & \tw{$+$0.012~$\pm$~0.023}{(1/0)} \\
 \tl{EfficientNet-B0, images}{exploratory} & 1 & 0.327 & 0.331 & 0.440 & \tw{$+$0.004}{[$-$0.012, $+$0.021]} & \tw{$+$0.114}{[$+$0.095, $+$0.133]} \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
 On new datasets, FedBN gave no gain over FedAvg in any configuration.
@@ -1211,16 +1227,17 @@ The author thanks Kaggle for the free GPU time used for all training runs, and t
 \caption{In federation, exploratory methods with one seed (seed 0): macro-F1 on each client's own test split. Same recipe as Table~\ref{tab:infed}. FedProx uses $\mu = 0.01$. FedAvg + GN replaces every BN layer by GN with freshly initialised scales and shifts. No standard deviation is available.}
 \label{tab:appendix}
 % src: T3 (rows marked one seed, standard and oracle)
-\scriptsize
-\begin{tabularx}{\textwidth}{@{}l Y Y Y Y Y Y Y@{}}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l c c c c c c c@{}}
 \toprule
-Method & BD5 & Dhan-Shom. & Hasan B\&F & Rice\-LeafBD & Sethy & Mean & Oracle mean \\
+Method & BD5 & Dhan-Shom. & Hasan B\&F & RiceLeafBD & Sethy & Mean & \begin{tabular}[t]{@{}c@{}}Oracle\\ mean\end{tabular} \\
 \midrule
 SCAFFOLD & 0.670 & 0.599 & 0.538 & 0.841 & 0.785 & 0.686 & 0.748 \\
 FedProx & 0.669 & 0.403 & 0.621 & 0.787 & 0.848 & 0.666 & 0.710 \\
 FedAvg + GN & 0.955 & 0.324 & 0.447 & 0.637 & 0.736 & 0.620 & 0.721 \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
 
 \section{Paired differences}
@@ -1302,16 +1319,17 @@ LOCO, FedAvg & 0.379~$\pm$~0.006 & 0.389~$\pm$~0.015 \\
 \caption{LOCO calibration and prior estimates, standard labels, BN state as in Table~\ref{tab:loco}. Mean over the five held-out datasets, then mean~$\pm$~standard deviation over three seeds. ECE: 15 equal-width bins of the top probability. Brier: squared error summed over the six classes. TV: total variation distance between the EM estimate of the held-out class prior and the true prior. The training prior is 0.375 from the true prior on average.}
 \label{tab:calib}
 % src: results/posthoc_v3/paper_summaries.md (LOCO calibration table)
-\scriptsize
-\setlength{\tabcolsep}{3pt}
+\small
+\setlength{\tabcolsep}{4pt}
+\newcommand{\ms}[2]{\begin{tabular}[t]{@{}c@{}}#1\\[-1pt]{\footnotesize $\pm$~#2}\end{tabular}}
 \begin{tabularx}{\textwidth}{@{}Y c c c c c@{}}
 \toprule
-Method & Accuracy & Mean top prob. & ECE & Brier & TV, EM prior \\
+Method & Accuracy & \begin{tabular}[t]{@{}c@{}}Mean\\ top prob.\end{tabular} & ECE & Brier & \begin{tabular}[t]{@{}c@{}}TV,\\ EM prior\end{tabular} \\
 \midrule
-Centralised & 0.321~$\pm$~0.014 & 0.828~$\pm$~0.007 & 0.507~$\pm$~0.019 & 1.134~$\pm$~0.029 & 0.397~$\pm$~0.046 \\
-FedAvg & 0.354~$\pm$~0.015 & 0.771~$\pm$~0.008 & 0.418~$\pm$~0.012 & 1.018~$\pm$~0.025 & 0.393~$\pm$~0.041 \\
-FedBN & 0.360~$\pm$~0.015 & 0.757~$\pm$~0.019 & 0.397~$\pm$~0.020 & 0.981~$\pm$~0.025 & 0.412~$\pm$~0.018 \\
-FedAvg, frozen BN & 0.379~$\pm$~0.010 & 0.766~$\pm$~0.006 & 0.387~$\pm$~0.009 & 0.961~$\pm$~0.023 & 0.392~$\pm$~0.021 \\
+Centralised & \ms{0.321}{0.014} & \ms{0.828}{0.007} & \ms{0.507}{0.019} & \ms{1.134}{0.029} & \ms{0.397}{0.046} \\
+FedAvg & \ms{0.354}{0.015} & \ms{0.771}{0.008} & \ms{0.418}{0.012} & \ms{1.018}{0.025} & \ms{0.393}{0.041} \\
+FedBN & \ms{0.360}{0.015} & \ms{0.757}{0.019} & \ms{0.397}{0.020} & \ms{0.981}{0.025} & \ms{0.412}{0.018} \\
+FedAvg, frozen BN & \ms{0.379}{0.010} & \ms{0.766}{0.006} & \ms{0.387}{0.009} & \ms{0.961}{0.023} & \ms{0.392}{0.021} \\
 \bottomrule
 \end{tabularx}
 \end{table}
