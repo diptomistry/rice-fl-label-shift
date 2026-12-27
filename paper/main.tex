@@ -1,4 +1,4 @@
-%% First full draft. Computers and Electronics in Agriculture, elsarticle template.
+%% First full draft. Expert Systems with Applications, elsarticle template.
 %% Number sources: every number carries a "% src:" comment. Paths are relative to rice_fl/.
 %% Main sources:
 %%   T1 = results/paper/table1_datasets.md        T2 = results/paper/table2_baseline.md
@@ -33,7 +33,10 @@
 \setlength{\emergencystretch}{2em}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
-\journal{Computers and Electronics in Agriculture}
+\journal{Expert Systems with Applications}
+% Double-anonymised build: pdflatex -jobname=main_anon "\def\anonymous{}\input{main}"
+\newif\ifanon
+\ifdefined\anonymous \anontrue \fi
 
 \begin{document}
 
@@ -41,12 +44,16 @@
 
 \title{Local normalisation helps participants, not newcomers: federated rice leaf disease recognition across heterogeneous public datasets}
 
+\ifanon
+\author{Author details withheld for double-anonymised review}
+\else
 \author{Diptajoy Mistry\corref{cor1}}
 \ead{diptajoy-2020615644@cs.du.ac.bd}
 \cortext[cor1]{Corresponding author.}
 \affiliation{organization={Department of Computer Science and Engineering, University of Dhaka},
             city={Dhaka},
             country={Bangladesh}}
+\fi
 
 \begin{abstract}
 % Word limit 250. Every number is repeated with its source in the body.
@@ -1191,17 +1198,25 @@ Controlled shifts that change one factor at a time, and domain generalisation me
 \section*{Data and code availability}
 
 All five datasets are public on Mendeley Data under the DOIs in Table~\ref{tab:datasets}.
+\ifanon
+The code for deduplication, grouping, splitting, FL simulation and analysis is in a public repository, archived on Zenodo.
+The repository also holds the split files, the group assignments and the per-image predictions.
+The links are withheld for double-anonymised review and are given on the title page.
+\else
 The code for deduplication, grouping, splitting, FL simulation and analysis is available at \url{https://github.com/diptomistry/rice-fl-label-shift}.
 The repository also holds the split files, the group assignments and the per-image predictions.
 The archived version is on Zenodo, \url{https://doi.org/10.5281/zenodo.25677722}.
+\fi
 
 \section*{Declaration of competing interest}
 
 The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
+\ifanon\else
 \section*{CRediT authorship contribution statement}
 
 \textbf{Diptajoy Mistry:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing: original draft, Writing: review and editing, Visualization.
+\fi
 
 \section*{Declaration of generative AI and AI-assisted technologies in the writing process}
 

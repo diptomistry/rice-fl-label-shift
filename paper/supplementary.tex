@@ -22,12 +22,15 @@
 
 
 \renewcommand{\thetable}{S\arabic{table}}
+% Double-anonymised build: pdflatex -jobname=supplementary_anon "\def\anonymous{}\input{supplementary}"
+\newif\ifanon
+\ifdefined\anonymous \anontrue \fi
 \begin{document}
 \sloppy
 \begin{center}
 {\Large Supplementary material}\\[4pt]
-Local normalisation helps participants, not newcomers: federated rice leaf disease recognition across heterogeneous public datasets\\[4pt]
-Diptajoy Mistry
+Local normalisation helps participants, not newcomers: federated rice leaf disease recognition across heterogeneous public datasets\ifanon\else\\[4pt]
+Diptajoy Mistry\fi
 \end{center}
 
 \section*{S1. Implementation details}
