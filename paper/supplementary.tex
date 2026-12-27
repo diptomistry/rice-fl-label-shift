@@ -45,7 +45,8 @@ timm.create_model("mobilenetv2_100", pretrained=True,
 \end{verbatim}
 }
 The six-way classifier is newly initialised by timm.
-We did not record the timm version used on Kaggle.
+The Kaggle environment reported timm 1.0.30 and PyTorch 2.11.0 (printed by the baseline notebook's environment check; the FL notebooks ran in the same Kaggle image).
+% src: author, from the Kaggle output log of the baseline notebook (print of timm.__version__ and torch.__version__)
 With timm 1.0.32, this call loads the pretrained tag \texttt{ra\_in1k} (Hugging Face Hub \texttt{timm/mobilenetv2\_100.ra\_in1k}).
 % src: src/train_baseline.py (make_model, default model argument); local timm 1.0.32 default_cfg
 For the sensitivity runs, the same call used \texttt{"efficientnet\_b0"}.
