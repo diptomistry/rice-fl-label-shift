@@ -36,6 +36,7 @@ Training
             momentum this equals option II of the paper; with momentum, option II's (x - y)/(K lr) would be mis-scaled.
             Server lr 1. BN statistics are averaged as in fedavg.
 - fedbn     all BN parameters and running statistics stay on the client; the rest is averaged. Needs --norm bn.
+- fedavg_mixstyle  fedavg with MixStyle (Zhou et al., 2021) after timm stages 1 to 3, p 0.5, alpha 0.1, within each client's batch
 - fedavg_frozenbn  fedavg with BatchNorm layers in eval mode during local training: they normalise with the pretrained ImageNet
             running statistics, which never change and are not sent. BN scale/shift are trained and averaged. Needs --norm bn.
 - --norm gn replaces each BatchNorm by GroupNorm (at most 32 groups, at least 8 channels each). Pretrained convolution
@@ -68,7 +69,7 @@ from PIL import Image
 from torch.utils.data import Dataset, DataLoader
 
 TOP_SHARE, N_COLLAPSE = 0.95, 2  # collapse check, see above
-METHODS = ["local", "central", "fedavg", "fedprox", "scaffold", "fedbn", "fedavg_frozenbn"]
+METHODS = ["local", "central", "fedavg", "fedprox", "scaffold", "fedbn", "fedavg_frozenbn", "fedavg_mixstyle"]
 p = argparse.ArgumentParser(formatter_class=argparse.RawDescriptionHelpFormatter, description=__doc__)
 p.add_argument("--data_root", required=True); p.add_argument("--out_dir", required=True)
 p.add_argument("--method", choices=METHODS, default="fedavg")
@@ -90,7 +91,7 @@ p.add_argument("--deadline", type=float, default=0, help="unix time after which 
 p.add_argument("--stop_after", type=int, default=0, help="testing: stop after this many rounds, as --deadline would")
 p.add_argument("--dry_run", action="store_true")
 a = p.parse_args()
-if a.method in ("fedbn", "fedavg_frozenbn") and a.norm == "gn": p.error(f"{a.method} needs --norm bn")
+if a.method in ("fedbn", "fedavg_frozenbn", "fedavg_mixstyle") and a.norm == "gn": p.error(f"{a.method} needs --norm bn")
 if a.method == "local" and a.holdout: p.error("local has no shared model, so there is no LOCO result")
 if a.method == "central" and a.weight != "images": p.error("central has no client weights; use --weight images")
 if a.holdout in a.exclude: p.error("--holdout is also in --exclude")
@@ -131,6 +132,25 @@ def to_gn(model):
         n = GroupNormAct(c, num_groups=g); n.drop, n.act = m.drop, m.act
         parent, _, leaf = name.rpartition("."); setattr(model.get_submodule(parent), leaf, n)
     assert not any(isinstance(m, nn.BatchNorm2d) for m in model.modules()); return model
+
+
+MS_P, MS_ALPHA, MS_STAGES = 0.5, 0.1, (1, 2, 3)   # MixStyle (Zhou et al., ICLR 2021): probability, Beta(alpha, alpha), timm stages after which it acts
+
+
+def add_mixstyle(model):
+    """fedavg_mixstyle: FedAvg with MixStyle after model.blocks[i] for i in MS_STAGES (output strides 4, 8 and 16 in MobileNetV2 and
+    EfficientNet-B0, like res1 to res3 of ResNet in the paper). In training mode only, with probability MS_P per batch, each image's
+    channel mean and standard deviation are mixed with those of another image of the same batch, which comes from one client.
+    Forward hooks keep the state dict unchanged, so aggregation, checkpoints and evaluation are as in fedavg. Off in eval mode,
+    including the AdaBN pass, where the blocks stay in eval mode."""
+    beta = torch.distributions.Beta(MS_ALPHA, MS_ALPHA)
+    def hook(module, inp, out):
+        if not module.training or out.size(0) < 2 or float(torch.rand(())) > MS_P: return out
+        x = out.float(); mu = x.mean((2, 3), keepdim=True); sig = (x.var((2, 3), keepdim=True) + 1e-6).sqrt(); mu, sig = mu.detach(), sig.detach()
+        lam = beta.sample((x.size(0), 1, 1, 1)).to(x.device); perm = torch.randperm(x.size(0), device=x.device)
+        return (((x - mu) / sig) * (lam * sig + (1 - lam) * sig[perm]) + lam * mu + (1 - lam) * mu[perm]).to(out.dtype)
+    for i in MS_STAGES: model.blocks[i].register_forward_hook(hook)
+    return model
 
 
 def bn_keys(model):
@@ -247,6 +267,7 @@ def main():
 
     model = TB.make_model()
     if a.norm == "gn": to_gn(model)
+    if a.method == "fedavg_mixstyle": add_mixstyle(model)
     model.to(DEV); params = dict(model.named_parameters()); every = list(model.state_dict()); bnk = bn_keys(model); frozen = a.method == "fedavg_frozenbn"
     shared = [k for k in every if not (k in bnk and (a.method == "fedbn" or frozen and k not in params))]
     scaf = a.method == "scaffold"; crit = nn.CrossEntropyLoss(); scaler = torch.amp.GradScaler("cuda", enabled=AMP)

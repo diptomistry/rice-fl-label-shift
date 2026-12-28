@@ -31,9 +31,11 @@ C = ["Healthy", "BLB", "BrownSpot", "Blast", "Tungro", "SheathBlight"]; X = {c: 
 D = ["bd5", "dhan_shomadhan", "hasan_bf", "riceleafbd", "sethy"]
 SAME = ["model", "weight", "lr", "clip", "rounds", "excluded", "lodo_test"]   # must be equal within a setting
 PAIRS = dict(infed=[("fedbn", "fedavg"), ("fedavg_frozenbn", "fedavg"), ("fedbn", "fedavg_frozenbn"), ("local", "fedbn"), ("local", "fedavg_frozenbn"), ("local", "fedavg"),
-                    ("central", "local"), ("central", "fedbn"), ("central", "fedavg_frozenbn"), ("central", "fedavg"), ("central (AdaBN)", "central")],
+                    ("central", "local"), ("central", "fedbn"), ("central", "fedavg_frozenbn"), ("central", "fedavg"), ("central (AdaBN)", "central"),
+                    ("fedavg_mixstyle", "fedavg"), ("fedbn", "fedavg_mixstyle")],
              loco=[("fedbn", "fedavg"), ("fedavg_frozenbn", "fedavg"), ("fedavg_frozenbn", "fedbn"), ("central", "fedavg"), ("central", "fedbn"), ("central", "fedavg_frozenbn"),
-                   ("fedavg (AdaBN)", "fedavg"), ("fedbn (AdaBN)", "fedbn"), ("fedavg_frozenbn (AdaBN)", "fedavg_frozenbn"), ("central (AdaBN)", "central")])
+                   ("fedavg (AdaBN)", "fedavg"), ("fedbn (AdaBN)", "fedbn"), ("fedavg_frozenbn (AdaBN)", "fedavg_frozenbn"), ("central (AdaBN)", "central"),
+                   ("fedavg_mixstyle", "fedavg"), ("fedavg_mixstyle", "fedbn"), ("fedavg_mixstyle", "fedavg_frozenbn"), ("fedavg_mixstyle (AdaBN)", "fedavg_mixstyle")])
 
 
 def find(paths):

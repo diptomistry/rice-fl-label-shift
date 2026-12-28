@@ -10,6 +10,7 @@ Federated and centralised folders used:
 - `results/fl_out_rice-seeds-infed`
 - `results/fl_out_loco_s1`
 - `results/fl_out_seeds_loco_s2`
+- `results/fl_v3_mixstyle/fl_out`
 
 Methods with fewer than 3 seeds (marked † or "(n seeds)"):
 - SCAFFOLD (infed): 1 seed(s)

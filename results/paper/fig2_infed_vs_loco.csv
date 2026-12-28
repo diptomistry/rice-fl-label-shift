@@ -20,6 +20,12 @@ fedavg_frozenbn,infed,2,0.7759044952762115
 fedavg_frozenbn,loco,0,0.4125063989807872
 fedavg_frozenbn,loco,1,0.42573523030976235
 fedavg_frozenbn,loco,2,0.4273155357627
+fedavg_mixstyle,infed,0,0.6778513302305216
+fedavg_mixstyle,infed,1,0.6986406337343027
+fedavg_mixstyle,infed,2,0.6443906028887018
+fedavg_mixstyle,loco,0,0.40973048280279567
+fedavg_mixstyle,loco,1,0.4149740692191958
+fedavg_mixstyle,loco,2,0.3829683863059758
 fedavg,infed,0,0.6398205980058119
 fedavg,infed,1,0.6985303324116983
 fedavg,infed,2,0.6644387818564352

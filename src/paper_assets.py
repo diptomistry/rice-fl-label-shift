@@ -20,7 +20,7 @@ D = ["bd5", "dhan_shomadhan", "hasan_bf", "riceleafbd", "sethy"]
 DN = dict(bd5="BD5", dhan_shomadhan="Dhan-Shomadhan", hasan_bf="Hasan B&F", riceleafbd="RiceLeafBD", sethy="Sethy", MEAN="Mean")
 FULL = dict(bd5="RiceLeafDisease-BD5", dhan_shomadhan="Dhan-Shomadhan", hasan_bf="Hasan B&F", riceleafbd="RiceLeafBD", sethy="Sethy")
 MN = {"central": "Centralised", "local": "Local only", "fedbn": "FedBN", "fedavg_frozenbn": "FedAvg, frozen BN", "scaffold": "SCAFFOLD",
-      "fedprox mu=0.01": "FedProx (μ = 0.01)", "fedavg": "FedAvg", "fedavg+gn": "FedAvg + GN"}
+      "fedprox mu=0.01": "FedProx (μ = 0.01)", "fedavg": "FedAvg", "fedavg+gn": "FedAvg + GN", "fedavg_mixstyle": "FedAvg + MixStyle"}
 FULL_SEEDS = 3
 INK, INK2, GRID, BLUE, ORANGE = "#191919", "#666666", "#e5e5e5", "#257de0", "#f47230"   # dataviz reference palette, light mode
 notes = []
@@ -83,7 +83,7 @@ write("table2_baseline", "Table 2. Centralised baseline (MobileNetV2, AdamW, ear
     "This recipe differs from the federated runs (Tables 3 and 4: SGD, 100 epochs, cosine, no early stopping); compare federated methods with the centralised row in those tables, not with this table."])
 
 # ---------------- seed-level scores (federated and centralised) ----------------
-runs = [d for d in SR.RUNS if Path(d).is_dir()]; r = SR.load(runs); S, B = SR.collect(r)
+runs = [d for d in SR.RUNS + ["results/fl_v3_mixstyle"] if Path(d).is_dir()]; r = SR.load(runs); S, B = SR.collect(r)
 seeds = lambda s, n, v, d: {k[4]: S[k] for k in S if k[:4] == (s, n, v, d)}
 nseeds = lambda s, n: len(seeds(s, n, "standard", "MEAN"))
 
@@ -139,8 +139,8 @@ def save(fig, name):
 
 
 # Fig 2: in federation vs LOCO per method
-meth = [n for n in ["central", "local", "fedbn", "fedavg_frozenbn", "fedavg"] if nseeds("infed", n)]
-fig, ax = plt.subplots(figsize=(6.6, 3.4)); off = 0.17
+meth = [n for n in ["central", "local", "fedbn", "fedavg_frozenbn", "fedavg_mixstyle", "fedavg"] if nseeds("infed", n)]
+fig, ax = plt.subplots(figsize=(7.2, 3.4)); off = 0.17
 for j, (s, col, lab) in enumerate((("infed", BLUE, "In federation (own test split)"), ("loco", ORANGE, "Held-out dataset (LOCO)"))):
     for i, n in enumerate(meth):
         x = seeds(s, n, "standard", "MEAN")
@@ -150,7 +150,7 @@ for j, (s, col, lab) in enumerate((("infed", BLUE, "In federation (own test spli
         if len(v) > 1: ax.errorbar(xi, v.mean(), yerr=v.std(ddof=1), color=col, capsize=3, lw=1.5, zorder=3)
         ax.scatter([xi], [v.mean()], s=46, facecolor="white" if one else col, edgecolor=col, linewidths=1.6, zorder=4, label=lab if n == next(m for m in meth if seeds(s, m, "standard", "MEAN")) else None)
 ax.axhline(0.24, color=INK2, lw=0.8, ls=(0, (3, 3)), zorder=1); ax.text(len(meth) - 0.5, 0.245, "chance ≈ 0.24", ha="right", va="bottom", color=INK2, fontsize=7.5)
-ax.set_xticks(range(len(meth)), [MN[n] + ("" if nseeds("infed", n) >= FULL_SEEDS else f"\n({nseeds('infed', n)} seed{'s' if nseeds('infed', n) > 1 else ''})") for n in meth])
+ax.set_xticks(range(len(meth)), [MN[n].replace(", ", ",\n").replace(" + ", " +\n") + ("" if nseeds("infed", n) >= FULL_SEEDS else f"\n({nseeds('infed', n)} seed{'s' if nseeds('infed', n) > 1 else ''})") for n in meth])
 ax.set_ylabel("Macro-F1, mean over datasets"); ax.set_ylim(0, 1); ax.yaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
 ax.legend(frameon=False, loc="upper right", fontsize=8)
 ax.text(0, -0.30, "Small dots: one training seed. Large dot and bar: mean ± sd over seeds. Hollow: fewer than 3 seeds. Local only has no LOCO setting.\nThe two settings use different test images (own test split vs every image of the held-out dataset).", transform=ax.transAxes, fontsize=7, color=INK2, va="top")

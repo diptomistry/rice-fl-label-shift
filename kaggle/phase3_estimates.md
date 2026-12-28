@@ -70,3 +70,19 @@ On the GPU, EfficientNet-B0 took about 1.25 times the MobileNetV2 hours, not 1.8
 | `run_fl_groupweight_seeds_s2.ipynb` | groupweight_seeds_s2 | 15: the same, seed 2 | `--weight groups` | **5.5 h** | `results/fl_out_groupweight_loco_s2/` |
 
 Total: about 11.1 GPU h. The estimate is the measured `hours` of the 15 LOCO runs of `fl_out_fl_groupweight` (seed 0): BD5 1.052, Dhan-Shomadhan 1.244, Hasan B&F 1.213, RiceLeafBD 1.176, Sethy 0.847, sum 5.53 h per seed. Two seeds in one notebook (11.1 h) would pass the 10.5 h limit, so there is one notebook per seed; they can run at the same time. The embedded `fl_sim.py` is identical to the one that ran the Phase 3 notebooks.
+
+## Pre-ESWA runs (prepared 2026-12-27, NOT launched)
+
+| Notebook | Plan | Runs | Extra arguments | Estimate (T4) | Suggested unpack folder |
+|---|---|---|---|---|---|
+| `run_fl_mixstyle.ipynb` | mixstyle | 18: in federation fedavg_mixstyle x seeds 0, 1, 2; LOCO fedavg_mixstyle x 5 holdouts x seeds 0, 1, 2 | `--weight images` | **7.6 h** | `results/fl_v3_mixstyle/` |
+| `run_fl_effnet_seeds_s1.ipynb` | effnet_seeds_s1 | 18: in federation fedavg, fedbn, fedavg_frozenbn; LOCO the same 3 x 5 holdouts; seed 1 | `--weight images --model efficientnet_b0` | **8.3 h** (8.9 if frozen BN trains in federation) | `results/fl_v3_effnet_seeds/s1/` |
+| `run_fl_effnet_seeds_s2.ipynb` | effnet_seeds_s2 | 18: the same, seed 2 | as above | **8.3 h** (8.9) | `results/fl_v3_effnet_seeds/s2/` |
+
+Total: about 24.2 GPU h (7.6 + 8.3 + 8.3), up to 25.4 h.
+
+**MixStyle** (`--method fedavg_mixstyle`): FedAvg with MixStyle after timm stages 1 to 3 (output strides 4, 8 and 16), p 0.5, Beta(0.1, 0.1), mixing within each client's batch. It uses forward hooks, so the state dict, aggregation and evaluation are as in fedavg. Estimate from measured fedavg hours on MobileNetV2: in federation 3 x 0.538 = 1.61 h; LOCO per seed 0.354 + 0.419 + 0.410 + 0.397 + 0.284 = 1.86 h (fedavg, group-weight runs, same cost), so 5.59 h for three seeds; sum 7.21 h, plus 5% for the extra statistics, about 7.6 h.
+
+**EfficientNet-B0 seeds 1 and 2**: measured seed 0 hours: in federation fedavg 0.578, fedbn 0.576, frozen BN aborted in round 1 (0.000); LOCO per holdout, sum over the three methods: BD5 1.339, Dhan-Shomadhan 1.584, Hasan B&F 1.600, RiceLeafBD 1.551, Sethy 1.112. Per seed 8.34 h, or 8.92 h if frozen BN trains in federation this time. Two seeds in one notebook would pass 10.5 h, so there is one notebook per seed.
+
+Dry runs (CPU, `--dry_run`), all exit 0, no skipped steps, no abort: fedavg_mixstyle in federation (seed 0) and LOCO BD5 (seed 0); EfficientNet-B0 fedavg in federation (seed 1) and fedbn LOCO Sethy (seed 1).

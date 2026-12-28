@@ -245,6 +245,72 @@ Mean & 0.797 & 0.782 & & 0.801 \\
 \end{tabular}
 \end{table}
 
+\begin{table}[H]
+\centering
+\caption{Macro-F1 over images (as in the main tables) and group-balanced macro-F1, in which each test group counts once. Means over test datasets; mean~$\pm$~standard deviation over three seeds where available. Standard labels unless stated.}
+\label{tab:groupbal}
+% src: results/posthoc_v3/group_balanced.md
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Y l l@{}}
+\toprule
+Setting and method & Over images & Group-balanced \\
+\midrule
+Centralised baseline, in-dataset (one seed) & 0.797 & 0.769 \\
+Centralised baseline, strict test (one seed) & 0.796 & 0.769 \\
+Centralised baseline, LODO (one seed) & 0.337 & 0.316 \\
+\midrule
+In federation, centralised & 0.900~$\pm$~0.001 & 0.881~$\pm$~0.008 \\
+In federation, local only & 0.884~$\pm$~0.010 & 0.863~$\pm$~0.013 \\
+In federation, FedBN & 0.846~$\pm$~0.003 & 0.823~$\pm$~0.006 \\
+In federation, FedAvg with frozen BN & 0.794~$\pm$~0.015 & 0.775~$\pm$~0.016 \\
+In federation, FedAvg & 0.668~$\pm$~0.029 & 0.652~$\pm$~0.026 \\
+\midrule
+LOCO, centralised & 0.350~$\pm$~0.023 & 0.343~$\pm$~0.022 \\
+LOCO, FedBN & 0.380~$\pm$~0.007 & 0.382~$\pm$~0.009 \\
+LOCO, FedAvg with frozen BN & 0.422~$\pm$~0.008 & 0.427~$\pm$~0.013 \\
+LOCO, FedAvg & 0.379~$\pm$~0.006 & 0.389~$\pm$~0.015 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{In federation, exploratory methods with one seed (seed 0): macro-F1 on each client's own test split. Same recipe as Table~3 of the main text. FedProx uses $\mu = 0.01$. FedAvg + GN replaces every BN layer by GN with freshly initialised scales and shifts. No standard deviation is available.}
+\label{tab:oneseed}
+% src: T3 (rows marked one seed, standard and oracle)
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l c c c c c c c@{}}
+\toprule
+Method & BD5 & Dhan-Shom. & Hasan B\&F & RiceLeafBD & Sethy & Mean & \begin{tabular}[t]{@{}c@{}}Oracle\\ mean\end{tabular} \\
+\midrule
+SCAFFOLD & 0.670 & 0.599 & 0.538 & 0.841 & 0.785 & 0.686 & 0.748 \\
+FedProx & 0.669 & 0.403 & 0.621 & 0.787 & 0.848 & 0.666 & 0.710 \\
+FedAvg + GN & 0.955 & 0.324 & 0.447 & 0.637 & 0.736 & 0.620 & 0.721 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{LOCO calibration and prior estimates, standard labels, BN state as in Table~4 of the main text. Mean over the five held-out datasets, then mean~$\pm$~standard deviation over three seeds. ECE: 15 equal-width bins of the top probability. Brier: squared error summed over the six classes. TV: total variation distance between the EM estimate of the held-out class prior and the true prior. The training prior is 0.375 from the true prior on average.}
+\label{tab:calib}
+% src: results/posthoc_v3/paper_summaries.md (LOCO calibration table)
+\small
+\setlength{\tabcolsep}{4pt}
+\newcommand{\ms}[2]{\begin{tabular}[t]{@{}c@{}}#1\\[-1pt]{\footnotesize $\pm$~#2}\end{tabular}}
+\begin{tabularx}{\textwidth}{@{}Y c c c c c@{}}
+\toprule
+Method & Accuracy & \begin{tabular}[t]{@{}c@{}}Mean\\ top prob.\end{tabular} & ECE & Brier & \begin{tabular}[t]{@{}c@{}}TV,\\ EM prior\end{tabular} \\
+\midrule
+Centralised & \ms{0.321}{0.014} & \ms{0.828}{0.007} & \ms{0.507}{0.019} & \ms{1.134}{0.029} & \ms{0.397}{0.046} \\
+FedAvg & \ms{0.354}{0.015} & \ms{0.771}{0.008} & \ms{0.418}{0.012} & \ms{1.018}{0.025} & \ms{0.393}{0.041} \\
+FedBN & \ms{0.360}{0.015} & \ms{0.757}{0.019} & \ms{0.397}{0.020} & \ms{0.981}{0.025} & \ms{0.412}{0.018} \\
+FedAvg, frozen BN & \ms{0.379}{0.010} & \ms{0.766}{0.006} & \ms{0.387}{0.009} & \ms{0.961}{0.023} & \ms{0.392}{0.021} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 Per-class F1 scores in federation, per-class group sizes and confusion matrices for every method, setting and seed are in the released files (\texttt{results/posthoc\_v3}).
 % src: results/posthoc_v3/per_class_f1.csv, group_sizes.csv, confusion.csv, confusion.md
 

@@ -38,6 +38,8 @@
 \newif\ifanon
 \ifdefined\anonymous \anontrue \fi
 
+% Float placement: fill float pages more and allow more floats per text page (fewer half-empty pages)
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}\setcounter{topnumber}{3}
 \begin{document}
 
 \begin{frontmatter}
@@ -65,13 +67,13 @@ Leakage control removed 1,299 exact copies and merged related photographs into 2
 After this control, a centralised MobileNetV2 reached a mean macro-F1 of 0.797 within a dataset but only 0.337 on an unseen dataset.
 Inside the federation, the handling of batch normalisation (BN) statistics accounted for most of the FedAvg deficit in our setting.
 FedAvg scored 0.668, while FedBN, which keeps BN local, scored 0.846, and local training scored 0.884 (three-seed means).
-The FedBN gain held with group-based client weights and with EfficientNet-B0 (one seed).
-On a held-out dataset from another collection, FedBN with client-averaged BN states gave no gain over FedAvg (0.380 against 0.379), here or in any sensitivity run.
+The FedBN gain held with group-based client weights and with EfficientNet-B0 (two seeds).
+On a held-out dataset from another collection, FedBN with client-averaged BN states gave little or no gain over FedAvg (0.380 against 0.379).
+Its largest gain in any run was +0.017, against +0.15 to +0.18 inside the federation.
 A pooled centralised model was no better (0.350).
-FedAvg with frozen ImageNet BN statistics was modestly better (0.422) but not clearly better under group-based weights.
+FedAvg with frozen ImageNet BN statistics (0.422) or with MixStyle feature mixing (0.403) did modestly better.
 Re-estimating BN statistics on the new data (AdaBN) and correcting class priors with expectation maximisation (EM) both lowered scores.
 Restricting predictions to the true classes added only 0.029 to 0.046.
-Our results suggest that appearance differences are an important limitation, and correcting class coverage alone does not close the gap.
 In our setting, local normalisation helped participants but not newcomers.
 \end{abstract}
 
@@ -80,7 +82,7 @@ In our setting, local normalisation helped participants but not newcomers.
 \item Cross-dataset gap stays large after leakage control: macro-F1 0.797 versus 0.337
 \item BN statistics handling accounts for most of the FedAvg deficit in federation
 \item FedBN beats FedAvg in federation with two backbones and two client weightings
-\item FedBN shows no gain over FedAvg on new datasets in any configuration tested
+\item On new datasets FedBN gains at most 0.017 over FedAvg, against 0.15 to 0.18 inside
 \end{highlights}
 
 \begin{keyword}
@@ -93,37 +95,40 @@ Federated learning \sep Batch normalisation \sep Rice leaf disease \sep Domain s
 \section{Introduction}
 \label{sec:intro}
 
-Rice disease recognition from leaf images works well inside one dataset but poorly on new image collections.
+Federated learning (FL) lets several data holders train one model without sharing their data \citep{mcmahan2017communication,li2020challenges}.
+In FL, each data holder (a client) trains a copy of a shared model on its own data and sends only model updates to a server.
+In practice, each holder often brings a whole dataset collected with its own cameras, settings and labelling choices.
+We call this setting dataset-as-client FL.
+Its clients differ in how their images look and in which classes they contain.
+
+Batch normalisation (BN) is where these differences meet the model.
+A BN layer rescales activations with a running mean and variance of past training batches (its running statistics), followed by a learned scale and shift.
+FedAvg averages these statistics across clients, so every client is tested with one shared normalisation \citep{mcmahan2017communication}.
+FedBN keeps BN on each client, so each participant gets a normalisation fitted to its own data \citep{li2021fedbn}.
+FedBN and related local-normalisation methods are a standard answer to feature shift between clients \citep{li2021fedbn}.
+
+Local normalisation has a built-in asymmetry.
+It adapts the model to each participant, but a new holder who joins after training has no local BN state.
+The benefit for participants may therefore not carry over to newcomers.
+Many FL studies test only the clients that trained the model \citep{piccialli2025agrifold,chorney2025federated}, so this asymmetry is rarely measured.
+
+We test it in one demanding domain: rice leaf disease recognition from five public datasets.
 Deep networks can recognise plant diseases from leaf images \citep{mohanty2016using,ferentinos2018deep}.
 The size and variety of the training data strongly affect how well they work \citep{barbedo2018impact}.
 Accuracy drops when a model meets images from another collection \citep{chorney2025federated,paul2026cross}.
 For Bangladeshi rice datasets, a recent preprint reported a mean cross-dataset macro-F1 of 0.436 against 0.719 within a dataset \citep{paul2026cross}.
 % src: NV, section C (Paul p.6)
 Macro-F1 is the unweighted mean of the per-class F1 scores, so every class counts equally.
-A model that works only on the collection it was trained on is of limited use to a farmer or an extension service with a different phone and different fields.
+A model that works only on its own collection is of limited use to a farmer or an extension service elsewhere.
+Rice disease recognition is therefore both a useful application and a hard test of the asymmetry.
 
-Pooling images from many sources would help, but data holders often cannot or will not share raw images.
-Federated learning (FL) offers another route.
-In FL, each data holder (a client) trains a copy of a shared model on its own images and sends only model updates to a server.
-The server combines the updates into a new shared model and sends it back \citep{mcmahan2017communication,li2020challenges}.
-In agriculture, a natural client is one institution or project that has collected its own dataset.
-We call this setting dataset-as-client FL.
-
-Dataset-as-client FL is hard because the clients differ in two ways at once.
+The rice datasets differ in two ways at once.
 First, their images look different: some show detached leaves on white paper, others show whole plants in the field.
 We call this appearance shift or covariate shift: the distribution of images changes while the meaning of each class stays the same \citep{quinonero2009dataset}.
 Second, their class lists differ.
 Each public rice dataset covers only some diseases, so the share of each class (the class prior) differs between clients.
 We call this label shift.
 FL methods were designed for such heterogeneity \citep{li2020fedprox,karimireddy2020scaffold,li2021fedbn}, but their behaviour on real agricultural datasets is not well understood.
-
-Batch normalisation (BN) is central to this question.
-BN is a network layer that rescales activations using a running mean and variance of past training batches (its running statistics), followed by a learned scale and shift.
-In standard FL (FedAvg), the server averages these running statistics across clients, together with all weights \citep{mcmahan2017communication}.
-FedBN instead keeps all BN parameters and statistics on each client and averages only the other weights \citep{li2021fedbn}.
-FedBN therefore gives each client a normalisation that fits its own images.
-A new client that did not take part in training has no such local statistics.
-So the choice of BN handling may help the participants and not the newcomers, or the reverse.
 
 Two kinds of evaluation answer different questions.
 In-federation evaluation tests each client on its own held-back test images.
@@ -139,16 +144,17 @@ If such related images fall on both sides of a train and test split, test scores
 We found such leakage in every dataset we used (Section~\ref{sec:data}).
 
 This paper studies dataset-as-client FL for rice leaf disease recognition with five public datasets and strict leakage control.
-We make five contributions.
+We make four contributions.
 \begin{enumerate}
-\item We show that the cross-dataset gap is large even after strict leakage control. A centralised MobileNetV2 reaches a mean macro-F1 of 0.797 within a dataset and 0.337 on a held-out dataset (Section~\ref{sec:res-baseline}).
-% src: T2, row Mean (0.797, 0.337)
-\item We show that the handling of BN statistics accounts for most of the FedAvg deficit inside the federation in our setting. FedBN and local training come close to a centralised model, while FedAvg scores 0.178 to 0.233 lower. Testing the trained FedAvg model with each client's own BN statistics recovers 0.144 of this deficit. The FedBN advantage holds with clients weighted by groups and with EfficientNet-B0 (Sections~\ref{sec:res-infed} and~\ref{sec:res-sens}).
-% src: SR, In federation, standard: fedbn - fedavg +0.178; central - fedavg +0.233
-\item We show that FedBN gives no gain over FedAvg for an unseen client when its client BN states are replaced by their client-weighted average. This holds with either backbone and either weighting, and with group weights FedBN even scores below FedAvg in two of three seeds. A centralised model is no better than FL there: it scores below FedAvg and FedBN in two of three seeds. FedAvg with frozen BN statistics is modestly better with image weights on both backbones, but with group weights it beats FedAvg in only one of three seeds. The FedAvg score on a new dataset also depends on the client weighting (Sections~\ref{sec:res-loco} and~\ref{sec:res-sens}).
-\item We show that two standard test-time fixes, AdaBN and EM prior correction, lower scores on new datasets. Restricting predictions to the true class set recovers only 0.029 to 0.046. Our results suggest that appearance differences are an important limitation, and correcting class coverage alone does not close the gap (Section~\ref{sec:res-tta}).
-% src: T4, columns Delta oracle (+0.029 to +0.046), Delta AdaBN, Delta EM
-\item We describe a reusable leakage-control pipeline and report how many leaked test images each step removed (Section~\ref{sec:data}).
+\item \textbf{A participant and newcomer asymmetry of local normalisation.} Inside the federation, FedBN scores 0.846 against 0.668 for FedAvg (three-seed means). On a held-out dataset, FedBN with client-averaged BN states gives little or no gain over FedAvg (0.380 against 0.379). Its largest gain in any run is +0.017, against +0.15 to +0.18 inside the federation. The pattern holds with group-based client weights and with EfficientNet-B0 over two seeds (Sections~\ref{sec:res-infed}, \ref{sec:res-loco} and~\ref{sec:res-sens}).
+% src: SR (infed fedbn 0.846, fedavg 0.668; loco fedbn 0.380, fedavg 0.379); FedBN - FedAvg in federation +0.178 (images), +0.153 (groups), +0.182 (EfficientNet-B0, two seeds); LOCO largest single seed +0.0166 (results/phase3_v3/effnet_seeds/seed_pairs.csv, seed 1)
+\item \textbf{The mechanism behind the asymmetry.} Testing the trained FedAvg model with each client's own BN statistics recovers 0.144 of its 0.178 deficit to FedBN, with every weight unchanged. Pooling the statistics correctly does not help, so the deficit comes from sharing one set of statistics. A newcomer has no such statistics. Averaged client states, an ensemble over client states and the nearest client state all fail to help, and AdaBN lowers scores (Sections~\ref{sec:res-infed}, \ref{sec:res-loco} and~\ref{sec:res-tta}).
+% src: Table 6 (posthoc_v3: own statistics +0.144; pooled -0.037; LOCO ensemble, nearest client); T4 (Delta AdaBN)
+\item \textbf{An evaluation protocol for dataset-as-client FL.} We pair in-federation tests with leave-one-client-out (LOCO) tests on group-aware, leakage-controlled splits. The two evaluations rank the methods differently, so reporting only one can mislead. A domain generalisation baseline, FedAvg with MixStyle, shows the opposite tendency to FedBN: no gain inside the federation (+0.006) but a small gain for newcomers (+0.024 over FedAvg).
+It still stays below frozen BN on new datasets (Sections~\ref{sec:methods} and~\ref{sec:res-loco}).
+% src: results/phase3_v3/mixstyle/seed_pairs.csv (MEAN, standard: infed fedavg_mixstyle - fedavg +0.0060; loco +0.0236)
+\item \textbf{A leakage-controlled rice disease benchmark.} We release a pipeline that removes exact copies, rotated copies, burst shots and same-leaf photographs. Without rotation-aware matching, 715 of 717 Sethy test images had a rotated or flipped copy in training. After leakage control, a centralised model reaches a macro-F1 of 0.797 within a dataset but 0.337 on an unseen dataset (Sections~\ref{sec:data} and~\ref{sec:res-baseline}).
+% src: DC section 3 (Sethy 715/717); T2, row Mean (0.797, 0.337)
 \end{enumerate}
 
 Section~\ref{sec:related} reviews related work.
@@ -233,6 +239,7 @@ Label shift breaks this assumption, because BN statistics computed on the target
 For label shift alone, the expectation maximisation (EM) method of Saerens and co-authors re-estimates the target class prior from unlabelled predictions and rescales the posteriors \citep{saerens2002adjusting}.
 It assumes that the appearance of each class, $p(x \mid y)$, is the same in training and test data.
 Domain generalisation methods instead aim for features that hold across domains without target data \citep{zhou2022domain}.
+MixStyle, for example, mixes the channel statistics of training images to simulate new image styles \citep{zhou2021mixstyle}.
 To our knowledge, no prior study has compared these test-time options for an unseen client in plant disease FL.
 
 \subsection{Domain generalisation, personalisation and label spaces in FL}
@@ -503,6 +510,8 @@ We compared the following methods.
 \item \textbf{FedAvg} averages all weights and the BN running statistics \citep{mcmahan2017communication}.
 \item \textbf{FedBN} keeps all BN scales, shifts and running statistics on each client and averages the other weights \citep{li2021fedbn}.
 \item \textbf{FedAvg with frozen BN} puts every BN layer in evaluation mode during local training. The layers then normalise with the ImageNet running statistics, which never change and are never averaged. The BN scales and shifts are trained and averaged as in FedAvg. We added this method to separate the averaging of statistics from the averaging of the other parameters.
+\item \textbf{FedAvg + MixStyle} is a domain generalisation baseline \citep{zhou2021mixstyle}. During local training, it acts after the first three stages of the network. There it mixes the channel means and standard deviations of each image with those of another image in the same batch. It does so with probability 0.5 and with mixing weights drawn from Beta(0.1, 0.1). Each batch comes from one client, so the mixing stays within that client. MixStyle is off at test time, and everything else is as in FedAvg.
+% src: src/fl_sim.py (method fedavg_mixstyle; MS_P 0.5, MS_ALPHA 0.1, MS_STAGES 1 to 3: output strides 4, 8, 16)
 \item \textbf{Local only} trains one model per client without any communication. It is the reference for what a client can reach alone.
 \item \textbf{Centralised} trains one model on the pooled training images of all clients. It uses the same recipe as the federated methods, with one epoch in place of one round. Its loss masks only the classes absent from the whole pool.
 \end{itemize}
@@ -527,8 +536,10 @@ We trained each main method with seeds 0, 1 and 2.
 The seed changes the initialisation of the classifier, the batch order and the augmentation, while the data split stays fixed.
 In total we ran 78 main training runs of 100 rounds each: 18 in federation and 60 in LOCO.
 % src: RS (infed 18, loco 60, all finished)
-The sensitivity checks added 69 runs: 51 with group weights and 18 with EfficientNet-B0.
-The group-weight runs used seeds 0 to 2 in both settings, without frozen BN in federation, and the EfficientNet-B0 runs used seed 0.
+The FedAvg + MixStyle baseline added 18 runs with seeds 0 to 2: 3 in federation and 15 in LOCO.
+The sensitivity checks added 87 runs: 51 with group weights and 36 with EfficientNet-B0.
+The group-weight runs used seeds 0 to 2 in both settings, without frozen BN in federation, and the EfficientNet-B0 runs used seeds 0 and 1.
+% src: results/fl_v3_mixstyle/fl_out/results_fl.csv (18 runs); results/fl_v3_effnet_seeds/s1/fl_out/results_fl.csv (18 runs, seed 1)
 % src: results/fl_out_fl_groupweight/results_fl.csv (21 runs: infed fedavg, fedbn x seeds 0-2; loco seed 0); results/fl_v3_groupweight_seeds/s1 and s2/fl_out/results_fl.csv (15 + 15 loco runs); results/results_fl_effnet_a and _b/fl_out/results_fl.csv (9 + 9 runs)
 All methods took almost the same number of optimiser steps.
 In federation, every federated method took 239 local steps per round, 23,900 in total, and the centralised model took 237 steps per epoch.
@@ -557,9 +568,9 @@ In LOCO we used only the one-class condition, because a sound model can score be
 The centralised baseline did so on Hasan B\&F (Table~\ref{tab:baseline}).
 The third rule aborted a run if more than half of its steps in a round had an infinite or undefined gradient.
 A run also stopped if the mean training loss of a client in a round was not finite.
-No main run collapsed or aborted: all 78 runs finished 100 rounds.
-% src: RS; src/fl_sim.py (abort on non-finite training loss)
-Of the 69 sensitivity runs, one stopped on a non-finite loss in round 1 (Section~\ref{sec:res-sens}).
+No main run collapsed or aborted: all 78 runs finished 100 rounds, and so did the 18 MixStyle runs.
+% src: RS; src/fl_sim.py (abort on non-finite training loss); results/fl_v3_mixstyle (18 of 18 finished); results/fl_v3_effnet_seeds/s1 (1 aborted)
+Of the 87 sensitivity runs, two stopped on a non-finite loss (Section~\ref{sec:res-sens}).
 % src: results/results_fl_effnet_a/fl_out/results_fl.csv (infed fedavg_frozenbn efficientnet_b0: aborted, round 1, client sethy)
 The collapse check therefore never triggered.
 It only stopped failed runs and was never used to select a model or a round.
@@ -626,7 +637,7 @@ The unit of independent evidence is the group, not the image.
 For every score we computed a 95\% percentile confidence interval (CI) from 1,000 bootstrap resamples of test groups \citep{efron1993introduction}.
 % src: src/train_baseline.py docstring (95% CI); src/label_shift.py (boot_f1)
 This CI covers test sampling error only, not training-seed variation.
-For the federated and centralised methods we report the mean and standard deviation over three seeds.
+For the federated and centralised methods we report the mean and standard deviation over three seeds (two for EfficientNet-B0).
 To compare two methods, we computed the difference A minus B for each seed, with both models trained on the same seed.
 For each seed, we drew one set of group resamples and applied it to both models, which gives a paired bootstrap CI for the difference.
 % src: results/fl_v3_seed_summary/seed_report.md (header); src/fl_seed_report.py
@@ -635,7 +646,7 @@ We report no p-values, because three seeds and five datasets give too few indepe
 Results from one seed are labelled as exploratory.
 Groups differ in size: a test group holds one image or many (Supplementary Table~S2).
 Macro-F1 over images therefore gives large groups more weight.
-As a check, we also computed a group-balanced macro-F1, which weights each test image by one over the number of test images in its group.
+As a check, we also computed a group-balanced macro-F1, which weights each test image by one over the number of test images in its group (Supplementary Table~S5).
 Each group then counts once.
 
 %% ======================================================================
@@ -698,12 +709,15 @@ Inside the federation, the methods that avoid averaged BN statistics came close 
 The centralised model reached 0.900~$\pm$~0.001 (mean~$\pm$~standard deviation over three seeds).
 Local training reached 0.884~$\pm$~0.010, and FedBN reached 0.846~$\pm$~0.003.
 FedAvg with frozen BN reached 0.794~$\pm$~0.015, and FedAvg reached only 0.668~$\pm$~0.029.
+FedAvg + MixStyle, which also averages BN statistics, reached 0.674~$\pm$~0.027 (Section~\ref{sec:res-loco}).
+% src: results/phase3_v3/mixstyle/seed_scores.csv (infed fedavg_mixstyle standard MEAN 0.6736 +- 0.0274)
 % src: T3 (standard rows, Mean column)
 
 \begin{table}[tbp]
 \centering
 \caption{In federation: macro-F1 on each client's own test split, mean~$\pm$~standard deviation over three training seeds. Standard labels: the model may predict any class it was trained on. Mean: mean over the five clients, computed per seed. Oracle mean: the same with predictions restricted to the client's own classes. Recipe for every row: SGD, cosine schedule over 100 rounds (100 epochs for the centralised model), gradient clipping at 5.0, last round reported.}
 \label{tab:infed}
+% src (FedAvg + MixStyle row): results/phase3_v3/mixstyle/seed_scores.csv (infed, fedavg_mixstyle, standard per test set and MEAN; oracle MEAN 0.7292 +- 0.0321)
 % src: T3 (standard rows for the five 3-seed methods; oracle rows, Mean column)
 \small
 \setlength{\tabcolsep}{1.8pt}
@@ -716,6 +730,7 @@ Centralised & \ms{0.995}{0.002} & \ms{0.819}{0.015} & \ms{0.766}{0.016} & \ms{0.
 Local only & \ms{0.981}{0.004} & \ms{0.805}{0.009} & \ms{0.721}{0.052} & \ms{0.951}{0.020} & \ms{0.962}{0.024} & \ms{0.884}{0.010} & \ms{0.884}{0.010} \\[2pt]
 FedBN & \ms{0.975}{0.016} & \ms{0.718}{0.039} & \ms{0.727}{0.038} & \ms{0.892}{0.008} & \ms{0.917}{0.010} & \ms{0.846}{0.003} & \ms{0.878}{0.001} \\[2pt]
 \begin{tabular}[t]{@{}l@{}}FedAvg,\\ frozen BN\end{tabular} & \ms{0.976}{0.001} & \ms{0.638}{0.027} & \ms{0.691}{0.028} & \ms{0.868}{0.009} & \ms{0.796}{0.031} & \ms{0.794}{0.015} & \ms{0.844}{0.015} \\[2pt]
+\begin{tabular}[t]{@{}l@{}}FedAvg +\\ MixStyle\end{tabular} & \ms{0.656}{0.036} & \ms{0.433}{0.104} & \ms{0.610}{0.017} & \ms{0.834}{0.011} & \ms{0.836}{0.022} & \ms{0.674}{0.027} & \ms{0.729}{0.032} \\[2pt]
 FedAvg & \ms{0.735}{0.060} & \ms{0.421}{0.019} & \ms{0.539}{0.057} & \ms{0.808}{0.029} & \ms{0.835}{0.048} & \ms{0.668}{0.029} & \ms{0.722}{0.026} \\
 \bottomrule
 \end{tabular}
@@ -765,14 +780,14 @@ It beat local training by only 0.016~$\pm$~0.010, and the CI excluded zero in on
 % src: SR (central - local +0.016 +- 0.010; s1 CI above 0 only)
 For the clients that take part, pooling or federating the data thus added little over training alone.
 
-The one-seed exploratory runs fit the same pattern (Table~\ref{tab:appendix}).
+The one-seed exploratory runs fit the same pattern (Supplementary Table~S6).
 SCAFFOLD (0.686) and FedProx (0.666) scored close to FedAvg (0.668), and both average BN statistics.
 % src: T3 (SCAFFOLD, FedProx rows); T3 FedAvg mean
 FedAvg + GN scored 0.620.
 % src: T3 (FedAvg + GN row)
 With one seed and a weaker starting point for GN, we draw no conclusion from these runs.
 
-\subsection{On a new dataset, averaged FedBN states give no gain}
+\subsection{On a new dataset, averaged FedBN states give little or no gain}
 \label{sec:res-loco}
 
 On a held-out dataset, all methods scored far below their in-federation level, and their differences shrank (Table~\ref{tab:loco}, Fig.~\ref{fig:infed-loco}).
@@ -784,8 +799,9 @@ These means are only 0.11 to 0.18 above the mean chance level of 0.24.
 
 \begin{table}[tbp]
 \centering
-\caption{Leave one client out: macro-F1 on all images of the held-out dataset, mean~$\pm$~standard deviation over three seeds, standard labels. BN at test time is the state the method trains with: server statistics (FedAvg, centralised), the client-weighted average (FedBN) or ImageNet statistics (frozen BN). Chance: 0.25 (0.20 for Hasan B\&F).}
+\caption{Leave one client out: macro-F1 on all images of the held-out dataset, mean~$\pm$~standard deviation over three seeds, standard labels. BN at test time is the state the method trains with: server statistics (FedAvg, FedAvg + MixStyle, centralised), the client-weighted average (FedBN) or ImageNet statistics (frozen BN). Chance: 0.25 (0.20 for Hasan B\&F).}
 \label{tab:loco}
+% src (FedAvg + MixStyle row): results/phase3_v3/mixstyle/seed_scores.csv (loco, fedavg_mixstyle, standard)
 % src: T4 (all cells)
 \small
 \setlength{\tabcolsep}{4pt}
@@ -796,6 +812,7 @@ Method & BD5 & Dhan-Shom. & Hasan B\&F & RiceLeafBD & Sethy & Mean \\
 \midrule
 Centralised & \ms{0.317}{0.131} & \ms{0.311}{0.011} & \ms{0.207}{0.029} & \ms{0.434}{0.015} & \ms{0.480}{0.035} & \ms{0.350}{0.023} \\[2pt]
 FedAvg & \ms{0.375}{0.032} & \ms{0.331}{0.051} & \ms{0.315}{0.023} & \ms{0.453}{0.037} & \ms{0.421}{0.025} & \ms{0.379}{0.006} \\[2pt]
+\begin{tabular}[t]{@{}l@{}}FedAvg +\\ MixStyle\end{tabular} & \ms{0.386}{0.029} & \ms{0.336}{0.029} & \ms{0.330}{0.033} & \ms{0.486}{0.070} & \ms{0.475}{0.010} & \ms{0.403}{0.017} \\[2pt]
 FedBN & \ms{0.383}{0.107} & \ms{0.329}{0.091} & \ms{0.323}{0.074} & \ms{0.427}{0.069} & \ms{0.437}{0.025} & \ms{0.380}{0.007} \\[2pt]
 \begin{tabular}[t]{@{}l@{}}FedAvg,\\ frozen BN\end{tabular} & \ms{0.348}{0.046} & \ms{0.277}{0.041} & \ms{0.364}{0.012} & \ms{0.639}{0.021} & \ms{0.481}{0.007} & \ms{0.422}{0.008} \\
 \bottomrule
@@ -806,6 +823,7 @@ FedBN & \ms{0.383}{0.107} & \ms{0.329}{0.091} & \ms{0.323}{0.074} & \ms{0.427}{0
 \centering
 \caption{Change of the LOCO mean macro-F1 over the five held-out datasets, computed per seed for the same model, mean~$\pm$~standard deviation over three seeds, standard labels. Oracle: predictions restricted to the true label set of the held-out dataset. AdaBN: BN statistics re-estimated on the unlabelled held-out images. EM: EM prior correction.}
 \label{tab:tta}
+% src (FedAvg + MixStyle row): results/phase3_v3/mixstyle/seed_scores.csv (loco MEAN per seed: oracle - standard +0.0393 +0.0310 +0.0530; (AdaBN) - standard +0.0038 -0.0229 +0.0016; em - standard -0.0853 -0.0561 -0.0408)
 % src: T4 (Delta oracle, Delta AdaBN, Delta EM columns)
 \small
 \begin{tabular}{@{}l c c c@{}}
@@ -816,6 +834,7 @@ Centralised & $+$0.032~$\pm$~0.005 & $-$0.058~$\pm$~0.006 & $-$0.014~$\pm$~0.006
 FedAvg & $+$0.034~$\pm$~0.001 & $-$0.035~$\pm$~0.003 & $-$0.047~$\pm$~0.012 \\
 FedBN & $+$0.029~$\pm$~0.008 & $-$0.041~$\pm$~0.005 & $-$0.057~$\pm$~0.017 \\
 FedAvg, frozen BN & $+$0.046~$\pm$~0.007 & $-$0.148~$\pm$~0.025 & $-$0.049~$\pm$~0.011 \\
+FedAvg + MixStyle & $+$0.041~$\pm$~0.011 & $-$0.006~$\pm$~0.015 & $-$0.061~$\pm$~0.023 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -828,12 +847,13 @@ FedAvg, frozen BN & $+$0.046~$\pm$~0.007 & $-$0.148~$\pm$~0.025 & $-$0.049~$\pm$
 % src: F2 (values plotted); results/paper/fig2_infed_vs_loco.pdf
 \end{figure}
 
-FedBN gave no gain over FedAvg on a new dataset when its client BN states were replaced by their client-weighted average.
+With MobileNetV2 and image weights, FedBN gave no gain over FedAvg on a new dataset when its client BN states were replaced by their client-weighted average.
 Its difference from FedAvg was $+0.001 \pm 0.005$, and the CI included zero in every seed.
 % src: SR (LOCO, standard: fedbn - fedavg +0.001 +- 0.005; all CIs include 0)
 On four of the five datasets, one seed had a CI above zero and another a CI below zero (Fig.~\ref{fig:loco-diff}).
 % src: SR (LOCO per test set, standard: fedbn - fedavg, (1/1) for bd5, dhan_shomadhan, hasan_bf, riceleafbd)
 The FedBN advantage of 0.178 in federation thus did not carry over to a newcomer with this averaged BN state.
+Across all configurations, FedBN gained at most +0.017 over FedAvg on new datasets, in one EfficientNet-B0 seed, against +0.15 to +0.18 inside the federation (Section~\ref{sec:res-sens}).
 With group-balanced macro-F1, FedBN scored 0.382 and FedAvg 0.389, so the conclusion does not depend on the weighting.
 % src: results/posthoc_v3/group_balanced.md (Table 4 analogue: fedbn 0.382, fedavg 0.389)
 
@@ -904,6 +924,15 @@ Inside the federation, the same method scored 0.052 below FedBN (Section~\ref{se
 So no BN handling was best for both participants and newcomers.
 With group weights, frozen BN beat FedAvg in only one of three seeds (Section~\ref{sec:res-sens}).
 
+The domain generalisation baseline showed the opposite tendency to FedBN.
+FedAvg + MixStyle scored 0.403~$\pm$~0.017 on new datasets (Table~\ref{tab:loco}).
+It beat FedAvg by 0.024~$\pm$~0.021, with the CI above zero in two of three seeds and below zero in none.
+It beat FedBN by 0.023~$\pm$~0.017, again with the CI above zero in two seeds.
+It stayed 0.019~$\pm$~0.022 below frozen BN, with the CI below zero in one seed.
+Inside the federation, it gave no gain over FedAvg: $+0.006 \pm 0.029$, with the CI above zero in one seed (Table~\ref{tab:infed}).
+FedBN beat it there by 0.172~$\pm$~0.026, with the CI above zero in all three seeds.
+% src: results/phase3_v3/mixstyle/seed_pairs.csv (MEAN, standard: loco mixstyle - fedavg +0.0236 +- 0.0212 (2/0); - fedbn +0.0225 +- 0.0167 (2/0); - frozenbn -0.0193 +- 0.0221 (0/1); infed mixstyle - fedavg +0.0060 +- 0.0295 (1/0); fedbn - mixstyle +0.1721 +- 0.0264 (3/0))
+
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_loco_differences.pdf}
@@ -915,11 +944,13 @@ With group weights, frozen BN beat FedAvg in only one of three seeds (Section~\r
 \subsection{AdaBN and EM lower scores; the label set explains little}
 \label{sec:res-tta}
 
-Both test-time fixes lowered the LOCO scores of every method (Table~\ref{tab:tta}).
+Both test-time fixes lowered the LOCO scores of nearly every method (Table~\ref{tab:tta}).
 AdaBN lowered the mean by 0.035~$\pm$~0.003 for FedAvg, 0.041~$\pm$~0.005 for FedBN, 0.058~$\pm$~0.006 for the centralised model and 0.148~$\pm$~0.025 for frozen BN.
 For each of these four methods, the CI of the change lay below zero in all three seeds.
+For FedAvg + MixStyle, AdaBN changed the mean by only $-0.006 \pm 0.015$, with the CI below zero in one seed.
+% src: results/phase3_v3/mixstyle/seed_pairs.csv (loco, fedavg_mixstyle (AdaBN) - fedavg_mixstyle, standard, MEAN: -0.0058 +- 0.0148, 0/1)
 % src: T4 (Delta AdaBN); SR (LOCO, standard: "(AdaBN) - " rows, 0 of 3 higher, all CIs below 0)
-EM prior correction lowered the mean by 0.014 to 0.057.
+EM prior correction lowered the mean by 0.014 to 0.061.
 % src: T4 (Delta EM: -0.014 to -0.057)
 Inside the federation, AdaBN also lowered the centralised model, by 0.194~$\pm$~0.013.
 % src: SR (In federation, standard: central (AdaBN) - central -0.194 +- 0.013)
@@ -935,7 +966,7 @@ Predicting classes that are absent from the new dataset therefore explains only 
 
 The LOCO models were strongly overconfident, which helps to explain why EM failed.
 Their mean top probability was 0.76 to 0.83, while their accuracy was only 0.32 to 0.38.
-The expected calibration error (ECE), the average gap between confidence and accuracy over 15 confidence bins, was 0.39 to 0.51.
+The expected calibration error (ECE), the average gap between confidence and accuracy over 15 confidence bins, was 0.39 to 0.51 (Supplementary Table~S7).
 % src: results/posthoc_v3/paper_summaries.md (LOCO calibration table, rows fedavg, fedbn, fedavg_frozenbn, central)
 EM did not recover the class priors of the new datasets.
 The mean TV distance between the EM estimate and the true prior was 0.39 to 0.41.
@@ -951,16 +982,14 @@ With group weights, FedBN beat FedAvg by 0.153~$\pm$~0.037, with the CI above ze
 % src: results/phase3_v3/groupweight/seed_pairs.csv (infed, standard, MEAN: fedbn - fedavg +0.1528 +- 0.0374; 3 CIs above 0)
 With image weights, the gain had been 0.178~$\pm$~0.031.
 % src: SR (In federation, standard: fedbn - fedavg +0.178 +- 0.031)
-With EfficientNet-B0 and one seed, FedBN beat FedAvg by 0.170 [0.130, 0.215].
-% src: results/phase3_v3/effnet/seed_pairs.csv (infed, standard, MEAN: fedbn - fedavg +0.1696 [+0.1295,+0.2153])
-The matching MobileNetV2 seed gave 0.209 [0.169, 0.250].
-% src: results/fl_v3_seed_summary/seed_pairs.csv (infed, standard, MEAN: fedbn - fedavg s0 +0.2087 [+0.1692,+0.2499])
+With EfficientNet-B0, FedBN beat FedAvg by 0.182~$\pm$~0.018 over two seeds, with the CI above zero in both.
+% src: results/phase3_v3/effnet_seeds/seed_pairs.csv (infed, fedbn - fedavg, standard, MEAN: +0.1823 +- 0.0179, 2/0)
 
 \begin{table}[tbp]
 \centering
-\caption{Sensitivity to client weighting and backbone: macro-F1, standard labels, mean over test sets. Three-seed rows give mean~$\pm$~standard deviation over seeds, and their differences give in brackets the number of seeds whose paired CI lies above / below zero. One-seed rows are exploratory, and their differences give the paired 95\% bootstrap CI over test groups. Differences are paired, same seed. n.r.: not run. Failed: the run stopped on a non-finite training loss in round 1.}
+\caption{Sensitivity to client weighting and backbone: macro-F1, standard labels, mean over test sets. Rows give mean~$\pm$~standard deviation over seeds, and their differences give in brackets the number of seeds whose paired CI lies above / below zero. Frozen BN with EfficientNet-B0 has one seed per setting. One run per seed stopped on a non-finite training loss: in federation at seed 0 and LOCO Dhan-Shomadhan at seed 1. Its difference gives the paired 95\% bootstrap CI over test groups. Differences are paired, same seed. n.r.: not run.}
 \label{tab:sens}
-% src: results/fl_v3_seed_summary/seed_scores.csv and seed_pairs.csv (image weights); results/phase3_v3/groupweight/ and results/phase3_v3/effnet/ (seed_scores.csv, seed_pairs.csv); test_set MEAN, variant standard
+% src: results/fl_v3_seed_summary/seed_scores.csv and seed_pairs.csv (image weights); results/phase3_v3/groupweight/ and results/phase3_v3/effnet_seeds/ (seed_scores.csv, seed_pairs.csv; EfficientNet-B0 seeds 0 and 1); test_set MEAN, variant standard
 \footnotesize
 \setlength{\tabcolsep}{1.4pt}
 \newcommand{\tw}[2]{\begin{tabular}[t]{@{}c@{}}#1\\[-1pt]{\scriptsize #2}\end{tabular}}
@@ -971,28 +1000,32 @@ The matching MobileNetV2 seed gave 0.209 [0.169, 0.250].
 \midrule
 \multicolumn{7}{@{}l}{\emph{In federation}} \\
 MobileNetV2, images & 3 & \tw{0.668}{$\pm$~0.029} & \tw{0.846}{$\pm$~0.003} & \tw{0.794}{$\pm$~0.015} & \tw{$+$0.178~$\pm$~0.031}{(3/0)} & \tw{$+$0.126~$\pm$~0.032}{(3/0)} \\
-\tl{MobileNetV2, images}{seed 0 only} & 1 & 0.640 & 0.849 & 0.803 & \tw{$+$0.209}{[$+$0.169, $+$0.250]} & \tw{$+$0.163}{[$+$0.128, $+$0.202]} \\
 MobileNetV2, groups & 3 & \tw{0.696}{$\pm$~0.030} & \tw{0.849}{$\pm$~0.008} & n.r. & \tw{$+$0.153~$\pm$~0.037}{(3/0)} & \\
-\tl{EfficientNet-B0, images}{exploratory} & 1 & 0.666 & 0.836 & failed & \tw{$+$0.170}{[$+$0.130, $+$0.215]} & \\
+EfficientNet-B0, images & 2 & \tw{0.649}{$\pm$~0.025} & \tw{0.831}{$\pm$~0.007} & \tw{0.861}{seed 1 only} & \tw{$+$0.182~$\pm$~0.018}{(2/0)} & \tw{$+$0.229}{[$+$0.189, $+$0.272]} \\
 \midrule
 \multicolumn{7}{@{}l}{\emph{Leave one client out}} \\
 MobileNetV2, images & 3 & \tw{0.379}{$\pm$~0.006} & \tw{0.380}{$\pm$~0.007} & \tw{0.422}{$\pm$~0.008} & \tw{$+$0.001~$\pm$~0.005}{(0/0)} & \tw{$+$0.043~$\pm$~0.013}{(3/0)} \\
-\tl{MobileNetV2, images}{seed 0 only} & 1 & 0.383 & 0.388 & 0.412 & \tw{$+$0.004}{[$-$0.013, $+$0.021]} & \tw{$+$0.029}{[$+$0.008, $+$0.050]} \\
 MobileNetV2, groups & 3 & \tw{0.408}{$\pm$~0.016} & \tw{0.375}{$\pm$~0.017} & \tw{0.420}{$\pm$~0.007} & \tw{$-$0.033~$\pm$~0.033}{(0/2)} & \tw{$+$0.012~$\pm$~0.023}{(1/0)} \\
-\tl{EfficientNet-B0, images}{exploratory} & 1 & 0.327 & 0.331 & 0.440 & \tw{$+$0.004}{[$-$0.012, $+$0.021]} & \tw{$+$0.114}{[$+$0.095, $+$0.133]} \\
+EfficientNet-B0, images & 2 & \tw{0.342}{$\pm$~0.021} & \tw{0.352}{$\pm$~0.030} & \tw{0.440}{seed 0 only} & \tw{$+$0.010~$\pm$~0.009}{(1/0)} & \tw{$+$0.114}{[$+$0.095, $+$0.133]} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-On new datasets, FedBN gave no gain over FedAvg in any configuration.
-With EfficientNet-B0, its difference from FedAvg was $+0.004$ [$-0.012$, $0.021$].
+On new datasets, FedBN gave little or no gain over FedAvg in every configuration.
+With EfficientNet-B0, its difference from FedAvg was $+0.010 \pm 0.009$ over two seeds.
+The CI included zero in seed 0 and lay just above zero in seed 1: $+0.017$ [$+0.001$, $+0.032$].
+This was the largest seed-level FedBN gain on new datasets in any configuration, against $+0.15$ to $+0.18$ inside the federation.
+% src: results/phase3_v3/effnet_seeds/seed_pairs.csv (loco, fedbn - fedavg, standard, MEAN: +0.0039 [-0.0119,+0.0208], +0.0166 [+0.0014,+0.0316]); other configurations: fl_v3_seed_summary (+0.0044 +0.0037 -0.0049), phase3_v3/groupweight (-0.0588 -0.0449 +0.0033)
 % src: results/phase3_v3/effnet/seed_pairs.csv (loco, standard, MEAN: fedbn - fedavg +0.0039 [-0.0119,+0.0208])
 With group weights, FedBN scored $0.033 \pm 0.033$ below FedAvg.
 The CI lay below zero in two of three seeds, and seed 2 tied: $+0.003$ [$-0.012$, $0.019$].
 % src: results/phase3_v3/groupweight/seed_pairs.csv (loco, standard, MEAN: fedbn - fedavg -0.0335 +- 0.0326; s0 -0.0588 [-0.0744,-0.0416], s1 -0.0449 [-0.0635,-0.0270], s2 +0.0033 [-0.0124,+0.0189])
 
 Frozen BN was the best method on new datasets with image weights, on both backbones, but not with group weights.
-With EfficientNet-B0 it beat FedAvg by 0.114 [0.095, 0.133] and FedBN by 0.110 [0.089, 0.130].
+With EfficientNet-B0 at seed 0, it beat FedAvg by 0.114 [0.095, 0.133] and FedBN by 0.110 [0.089, 0.130].
+At seed 1 its Dhan-Shomadhan run failed, so it has no mean over all five held-out datasets.
+On the other four, it scored 0.494, against 0.368 for FedAvg and 0.384 for FedBN.
+% src: results/phase3_v3/effnet_seeds/seed_scores.csv (loco, standard, seed 1: bd5, hasan_bf, riceleafbd, sethy; frozen BN 0.3531 0.3602 0.6963 0.5655, FedAvg 0.3331 0.3366 0.3666 0.4367, FedBN 0.3896 0.3340 0.3812 0.4293)
 % src: results/phase3_v3/effnet/seed_pairs.csv (loco, standard, MEAN: fedavg_frozenbn - fedavg +0.1136 [+0.0947,+0.1332]; fedavg_frozenbn - fedbn +0.1097 [+0.0890,+0.1295])
 With group weights, it differed from FedAvg by $+0.012 \pm 0.023$.
 The CI lay above zero in one seed of three, and the other two seeds tied.
@@ -1012,15 +1045,18 @@ BD5 was also the most seed-sensitive dataset: with group weights, FedAvg scored 
 FedBN and frozen BN changed little, from 0.380 to 0.375 and from 0.422 to 0.420.
 % src: seed_scores.csv as above, loco MEAN 3 seeds: fedbn 0.3800 / 0.3748; fedavg_frozenbn 0.4219 / 0.4202
 
-One run failed: EfficientNet-B0 with frozen BN in federation stopped in round 1.
-Its mean training loss on Sethy was not finite.
+Two runs failed, both EfficientNet-B0 with frozen BN.
+At seed 0, the run in federation stopped in round 1, because its mean training loss on Sethy was not finite.
 In that round, 36\% of the Sethy steps had an infinite or undefined gradient, and the mean gradient norm of the other Sethy steps was about 107,000.
 The other four clients had gradient norms of 30 to 46.
 % src: results/results_fl_effnet_a/fl_out/rounds/infed__fedavg_frozenbn__bn__efficientnet_b0__w-images__s0.csv (round 1: skipped_pct_sethy 36.27, grad_norm_sethy 106718.6; other clients 30.3 to 46.2)
 A likely cause is an overflow in half precision when BN normalises with fixed ImageNet statistics, but we did not test this.
-The same method finished all five EfficientNet-B0 LOCO runs, and four of them train on Sethy.
-% src: results/results_fl_effnet_a and _b/fl_out/results_fl.csv (loco fedavg_frozenbn efficientnet_b0: 5 of 5 finished)
-We report the failed run and did not rerun it.
+At seed 1, the LOCO run with Dhan-Shomadhan held out stopped in round 6, again on a non-finite training loss on Sethy.
+In that round, 25\% of the Sethy steps had an infinite or undefined gradient, and the mean gradient norm of the other Sethy steps was about 6,000.
+% src: results/fl_v3_effnet_seeds/s1/fl_out/rounds/loco-dhan_shomadhan__fedavg_frozenbn__bn__efficientnet_b0__w-images__s1.csv (round 6: skipped_pct_sethy 24.51, grad_norm_sethy 6045.6; other clients 8.0 to 9.9)
+The same method trained in federation at seed 1 and reached 0.861, and it finished the other nine EfficientNet-B0 LOCO runs.
+% src: results/phase3_v3/effnet_seeds/seed_scores.csv (infed fedavg_frozenbn seed 1 MEAN 0.8608); results_fl_effnet_a, _b and fl_v3_effnet_seeds/s1 (9 finished LOCO frozen BN runs)
+We report the failed runs and did not rerun them.
 
 %% ======================================================================
 \section{Discussion}
@@ -1055,25 +1091,32 @@ A newcomer has none of these, so it must use some shared BN state.
 We used the client-weighted average of the FedBN parameters, which plays the same role as the server statistics in FedAvg.
 FedBN and FedAvg then scored the same on new datasets (0.380 and 0.379).
 % src: T4 (Mean: FedBN 0.380, FedAvg 0.379)
-FedBN also gave no gain with EfficientNet-B0, and with group weights it scored below FedAvg in two of three seeds (Section~\ref{sec:res-sens}).
+With EfficientNet-B0 it gained $+0.010 \pm 0.009$ over two seeds, at most $+0.017$ in one seed, and with group weights it scored below FedAvg in two of three seeds (Section~\ref{sec:res-sens}).
+Inside the federation, the same comparison gave $+0.15$ to $+0.18$.
 In our setting, the FedBN benefit was therefore a benefit for participants.
-It did not carry over to newcomers with the averaged BN state that we tested.
+It carried over to newcomers little or not at all with the averaged BN state that we tested.
 An ensemble over the client states and the nearest client did not help either.
 The best single client state scored 0.025 above the average, but no rule without labels found it.
 % src: results/posthoc_v3/bn_posthoc.md (a, standard: best single 0.405, client_avg 0.380)
 Frozen BN did slightly better on new datasets with image weights, perhaps because ImageNet statistics are not tied to any training client.
 Its gain came mainly from one dataset, RiceLeafBD, and it lost on two others.
 We cannot tell from our data why RiceLeafBD in particular benefits.
-The gain also held with EfficientNet-B0, but with group weights frozen BN beat FedAvg in only one of three seeds.
+The gain also held with EfficientNet-B0 at seed 0, but with group weights frozen BN beat FedAvg in only one of three seeds.
 So the frozen BN advantage depends on the setting, and we do not read it as a general rule.
 Frozen BN was also fragile in training.
-It did not train at a clipping norm of 20 with MobileNetV2, and with EfficientNet-B0 it diverged in round 1 inside the federation.
+It did not train at a clipping norm of 20 with MobileNetV2, and with EfficientNet-B0 it diverged in two of twelve runs.
 % src: CC (frozen BN at clip 20: 0.0477); results/results_fl_effnet_a/fl_out/results_fl.csv (infed fedavg_frozenbn efficientnet_b0 aborted in round 1)
 The client weighting mattered as well.
 Group weights raised the FedAvg LOCO score from 0.379 to 0.408 over three seeds.
 The gain varied by held-out dataset, and BD5 was the most seed-sensitive (0.392 to 0.567).
 % src: Table tab:sens (LOCO fedavg 3 seeds: 0.379 image weights, 0.408 group weights); results/phase3_v3/groupweight/seed_scores.csv (loco fedavg bd5 0.3919 to 0.5673)
 A newcomer's score can thus depend on how the participants are weighted, which a deployment must decide in advance.
+
+Two methods that handle appearance statistics during training gave newcomers small gains, while local BN did not.
+FedAvg + MixStyle, which mixes the channel statistics of images within a client's batch, beat FedAvg by 0.024 on new datasets.
+FedAvg with frozen BN, which normalises with fixed ImageNet statistics, beat it by 0.043 with image weights.
+Neither helped participants as FedBN did: MixStyle changed the in-federation score by only $+0.006$, and frozen BN stayed 0.052 below FedBN.
+These gains are small, and our design does not isolate why they occur, so we report them as observations.
 
 \subsection{Why AdaBN and EM fail here}
 
@@ -1145,7 +1188,7 @@ They come from five public rice datasets and may not hold for other crops or ima
 % src: T4 (Mean: 0.350 to 0.422); T3 (Mean: 0.668 to 0.900)
 Our results suggest that a newcomer should not rely on the shared model alone; whether a few labelled images and joining the federation close the gap remains to be tested.
 \item Evaluate on a held-out client, not only on the clients' own test splits. The two evaluations ranked the methods differently.
-\item Do not apply AdaBN or EM prior correction without checking them on a held-out dataset. Both lowered scores for every method in our setting.
+\item Do not apply AdaBN or EM prior correction without checking them on a held-out dataset. Both lowered scores for nearly every method in our setting.
 \item Report and justify the client weighting. Weighting clients by groups instead of images changed the FedAvg score on new datasets from 0.379 to 0.408 over three seeds.
 \item Control leakage with groups, not images, and report the number of independent test groups. In our data, without rotation-aware matching, 715 of 717 Sethy test images had a rotated or flipped copy in training.
 % src: DC section 3 (Sethy 715/717)
@@ -1157,9 +1200,9 @@ Our results suggest that a newcomer should not rely on the shared model alone; w
 
 Our results come from one setting, and several limits apply.
 \begin{itemize}
-\item \textbf{Two backbones, one seed for the second.} Our main results use MobileNetV2. EfficientNet-B0 was run with one seed only, so its results are exploratory. Networks with other normalisation may behave differently.
+\item \textbf{Two backbones, two seeds for the second.} Our main results use MobileNetV2 with three seeds. EfficientNet-B0 was run with two seeds, and its frozen BN results rest on one seed per setting. Networks with other normalisation may behave differently.
 \item \textbf{Client weighting.} With group weights, frozen BN beat FedAvg on new datasets in only one of three seeds, and FedBN fell below FedAvg in two. The LOCO ranking therefore depends on the weighting. We tested only two weightings.
-\item \textbf{Fragile frozen BN training.} Frozen BN failed to train at a clipping norm of 20 and diverged in round 1 with EfficientNet-B0 in federation. We did not rerun the failed run, so that cell of Table~\ref{tab:sens} is empty.
+\item \textbf{Fragile frozen BN training.} Frozen BN failed to train at a clipping norm of 20 with MobileNetV2. With EfficientNet-B0 it diverged in federation at seed 0 and in one LOCO run at seed 1. We did not rerun the failed runs.
 \item \textbf{Five datasets.} Five clients and five held-out tests give few independent units. Each LOCO result rests on one dataset.
 \item \textbf{Simulated FL.} We trained all clients on one GPU with full participation in every round. Real deployments face dropped clients, unequal compute and communication limits.
 \item \textbf{Residual session similarity.} Up to 49\% of the test images of a dataset have a same-class training photograph taken within 30 seconds. In-dataset and in-federation scores may be optimistic for that reason. LOCO scores are not affected.
@@ -1172,7 +1215,7 @@ Our results come from one setting, and several limits apply.
 \item \textbf{Clipping was active on many steps.} With a norm of 5.0, 80 to 87\% of early local steps of the federated BN methods were clipped. Clipping may slow or shape training, and a different norm might change the gaps between methods. We kept 5.0 by a rule fixed before the runs.
 % src: CS; CC
 \item \textbf{Baseline recipe.} The centralised baseline of Table~\ref{tab:baseline} used a different recipe and one seed, so it is not directly comparable with Tables~\ref{tab:infed} and~\ref{tab:loco}.
-\item \textbf{No controlled shifts.} The datasets differ in many ways at once, so we cannot attribute the transfer loss to any single factor. We also did not test domain generalisation methods. Both need a separate study.
+\item \textbf{No controlled shifts.} The datasets differ in many ways at once, so we cannot attribute the transfer loss to any single factor. We tested only one domain generalisation method, MixStyle, with its default settings. Both points need a separate study.
 \item \textbf{Dataset caveats.} The source confound in RiceLeafBD, the mismatch between the BD5 description and its files, and the augmented and web images in Sethy limit what each client represents. High in-federation scores may partly reflect such dataset-specific cues rather than disease symptoms.
 \end{itemize}
 
@@ -1180,19 +1223,17 @@ Our results come from one setting, and several limits apply.
 \section{Conclusion}
 \label{sec:conclusion}
 
-We treated five public rice leaf disease datasets as FL clients and controlled leakage with group-aware splits.
-The cross-dataset gap was large: 0.797 within a dataset against 0.337 on a held-out dataset for a centralised model.
-% src: T2 (Mean)
-Inside the federation, the handling of BN statistics accounted for most of the FedAvg deficit, and FedBN came close to local and centralised training.
-On new datasets from other collection processes, FedBN with averaged client BN states gave no gain over FedAvg.
-There, centralised training was no better than FL, and frozen BN was modestly better with image weights but not with group weights.
-The FedBN gain in federation, and its absence on new datasets, held with EfficientNet-B0 and with group-based client weights.
-The FedAvg score on new datasets depended on the client weighting.
-AdaBN and EM prior correction lowered scores, and knowing the true class set added little.
-In our setting, local normalisation helped participants but not newcomers.
-Our results suggest that appearance differences are an important limitation, and correcting class coverage alone does not close the gap.
-Future work should test more backbones and seeds, more datasets and adaptation methods that use a few labelled images from the newcomer.
-Controlled shifts that change one factor at a time, and domain generalisation methods, would show which differences between datasets matter most.
+Local normalisation is a common answer to feature shift in FL, and we asked whom it helps.
+In a leakage-controlled study with five public rice leaf disease datasets, it helped the participants but not the newcomers.
+Inside the federation, keeping BN local closed most of the FedAvg deficit, and post-hoc tests traced that deficit to one shared set of BN statistics.
+On a dataset that took no part in training, the averaged FedBN states gave little or no gain over FedAvg: at most $+0.017$, against $+0.15$ to $+0.18$ inside the federation.
+Centralised training was no better there, and AdaBN and EM prior correction lowered scores.
+The pattern held with a second backbone, EfficientNet-B0 over two seeds, and with a second client weighting.
+FedAvg with MixStyle showed the opposite tendency: no gain inside the federation, but a small gain of 0.024 for newcomers, though it stayed below frozen BN on new datasets.
+For FL across institutions, farms or datasets, these results argue for testing on held-out clients as well as participants.
+They also suggest that methods for newcomers should not rely on a local BN state the newcomer does not have.
+Our evidence comes from one domain, one main backbone and five clients.
+Tests in other domains with dataset-level clients would show how general the asymmetry is.
 
 %% ======================================================================
 \section*{Data and code availability}
@@ -1233,28 +1274,6 @@ The author thanks Kaggle for the free GPU time used for all training runs, and t
 %% ======================================================================
 \clearpage
 \appendix
-\section{Exploratory one-seed methods}
-\setcounter{table}{0}
-\label{app:oneseed}
-
-\begin{table}[H]
-\centering
-\caption{In federation, exploratory methods with one seed (seed 0): macro-F1 on each client's own test split. Same recipe as Table~\ref{tab:infed}. FedProx uses $\mu = 0.01$. FedAvg + GN replaces every BN layer by GN with freshly initialised scales and shifts. No standard deviation is available.}
-\label{tab:appendix}
-% src: T3 (rows marked one seed, standard and oracle)
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}l c c c c c c c@{}}
-\toprule
-Method & BD5 & Dhan-Shom. & Hasan B\&F & RiceLeafBD & Sethy & Mean & \begin{tabular}[t]{@{}c@{}}Oracle\\ mean\end{tabular} \\
-\midrule
-SCAFFOLD & 0.670 & 0.599 & 0.538 & 0.841 & 0.785 & 0.686 & 0.748 \\
-FedProx & 0.669 & 0.403 & 0.621 & 0.787 & 0.848 & 0.666 & 0.710 \\
-FedAvg + GN & 0.955 & 0.324 & 0.447 & 0.637 & 0.736 & 0.620 & 0.721 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \section{Paired differences}
 \setcounter{table}{0}
 \label{app:pairs}
@@ -1263,7 +1282,7 @@ FedAvg + GN & 0.955 & 0.324 & 0.447 & 0.637 & 0.736 & 0.620 & 0.721 \\
 \centering
 \caption{Paired differences of the mean macro-F1 (A minus B, same seed), standard labels unless stated. Mean~$\pm$~standard deviation over three seeds. Last column: number of seeds whose 95\% paired bootstrap CI lies above zero / below zero.}
 \label{tab:pairs}
-% src: SR (paired-difference tables, In federation standard and oracle, LOCO standard)
+% src: SR (paired-difference tables, In federation standard and oracle, LOCO standard); MixStyle rows: results/phase3_v3/mixstyle/seed_pairs.csv (MEAN, standard)
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}p{2.2cm} Y p{2.6cm} p{2.6cm}@{}}
 \toprule
@@ -1278,6 +1297,8 @@ In federation & FedBN minus FedAvg & $+$0.178~$\pm$~0.031 & 3 / 0 \\
  & Centralised minus FedBN & $+$0.055~$\pm$~0.002 & 3 / 0 \\
  & Centralised minus FedAvg & $+$0.233~$\pm$~0.029 & 3 / 0 \\
  & Centralised with AdaBN minus centralised & $-$0.194~$\pm$~0.013 & 0 / 3 \\
+ & FedAvg + MixStyle minus FedAvg & $+$0.006~$\pm$~0.029 & 1 / 0 \\
+ & FedBN minus FedAvg + MixStyle & $+$0.172~$\pm$~0.026 & 3 / 0 \\
 \midrule
 LOCO & FedBN minus FedAvg & $+$0.001~$\pm$~0.005 & 0 / 0 \\
  & Frozen BN minus FedAvg & $+$0.043~$\pm$~0.013 & 3 / 0 \\
@@ -1289,70 +1310,13 @@ LOCO & FedBN minus FedAvg & $+$0.001~$\pm$~0.005 & 0 / 0 \\
  & FedBN with AdaBN minus FedBN & $-$0.041~$\pm$~0.005 & 0 / 3 \\
  & Frozen BN with AdaBN minus frozen BN & $-$0.148~$\pm$~0.025 & 0 / 3 \\
  & Centralised with AdaBN minus centralised & $-$0.058~$\pm$~0.006 & 0 / 3 \\
+ & FedAvg + MixStyle minus FedAvg & $+$0.024~$\pm$~0.021 & 2 / 0 \\
+ & FedAvg + MixStyle minus FedBN & $+$0.023~$\pm$~0.017 & 2 / 0 \\
+ & FedAvg + MixStyle minus frozen BN & $-$0.019~$\pm$~0.022 & 0 / 1 \\
+ & FedAvg + MixStyle with AdaBN minus FedAvg + MixStyle & $-$0.006~$\pm$~0.015 & 0 / 1 \\
 \bottomrule
 \end{tabularx}
 \end{table}
-
-\section{Additional analyses}
-\setcounter{table}{0}
-\label{app:extra}
-
-The supplementary material gives all implementation details (Section~S1), chance baselines, group sizes and LOCO per-class F1 (Tables~S1 to~S3).
-
-\begin{table}[H]
-\centering
-\caption{Macro-F1 over images (as in the main tables) and group-balanced macro-F1, in which each test group counts once. Means over test datasets; mean~$\pm$~standard deviation over three seeds where available. Standard labels unless stated.}
-\label{tab:groupbal}
-% src: results/posthoc_v3/group_balanced.md
-\footnotesize
-\begin{tabularx}{\textwidth}{@{}Y l l@{}}
-\toprule
-Setting and method & Over images & Group-balanced \\
-\midrule
-Centralised baseline, in-dataset (one seed) & 0.797 & 0.769 \\
-Centralised baseline, strict test (one seed) & 0.796 & 0.769 \\
-Centralised baseline, LODO (one seed) & 0.337 & 0.316 \\
-\midrule
-In federation, centralised & 0.900~$\pm$~0.001 & 0.881~$\pm$~0.008 \\
-In federation, local only & 0.884~$\pm$~0.010 & 0.863~$\pm$~0.013 \\
-In federation, FedBN & 0.846~$\pm$~0.003 & 0.823~$\pm$~0.006 \\
-In federation, FedAvg with frozen BN & 0.794~$\pm$~0.015 & 0.775~$\pm$~0.016 \\
-In federation, FedAvg & 0.668~$\pm$~0.029 & 0.652~$\pm$~0.026 \\
-\midrule
-LOCO, centralised & 0.350~$\pm$~0.023 & 0.343~$\pm$~0.022 \\
-LOCO, FedBN & 0.380~$\pm$~0.007 & 0.382~$\pm$~0.009 \\
-LOCO, FedAvg with frozen BN & 0.422~$\pm$~0.008 & 0.427~$\pm$~0.013 \\
-LOCO, FedAvg & 0.379~$\pm$~0.006 & 0.389~$\pm$~0.015 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-
-
-\begin{table}[H]
-\centering
-\caption{LOCO calibration and prior estimates, standard labels, BN state as in Table~\ref{tab:loco}. Mean over the five held-out datasets, then mean~$\pm$~standard deviation over three seeds. ECE: 15 equal-width bins of the top probability. Brier: squared error summed over the six classes. TV: total variation distance between the EM estimate of the held-out class prior and the true prior. The training prior is 0.375 from the true prior on average.}
-\label{tab:calib}
-% src: results/posthoc_v3/paper_summaries.md (LOCO calibration table)
-\small
-\setlength{\tabcolsep}{4pt}
-\newcommand{\ms}[2]{\begin{tabular}[t]{@{}c@{}}#1\\[-1pt]{\footnotesize $\pm$~#2}\end{tabular}}
-\begin{tabularx}{\textwidth}{@{}Y c c c c c@{}}
-\toprule
-Method & Accuracy & \begin{tabular}[t]{@{}c@{}}Mean\\ top prob.\end{tabular} & ECE & Brier & \begin{tabular}[t]{@{}c@{}}TV,\\ EM prior\end{tabular} \\
-\midrule
-Centralised & \ms{0.321}{0.014} & \ms{0.828}{0.007} & \ms{0.507}{0.019} & \ms{1.134}{0.029} & \ms{0.397}{0.046} \\
-FedAvg & \ms{0.354}{0.015} & \ms{0.771}{0.008} & \ms{0.418}{0.012} & \ms{1.018}{0.025} & \ms{0.393}{0.041} \\
-FedBN & \ms{0.360}{0.015} & \ms{0.757}{0.019} & \ms{0.397}{0.020} & \ms{0.981}{0.025} & \ms{0.412}{0.018} \\
-FedAvg, frozen BN & \ms{0.379}{0.010} & \ms{0.766}{0.006} & \ms{0.387}{0.009} & \ms{0.961}{0.023} & \ms{0.392}{0.021} \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-
-
-
-
 
 \bibliographystyle{elsarticle-harv}
 \bibliography{refs}

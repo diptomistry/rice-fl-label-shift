@@ -29,7 +29,15 @@ NEW = dict(
     # Group weights, LOCO seeds 1 and 2. One seed of LOCO took 5.53 GPU h on Kaggle (groupweight, seed 0), so the two seeds are
     # two notebooks of about 5.5 h each, below the 10.5 h limit.
     groupweight_seeds_s1=("run_fl_groupweight_seeds_s1.ipynb", "client weights by training groups, LOCO, seed 1", [1], LOCO3, "--weight groups"),
-    groupweight_seeds_s2=("run_fl_groupweight_seeds_s2.ipynb", "client weights by training groups, LOCO, seed 2", [2], LOCO3, "--weight groups"))
+    groupweight_seeds_s2=("run_fl_groupweight_seeds_s2.ipynb", "client weights by training groups, LOCO, seed 2", [2], LOCO3, "--weight groups"),
+    # Pre-ESWA plan. MixStyle: FedAvg + MixStyle, in federation and LOCO, seeds 0 to 2. Estimate about 7.6 GPU h (fedavg hours + 5%).
+    mixstyle=("run_fl_mixstyle.ipynb", "FedAvg + MixStyle, in federation and LOCO, seeds 0 to 2", [0, 1, 2],
+              f'[f"--method fedavg_mixstyle --seed {{s}}" for s in SEEDS] + [f"--method fedavg_mixstyle --holdout {{h}} --seed {{s}}" for s in SEEDS {HOLD}]'),
+    # EfficientNet-B0 seeds 1 and 2: one seed took 8.34 GPU h on Kaggle (effnet_a + effnet_b), so one notebook per seed.
+    effnet_seeds_s1=("run_fl_effnet_seeds_s1.ipynb", "EfficientNet-B0 backbone, in federation and LOCO, seed 1", [1],
+                     '[f"--method {m} --seed {s}" for s in SEEDS for m in ("fedavg", "fedbn", "fedavg_frozenbn")] + ' + LOCO3, "--weight images --model efficientnet_b0"),
+    effnet_seeds_s2=("run_fl_effnet_seeds_s2.ipynb", "EfficientNet-B0 backbone, in federation and LOCO, seed 2", [2],
+                     '[f"--method {m} --seed {s}" for s in SEEDS for m in ("fedavg", "fedbn", "fedavg_frozenbn")] + ' + LOCO3, "--weight images --model efficientnet_b0"))
 PLAN_ARG = sys.argv[1] if len(sys.argv) == 2 else ""; assert PLAN_ARG in {"infed", "loco", *NEW}, f"usage: build_notebook_fl.py {{infed,loco,{','.join(NEW)}}}. infed and loco overwrite the notebooks of the first pass"
 NAME = NEW[PLAN_ARG][0] if PLAN_ARG in NEW else {"infed": "run_fl.ipynb", "loco": "run_fl_loco.ipynb"}[PLAN_ARG]
 
